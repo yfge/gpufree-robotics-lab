@@ -1,0 +1,72 @@
+{
+  "delivery_status": "verified experiment with partial backend compatibility",
+  "training": [
+    {
+      "run": "g1-native-seed42-r2",
+      "timesteps": 131072,
+      "saved_weight_hash_matches_report": true,
+      "policy_tensors": 13,
+      "tensor_elements": 19387,
+      "saved_musa_location_tag_present": true,
+      "baseline_mean_length": 61.8,
+      "trained_mean_length": 70.1,
+      "evaluation_episodes_reaching_limit": 0,
+      "cpu_mj_step_calls": 0,
+      "g1_walking_learned": false
+    },
+    {
+      "run": "pendulum-native-seed43-host-r2",
+      "timesteps": 131072,
+      "saved_weight_hash_matches_report": true,
+      "policy_tensors": 13,
+      "tensor_elements": 9091,
+      "saved_musa_location_tag_present": true,
+      "baseline_mean_length": 26.2,
+      "trained_mean_length": 1000.0,
+      "evaluation_episodes_reaching_limit": 10,
+      "cpu_mj_step_calls": 0,
+      "g1_walking_learned": null
+    }
+  ],
+  "notebook_code_cells_passed": 6,
+  "official_model_files_verified": 64,
+  "upstream_tests": {
+    "scope": "Vendor MUSA all_tests suite",
+    "ran": 779,
+    "failures": 2,
+    "skipped": 1,
+    "passed": 776,
+    "known_failure_names": [
+      "test_collision3 ('box_box_ee') (mujoco_warp._src.mujoco_musa.tests.collision_driver_test.CollisionTest)",
+      "test_collision4 ('box_box_ee_deep') (mujoco_warp._src.mujoco_musa.tests.collision_driver_test.CollisionTest)"
+    ],
+    "test_process_exit_code": 1
+  },
+  "benchmark_rows": 12,
+  "graph_stress_accepted": false,
+  "binary_libraries": [
+    {
+      "file": "sources/mujoco_warp_musa_c/dependencies/mujoco-musa/dependencies/axinfra/axinfra/bin/libaxinfra.so",
+      "sha256": "c18773396ed0d093bd6ae66818743807e5168d2eedad24dcf2682f964069c76a"
+    },
+    {
+      "file": "sources/mujoco_warp_musa_c/mujoco_warp/_src/mujoco_musa/bin/libmujoco_musa_shared.so",
+      "sha256": "a16b0cd0a030cc1b0d9635f28e2c8f6195820abb2a3d3d032da091bbffc25392"
+    }
+  ],
+  "repeated_training_prefix": {
+    "previous_run_interrupted": true,
+    "compared_rollouts": 61,
+    "through_step": 124928,
+    "fields": [
+      "mean_episode_return",
+      "mean_episode_length",
+      "optimization_epochs",
+      "train/entropy_loss",
+      "train/value_loss"
+    ],
+    "max_abs_difference": 0.0
+  },
+  "fresh_pod_image_accepted": false,
+  "gpu_graphics_rendering_accepted": false
+}

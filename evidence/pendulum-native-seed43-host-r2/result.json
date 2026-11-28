@@ -1,0 +1,110 @@
+{
+  "task": "pendulum",
+  "seed": 43,
+  "pretrained_weights": false,
+  "timesteps": 131072,
+  "worlds": 16,
+  "physics": "native MUSA MuJoCo kernels",
+  "policy_device": "musa",
+  "physics_state_devices": [
+    "musa:0",
+    "musa:0",
+    "musa:0"
+  ],
+  "zero_copy_state_pointer_equal": true,
+  "host_work": "Python scheduling, NumPy VecEnv observation/action boundary, evaluation and CPU Mesa rendering",
+  "cpu_dynamics_integration": false,
+  "mujoco": "3.4.0",
+  "audited_cpu_mj_step_calls": 0,
+  "graph_capture": false,
+  "host_early_stop": true,
+  "environment_wall_profile": {
+    "vector_steps": 8192,
+    "action_upload_and_control_s": 1.4821170035284013,
+    "native_dispatch_and_sync_s": 156.29771281592548,
+    "reward_observation_and_download_s": 8.525459261378273,
+    "terminal_reset_s": 1.321916337357834,
+    "total_vecenv_step_s": 167.62720541819
+  },
+  "profile_note": "Wall-clock stages include Python dispatch and synchronization; these are not pure GPU kernel timings",
+  "wall_seconds": 218.00885301898234,
+  "training_transitions_per_second": 601.223290636676,
+  "optimization_epochs": 640,
+  "adam_step_counters": [
+    5120
+  ],
+  "before_sha256": "bd7970e2cf8fa91186a1be8a2d9d76b6087ab5a9b04f8af3f3a9c80df2c29778",
+  "after_sha256": "bf1dd68fe1bddc6e10128e9385913141c74bc35f71439cb2af04e0c3660e0ce2",
+  "parameters_changed": true,
+  "parameter_devices": [
+    "musa:0"
+  ],
+  "gradient_devices": [
+    "musa:0"
+  ],
+  "baseline_returns": [
+    18.0,
+    20.0,
+    21.0,
+    22.0,
+    22.0,
+    22.0,
+    27.0,
+    31.0,
+    33.0,
+    36.0
+  ],
+  "baseline_lengths": [
+    19,
+    21,
+    22,
+    23,
+    23,
+    23,
+    28,
+    32,
+    34,
+    37
+  ],
+  "trained_returns": [
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0
+  ],
+  "trained_lengths": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "evaluation_seed": 20261128,
+  "evaluation_episodes": 10,
+  "before_video": {
+    "return": 28.0,
+    "control_steps": 29,
+    "sim_seconds": 1.16,
+    "video_fps": 25.0,
+    "seed": 777
+  },
+  "after_video": {
+    "return": 200.0,
+    "control_steps": 200,
+    "sim_seconds": 8.0,
+    "video_fps": 25.0,
+    "seed": 777
+  },
+  "g1_walking_learned": null
+}

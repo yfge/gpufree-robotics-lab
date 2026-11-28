@@ -1,0 +1,16 @@
+# Template only. No image build or fresh-Pod acceptance has been performed.
+# Supply the inspected GPUFree MUSA base image by immutable registry digest.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+USER root
+WORKDIR /opt/gpufree-g1-musa
+COPY . /opt/gpufree-g1-musa/
+RUN bash scripts/build_vendor.sh --install-only \
+    && mv artifacts build-evidence \
+    && ln -s /root/gpufree-data/g1-musa-runs artifacts \
+    && ln -s /opt/gpufree-g1-musa /root/GPUFree_Robotics_Lab
+ENV GPUFREE_MUSA_LAB=/opt/gpufree-g1-musa \
+    GPUFREE_BROWSER_PATH=GPUFree_Robotics_Lab \
+    GPUFREE_NOTEBOOK_URL=/lab/tree/GPUFree_Robotics_Lab/Browser_Lab.ipynb
+# Preserve base image Jupyter/SSH/supervisor entrypoint and command.
+# The notebook creates its isolated run directory after the data volume mounts.

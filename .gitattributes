@@ -1,0 +1,4 @@
+# Preserve raw measurement files and unified patch context exactly.
+evidence/** -whitespace
+*.csv -whitespace
+*.patch -whitespace

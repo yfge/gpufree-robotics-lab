@@ -1,0 +1,8 @@
+{
+  "out": "artifacts/g1-walking-finetune-seed123-r1",
+  "steps": 131072,
+  "worlds": 128,
+  "seed": 123,
+  "mode": "fine-tune",
+  "check": false
+}

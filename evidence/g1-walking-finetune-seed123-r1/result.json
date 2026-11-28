@@ -1,0 +1,246 @@
+{
+  "mode": "fine-tune",
+  "pretrained_weights": true,
+  "training_type": "PPO residual fine-tuning of a frozen official actor",
+  "timesteps": 131072,
+  "worlds": 128,
+  "seed": 123,
+  "wall_seconds_training": 142.642961938167,
+  "control_dt": 0.02,
+  "physics_timestep": 0.002,
+  "physics": "native MUSA MuJoCo; direct dispatch",
+  "state_device": "musa:0",
+  "policy_devices": [
+    "musa:0"
+  ],
+  "gradient_devices": [
+    "musa:0"
+  ],
+  "cpu_mj_step_calls": 0,
+  "before_sha256": "dcbf207260e0ed26bcb239ef08682fe5b9aa3772484b088bdbddac381a5015ed",
+  "after_sha256": "4723b78da8d57e345c2afb0160002ff1f2c7cb930b65bce57d4d668080818b35",
+  "parameters_changed": true,
+  "reference_actor_sha256": "17040d1273a034533a9f2214e86b1efbc5665885ae2b239c88c69d2a9367e660",
+  "reference_actor_unchanged": true,
+  "optimization_epochs": 10,
+  "adam_step_counters": [
+    137
+  ],
+  "baseline_evaluation": [
+    {
+      "environment": 0,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1292.4271486997604,
+      "fell": false,
+      "forward_distance_m": 5.180731296539307,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 1,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1302.0248333215714,
+      "fell": false,
+      "forward_distance_m": 5.147603988647461,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 2,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1297.040720462799,
+      "fell": false,
+      "forward_distance_m": 5.1562604904174805,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 3,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1296.6004203557968,
+      "fell": false,
+      "forward_distance_m": 5.165162563323975,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 4,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1292.7920268774033,
+      "fell": false,
+      "forward_distance_m": 5.1838908195495605,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 5,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1296.4521956443787,
+      "fell": false,
+      "forward_distance_m": 5.169247150421143,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 6,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1309.669405579567,
+      "fell": false,
+      "forward_distance_m": 5.1205644607543945,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 7,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1295.0839331150055,
+      "fell": false,
+      "forward_distance_m": 5.171834945678711,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 8,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1310.236697435379,
+      "fell": false,
+      "forward_distance_m": 5.113630771636963,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 9,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1309.496460556984,
+      "fell": false,
+      "forward_distance_m": 5.123757362365723,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    }
+  ],
+  "trained_evaluation": [
+    {
+      "environment": 0,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1300.631109714508,
+      "fell": false,
+      "forward_distance_m": 5.171272277832031,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 1,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1306.852719426155,
+      "fell": false,
+      "forward_distance_m": 5.148046970367432,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 2,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1303.6141976118088,
+      "fell": false,
+      "forward_distance_m": 5.1646013259887695,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 3,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1307.0735355615616,
+      "fell": false,
+      "forward_distance_m": 5.160101413726807,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 4,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1307.983491897583,
+      "fell": false,
+      "forward_distance_m": 5.146549701690674,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 5,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1302.4819011688232,
+      "fell": false,
+      "forward_distance_m": 5.16478157043457,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 6,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1312.1434074640274,
+      "fell": false,
+      "forward_distance_m": 5.138819694519043,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 7,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1304.7935289144516,
+      "fell": false,
+      "forward_distance_m": 5.161570072174072,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 8,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1298.972046494484,
+      "fell": false,
+      "forward_distance_m": 5.176567554473877,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    },
+    {
+      "environment": 9,
+      "steps": 500,
+      "seconds": 10.0,
+      "return": 1298.5742223262787,
+      "fell": false,
+      "forward_distance_m": 5.17306661605835,
+      "foot_alternations": 30,
+      "walking_10s_passed": true
+    }
+  ],
+  "walking_10s_episodes_passed": 10,
+  "evaluation_episodes": 10,
+  "environment_wall_profile": {
+    "vector_steps": 1024,
+    "action_upload_and_control_s": 1.0331347205210477,
+    "native_dispatch_and_sync_s": 128.06413060892373,
+    "reward_observation_and_download_s": 3.424120719311759,
+    "terminal_reset_s": 0.04733030963689089,
+    "total_vecenv_step_s": 132.56871635839343
+  },
+  "observation_initial_cpu_max_error": 8.742278367890322e-08,
+  "qpos_pointer_equal": true,
+  "reference_actor_device": "musa:0"
+}

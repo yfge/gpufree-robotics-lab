@@ -1,0 +1,6 @@
+{
+  "policy": "artifacts/g1-walking-finetune-seed123-r1/policy.zip",
+  "out": "artifacts/g1-walking-reloaded-all-traces-r2",
+  "seed": 20261129,
+  "mode": "fine-tune"
+}

@@ -1,0 +1,11 @@
+{
+  "vendor": "Mesa",
+  "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "version": "4.5 (Compatibility Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4",
+  "shape": [
+    540,
+    960,
+    3
+  ],
+  "pixel_std": 39.13053625535681
+}

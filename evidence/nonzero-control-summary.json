@@ -1,0 +1,26 @@
+[
+  {
+    "scene": "pendulum",
+    "steps": 64,
+    "nonzero_controls": true,
+    "first_qpos_error": 6.105940086875705e-09,
+    "max_cpu_native_qpos_error": 2.043196979606421e-06,
+    "final_cpu_native_qpos_error": 2.787642868762319e-07,
+    "host_exit_max_qpos_difference": 0.0,
+    "host_exit_allclose_at_5e_5": true,
+    "host_exit_enabled_in_training": true,
+    "source_npz": "nonzero-control-pendulum.npz"
+  },
+  {
+    "scene": "g1",
+    "steps": 64,
+    "nonzero_controls": true,
+    "first_qpos_error": 5.501035538202359e-08,
+    "max_cpu_native_qpos_error": 0.004072821501019772,
+    "final_cpu_native_qpos_error": 0.0009267091411217327,
+    "host_exit_max_qpos_difference": 0.0005013886839151382,
+    "host_exit_allclose_at_5e_5": false,
+    "host_exit_enabled_in_training": false,
+    "source_npz": "nonzero-control-g1.npz"
+  }
+]

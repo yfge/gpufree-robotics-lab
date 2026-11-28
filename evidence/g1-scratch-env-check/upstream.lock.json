@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/google-deepmind/mujoco_playground",
+  "commit": "e8fd2fb4b0372960b0fa785e08c31f1e0960b44e",
+  "files": [
+    {
+      "path": "rss2025/mujoco_playground/_src/locomotion/g1/base.py",
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_playground/e8fd2fb4b0372960b0fa785e08c31f1e0960b44e/rss2025/mujoco_playground/_src/locomotion/g1/base.py",
+      "sha256": "caf4b01cc370593b326dd470a34887a386b37612c6b38f2e4aa5b609e3a25d6c",
+      "bytes": 3953
+    },
+    {
+      "path": "rss2025/mujoco_playground/_src/locomotion/g1/g1_constants.py",
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_playground/e8fd2fb4b0372960b0fa785e08c31f1e0960b44e/rss2025/mujoco_playground/_src/locomotion/g1/g1_constants.py",
+      "sha256": "ba39f2e8a96c33c63d4177c4422a0410f9368e622bda847c5a0a93b57b604fb7",
+      "bytes": 2257
+    },
+    {
+      "path": "rss2025/mujoco_playground/_src/locomotion/g1/xmls/g1_mjx_feetonly.xml",
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_playground/e8fd2fb4b0372960b0fa785e08c31f1e0960b44e/rss2025/mujoco_playground/_src/locomotion/g1/xmls/g1_mjx_feetonly.xml",
+      "sha256": "fae73d06ae6957ab38e59c67cac5b3665db6de27cd741602dd93951e3f82b72c",
+      "bytes": 33663
+    },
+    {
+      "path": "rss2025/mujoco_playground/_src/locomotion/g1/xmls/scene_mjx_feetonly_flat_terrain.xml",
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_playground/e8fd2fb4b0372960b0fa785e08c31f1e0960b44e/rss2025/mujoco_playground/_src/locomotion/g1/xmls/scene_mjx_feetonly_flat_terrain.xml",
+      "sha256": "a05233736c914984859fc0c94161036363a8972760699a59471fdd2aecb0bf2e",
+      "bytes": 1672
+    },
+    {
+      "path": "rss2025/mujoco_playground/_src/locomotion/g1/xmls/scene_mjx_feetonly.xml",
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_playground/e8fd2fb4b0372960b0fa785e08c31f1e0960b44e/rss2025/mujoco_playground/_src/locomotion/g1/xmls/scene_mjx_feetonly.xml",
+      "sha256": "788a0dd038ac3842dd01dba9d92e824bfbdcb39e909a467de11393e661c177d5",
+      "bytes": 974
+    },
+    {
+      "path": "rss2025/mujoco_playground/_src/locomotion/g1/xmls/sensor.xml",
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_playground/e8fd2fb4b0372960b0fa785e08c31f1e0960b44e/rss2025/mujoco_playground/_src/locomotion/g1/xmls/sensor.xml",
+      "sha256": "9f290a8614700c4fe51323208bf91594d960bcf5622806aeda6f9722d754e56a",
+      "bytes": 915
+    },
+    {
+      "path": "rss2025/mujoco_playground/experimental/sim2sim/onnx/g1_policy.onnx",
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_playground/e8fd2fb4b0372960b0fa785e08c31f1e0960b44e/rss2025/mujoco_playground/experimental/sim2sim/onnx/g1_policy.onnx",
+      "sha256": "db2eb258494c1297c43d2b9ffa94cdbde97654c2a44cbab0b40fd4b990752a5b",
+      "bytes": 903543
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_playground/e8fd2fb4b0372960b0fa785e08c31f1e0960b44e/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+"""Build a GPUFree browser view from actual walking training/evaluation files."""
+import argparse
+import base64
+import html
+import json
+from pathlib import Path
+from urllib.parse import quote
+import os
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def build(run=None):
+    if run is None:
+        paths=sorted(ROOT.glob('artifacts/g1-walking-*/arguments.json'),key=lambda p:p.stat().st_mtime)
+        if not paths:return
+        run=paths[-1].parent
+    else:run=ROOT/run
+    def read(name,default):
+        try:return json.loads((run/name).read_text())
+        except (OSError,ValueError):return default
+    result=read('result.json',{});arguments=read('arguments.json',{})
+    evaluation=read('after-evaluation.json',[])
+    rows=[]
+    if (run/'metrics.jsonl').exists():
+        for line in (run/'metrics.jsonl').read_text().splitlines():
+            try:rows.append(json.loads(line))
+            except ValueError:pass
+    last=rows[-1] if rows else {}
+    points=' '.join(f'{40+row["steps"]/max(1,last.get("steps",1))*840:.1f},{220-(row.get("mean_episode_length") or 0)/500*190:.1f}' for row in rows)
+    def video(label):
+        file=run/f'{label}.mp4'
+        if not file.exists():return '<p>评估轨迹渲染完成后显示视频。</p>'
+        return '<video controls muted playsinline preload="metadata" src="data:video/mp4;base64,'+base64.b64encode(file.read_bytes()).decode()+'"></video>'
+    cells=''.join(f'<tr><td>{r["environment"]}</td><td>{r["seconds"]:.2f}</td><td>{r["forward_distance_m"]:.2f}</td><td>{r["foot_alternations"]}</td><td>{"通过" if r["walking_10s_passed"] else "未通过"}</td></tr>' for r in evaluation)
+    public=os.getenv('GPUFREE_BROWSER_PATH')
+    if not public and ROOT.is_relative_to(Path('/root')):public=str(ROOT.relative_to('/root'))
+    notebook='/lab/tree/'+quote(public+'/G1_Walking.ipynb',safe='/') if public else '../G1_Walking.ipynb'
+    completed='训练与评估已完成' if result else '正在运行 · 15 秒更新'
+    mode='PPO 残差微调 · 官方预训练基策略冻结' if arguments.get('mode')!='scratch' else '随机初始化 PPO · 未使用官方基策略控制'
+    text=f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15"><title>GPUFree · G1 十秒行走实验</title><style>
+body{{margin:0;background:#08141e;color:#ecf7f5;font:16px/1.7 system-ui,sans-serif}}main{{max-width:1120px;margin:auto;padding:28px}}.brand{{font-size:34px;font-weight:850;color:#67edb7}}h1{{font-size:38px;margin:20px 0}}h2{{font-size:24px}}p{{color:#adc7d0}}section{{background:#102530;padding:24px;margin:22px 0;border:1px solid #28424b;border-radius:12px}}.stats{{display:flex;gap:35px;flex-wrap:wrap}}strong{{color:#67edb7;font-size:28px}}a{{color:#78dcc6}}.videos{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}video{{width:100%;background:#02080b}}svg{{width:100%;max-height:260px}}table{{width:100%;border-collapse:collapse}}td,th{{border-bottom:1px solid #34515d;text-align:left;padding:8px}}.notice{{border-left:3px solid #e8c176;padding-left:15px;color:#e8d7b5}}@media(max-width:700px){{.videos{{grid-template-columns:1fr}}h1{{font-size:29px}}main{{padding:16px}}}}</style><main>
+<div class="brand">GPUFree <span style="font-size:15px;color:#a8c5ce">算力自由 · ROBOTICS LAB</span></div>
+<h1>G1 × MTT S4000：连续十秒行走实验</h1><p>{html.escape(completed)} · {html.escape(run.name)}</p>
+<p class="notice">{html.escape(mode)}。微调结果不能解释为从随机权重学会步态。训练前后分别独立评估，完整代码、权重与轨迹均保留。</p>
+<p><a target="_blank" href="{html.escape(notebook)}">打开 GPUFree 行走训练笔记本</a> · <a href="../docs/g1-walking-10s.md">技术记录</a></p>
+<section class="stats"><div>真实训练采样<br><strong>{result.get('timesteps',last.get('steps',0)):,}</strong></div><div>十秒行走评估通过<br><strong>{sum(r['walking_10s_passed'] for r in evaluation)} / {len(evaluation) if evaluation else '待评估'}</strong></div><div>物理 / 策略 / 梯度<br><strong>MUSA / S4000</strong></div></section>
+<section><h2>真实训练曲线</h2><p>纵轴：最近回合平均步数，500 步为 10 秒；横轴：训练采样。</p><svg viewBox="0 0 920 250"><path d="M40 25V220H900" stroke="#7499a7" fill="none"/><polyline points="{points}" stroke="#67edb7" stroke-width="3" fill="none"/><text x="3" y="28" fill="#a8c5ce">500</text><text x="40" y="245" fill="#a8c5ce">0</text><text x="750" y="245" fill="#a8c5ce">{last.get('steps',0):,}</text></svg></section>
+<section><h2>真实评估轨迹 · 25 fps / 1 倍速</h2><div class="videos"><div><h3>微调前</h3>{video('before')}</div><div><h3>本次微调后</h3>{video('after')}</div></div><p>GPU 物理轨迹由 CPU Mesa 渲染；视频不新增动力学积分。</p></section>
+<section><h2>逐回合验收</h2><p>10 秒未跌倒、前进至少 1 米、双脚至少 6 次交替抬升。仅验证固定平面和指定命令范围。</p><table><tr><th>环境</th><th>秒</th><th>前进 / 米</th><th>双脚交替</th><th>结果</th></tr>{cells}</table></section>
+<p>CPU：调度、NumPy 接口、视频渲染。MUSA：原生物理、官方基策略推理与残差策略训练。上游后端仍有已记录的碰撞测试失败，镜像冷启动尚未验收。</p></main></html>'''
+    dest=ROOT/'web/walking.html';dest.parent.mkdir(parents=True,exist_ok=True)
+    temporary=dest.with_suffix('.tmp');temporary.write_text(text);temporary.replace(dest)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--run');args=p.parse_args();build(args.run)

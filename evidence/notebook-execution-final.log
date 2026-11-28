@@ -1,0 +1,971 @@
+[NbConvertApp] Converting notebook Browser_Lab.ipynb to notebook
+/usr/local/lib/python3.10/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+{
+  "checked_at": "2026-11-28T08:59:22.049845+00:00",
+  "platform": "Linux-5.15.0-119-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "uid": 0,
+  "cpu_affinity": 128,
+  "devices": {
+    "/dev/dri/renderD132": {
+      "mode": "0o20660",
+      "read": true,
+      "write": true
+    },
+    "/dev/dri/card5": {
+      "mode": "0o20666",
+      "read": true,
+      "write": true
+    },
+    "/dev/mtgpu.4": {
+      "mode": "0o20666",
+      "read": true,
+      "write": true
+    }
+  },
+  "packages": {
+    "torch": "2.11.0.post1",
+    "torch_musa": "2.11.0.post1",
+    "numpy": "1.26.4",
+    "mujoco": "3.4.0",
+    "mujoco-warp": null,
+    "warp-lang": null,
+    "gymnasium": "1.2.1",
+    "stable-baselines3": "2.7.0",
+    "tensorboard": "2.20.0",
+    "jupyter-server-proxy": null,
+    "jax": null,
+    "jaxlib": null,
+    "reaf-sim": null
+  },
+  "commands": {
+    "gpu": {
+      "command": [
+        "mthreads-gmi"
+      ],
+      "exit_code": 0,
+      "stdout": "Sat Nov 28 16:59:22 2026\n---------------------------------------------------------------------\n    mthreads-gmi:2.4.2           Driver Version:5.2.0-server\n---------------------------------------------------------------------\nID   Name                 |PCIe                |%GPU  Mem             \n     Device Type   Perf   |Pcie Lane Width     |Temp  MPC Capable     \n                                               |      ECC Mode        \n+-------------------------------------------------------------------+\n0    MTT S4000            |00000000:32:00.0    |0%    0MiB(49152MiB)\n     Physical      N/A    |16x(16x)            |50C   YES             \n                                               |      N/A             \n---------------------------------------------------------------------\n\n---------------------------------------------------------------------\nProcesses:\nID   PID           Process name                           GPU Memory\n                                                               Usage\n+-------------------------------------------------------------------+\n   No running processes found\n---------------------------------------------------------------------\n",
+      "stderr": ""
+    },
+    "compiler": {
+      "command": [
+        "mcc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "clang version 14.0.0 (git@sh-code.mthreads.com:sw/mtcc.git 8a8cb2971e3084fc442baeacb7447e3d73263dc8)\nmcc version 5.2.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/local/musa/bin\n",
+      "stderr": ""
+    },
+    "musa_info": {
+      "command": [
+        "musaInfo"
+      ],
+      "exit_code": 0,
+      "stdout": "compiler: mcc\n--------------------------------------------------------------------------------\ndevice#                          0\nName:                            MTT S4000\nDriver Version:                  5.2\nRuntime Version:                 5.2\ncompute capability:              2.2\npciBusID:                        0x32\npciDeviceID:                     0x0\npciDomainID:                     0x0\nmultiProcessorCount:             56\nmaxThreadsPerMultiProcessor:     6144\nisMultiGpuBoard:                 1\nclockRate:                       1791 Mhz\nmemoryClockRate:                 8012 Mhz\nmemoryBusWidth:                  384\ntotalGlobalMem:                  47.90 GB\nsharedMemPerMultiprocessor:      72.00 KB\ntotalConstMem:                   8192\nsharedMemPerBlock:               72.00 KB\ncanMapHostMemory:                1\nregsPerBlock:                    131072\nwarpSize:                        128\nl2CacheSize:                     25165824\ncomputeMode:                     0\nmaxThreadsPerBlock:              1024\nmaxThreadsDim.x:                 1024\nmaxThreadsDim.y:                 1024\nmaxThreadsDim.z:                 1024\nmaxGridSize.x:                   2147483647\nmaxGridSize.y:                   2147483647\nmaxGridSize.z:                   2147483647\nconcurrentKernels:               1\ncooperativeLaunch:               1\ncooperativeMultiDeviceLaunch:    0\nisIntegrated:                    0\nmaxTexture1D:                    32768\nmaxTexture2D.width:              32768\nmaxTexture2D.height:             32768\nmaxTexture3D.width:              16384\nmaxTexture3D.height:             16384\nmaxTexture3D.depth:              2048\npeers:                           \nnon-peers:                       device#0 \nmemInfo.total:                   47.90 GB\nmemInfo.free:                    45.74 GB (95%)\n",
+      "stderr": ""
+    },
+    "disk": {
+      "command": [
+        "df",
+        "-h",
+        "/",
+        "/root/gpufree-data"
+      ],
+      "exit_code": 0,
+      "stdout": "Filesystem                                                         Size  Used Avail Use% Mounted on\noverlay                                                             30G  125M   30G   1% /\n/dev/mapper/lvmdata-pvc--ffff9ed8--0575--4722--a934--78cc0f6610e8   59G  1.2G   58G   2% /root/gpufree-data\n",
+      "stderr": ""
+    },
+    "mount": {
+      "command": [
+        "findmnt",
+        "-T",
+        "/root/gpufree-data",
+        "-o",
+        "TARGET,FSTYPE,OPTIONS"
+      ],
+      "exit_code": 0,
+      "stdout": "TARGET             FSTYPE OPTIONS\n/root/gpufree-data ext4   rw,relatime,stripe=32\n",
+      "stderr": ""
+    },
+    "egl": {
+      "available": false
+    },
+    "glx": {
+      "available": false
+    },
+    "libraries": {
+      "command": [
+        "sh",
+        "-c",
+        "ldconfig -p | sed -n '/libEGL\\|libGLX\\|OSMesa\\|libmusa/p'"
+      ],
+      "exit_code": 0,
+      "stdout": "\tlibmusadebugger.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libmusadebugger.so\n\tlibmusa_mesa_wsi.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libmusa_mesa_wsi.so\n\tlibmusa_dri_support.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libmusa_dri_support.so\n\tlibmusa.so.1 (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libmusa.so.1\n\tlibmusa.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libmusa.so\n\tlibGLX_mtgpu.so.0 (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libGLX_mtgpu.so.0\n\tlibGLX_mtgpu.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libGLX_mtgpu.so\n\tlibGLX_mesa.so.0 (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libGLX_mesa.so.0\n\tlibGLX.so.0 (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libGLX.so.0\n\tlibGLX.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libGLX.so\n\tlibEGL_mtgpu.so.0 (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libEGL_mtgpu.so.0\n\tlibEGL_mtgpu.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libEGL_mtgpu.so\n",
+      "stderr": ""
+    },
+    "services": {
+      "command": [
+        "ps",
+        "-eo",
+        "pid,comm"
+      ],
+      "exit_code": 0,
+      "stdout": "    PID COMMAND\n      1 tini\n     51 supervisord\n     66 jupyter-lab\n     67 sshd\n     92 bash\n   2703 python\n  15322 bash\n  15327 jupyter-nbconve\n  15328 python\n  15346 python\n  15382 ps\n",
+      "stderr": ""
+    },
+    "pci": {
+      "command": [
+        "sh",
+        "-c",
+        "lspci -nn | sed -n '/Moore Threads/p'"
+      ],
+      "exit_code": 0,
+      "stdout": "08:00.0 VGA compatible controller [0300]: Moore Threads Technology Co.,Ltd Device [1ed5:0327]\n08:00.1 Multimedia audio controller [0401]: Moore Threads Technology Co.,Ltd Device [1ed5:03ff]\n09:00.0 VGA compatible controller [0300]: Moore Threads Technology Co.,Ltd Device [1ed5:0327]\n09:00.1 Multimedia audio controller [0401]: Moore Threads Technology Co.,Ltd Device [1ed5:03ff]\n0e:00.0 VGA compatible controller [0300]: Moore Threads Technology Co.,Ltd Device [1ed5:0327]\n0e:00.1 Multimedia audio controller [0401]: Moore Threads Technology Co.,Ltd Device [1ed5:03ff]\n11:00.0 VGA compatible controller [0300]: Moore Threads Technology Co.,Ltd Device [1ed5:0327]\n11:00.1 Multimedia audio controller [0401]: Moore Threads Technology Co.,Ltd Device [1ed5:03ff]\n32:00.0 VGA compatible controller [0300]: Moore Threads Technology Co.,Ltd Device [1ed5:0327]\n32:00.1 Multimedia audio controller [0401]: Moore Threads Technology Co.,Ltd Device [1ed5:03ff]\n38:00.0 VGA compatible controller [0300]: Moore Threads Technology Co.,Ltd Device [1ed5:0327]\n38:00.1 Multimedia audio controller [0401]: Moore Threads Technology Co.,Ltd Device [1ed5:03ff]\n3b:00.0 VGA compatible controller [0300]: Moore Threads Technology Co.,Ltd Device [1ed5:0327]\n3b:00.1 Multimedia audio controller [0401]: Moore Threads Technology Co.,Ltd Device [1ed5:03ff]\n3c:00.0 VGA compatible controller [0300]: Moore Threads Technology Co.,Ltd Device [1ed5:0327]\n3c:00.1 Multimedia audio controller [0401]: Moore Threads Technology Co.,Ltd Device [1ed5:03ff]\n",
+      "stderr": ""
+    },
+    "firmware": {
+      "command": [
+        "sh",
+        "-c",
+        "mthreads-gmi -q | sed -n '/Driver Version\\|Product Name\\|DeviceType\\|MTBios Version/p'"
+      ],
+      "exit_code": 0,
+      "stdout": "Driver Version                                    :  5.2.0-server\n    Product Name                                  :  MTT S4000\n    DeviceType                                    :  Physical\n    MTBios Version                                :  3.4.8\n",
+      "stderr": ""
+    },
+    "torch_device": {
+      "command": [
+        "python3",
+        "-c",
+        "import torch, torch_musa; print(torch.__version__, torch_musa.__version__); print(torch.musa.is_available()); print(torch.musa.get_device_name(0))"
+      ],
+      "exit_code": 0,
+      "stdout": "2.11.0.post1 2.11.0.post1+b431668\nTrue\nMTT S4000\n",
+      "stderr": ""
+    }
+  },
+  "files": {
+    "/proc/self/status": "Uid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nCapInh:\t0000000000000000\nCapPrm:\t00000000a80425fb\nCapEff:\t00000000a80425fb\nCapBnd:\t00000000a80425fb\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nCpus_allowed_list:\t0-127",
+    "/sys/fs/cgroup/cpu.max": "3000000 100000\n",
+    "/sys/fs/cgroup/memory.max": "107374182400\n",
+    "/usr/local/musa/version.json": "{\n\t\"musa_toolkits\":\t{\n\t\t\"version\":\t\"5.2.0\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"20260602_master\",\n\t\t\"commit id\":\t\"8c44cbed02a79be2066f1f62bdca039177f71d51\",\n\t\t\"commit date\":\t\"2026-06-02 16:29:39 +0800\"\n\t},\n\t\"mcc\":\t{\n\t\t\"version\":\t\"5.2.0\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"8a8cb2971e3084fc442baeacb7447e3d73263dc8\",\n\t\t\"commit date\":\t\"2026-06-24 13:18:30 +0800\"\n\t},\n\t\"mtjpeg\":\t{\n\t\t\"version\":\t\"1.0.5\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"a9067e05bc481d7c5537fb0aacc37741debe043b\",\n\t\t\"commit date\":\t\"2026-06-06 13:07:55 +0800\"\n\t},\n\t\"mualg\":\t{\n\t\t\"version\":\t\"1.17.2\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"64ddc804d6f4392fb1527f253c1b5cb27da9a97f\",\n\t\t\"commit date\":\t\"2026-06-09 10:56:22 +0800\"\n\t},\n\t\"mublasLt\":\t{\n\t\t\"version\":\t\"1.13.0\",\n\t\t\"build archs\":\t\"22,31\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"05024b470c2b8965214b39f74f26c4628b2476f7\",\n\t\t\"commit date\":\t\"2026-06-12 17:38:48 +0800\"\n\t},\n\t\"mublas\":\t{\n\t\t\"version\":\t\"1.13.0\",\n\t\t\"build archs\":\t\"22,31\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"0e3e702e84bc0cca2146532e0a60089626f072d8\",\n\t\t\"commit date\":\t\"2026-06-17 18:14:46 +0800\"\n\t},\n\t\"mufft\":\t{\n\t\t\"version\":\t\"1.12.0\",\n\t\t\"build archs\":\t\"22;31\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"20260430_develop\",\n\t\t\"commit id\":\t\"4b628d8d0c8c2567fcf58fe3e69257a480d265b5\",\n\t\t\"commit date\":\t\"2026-04-30 10:51:14 +0800\"\n\t},\n\t\"mupp\":\t{\n\t\t\"version\":\t\"1.13.0\",\n\t\t\"build archs\":\t\"22;31\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"a6ec2ec756c6c056b136d3e697d1fff69c425e5b\",\n\t\t\"commit date\":\t\"2026-06-12 17:23:18 +0800\"\n\t},\n\t\"MUPTI\":\t{\n\t\t\"version\":\t\"1.3.0\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"62152354e4fa24111dd75a4787ac55999cd5d6fb\",\n\t\t\"commit date\":\t\"2026-06-17 11:00:54 +0800\"\n\t},\n\t\"murand\":\t{\n\t\t\"version\":\t\"1.3.0\",\n\t\t\"build archs\":\t\"22;31\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"20260325_develop\",\n\t\t\"commit id\":\t\"fb83ce7572d6377862849d9b8a932a93684bb363\",\n\t\t\"commit date\":\t\"2026-03-24 19:22:09 +0800\"\n\t},\n\t\"musa_runtime\":\t{\n\t\t\"version\":\t\"5.2.0\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"836c761ccbe5415c5e90347599889c0f5558f2df\",\n\t\t\"commit date\":\t\"2026-06-22 14:41:30 +0800\"\n\t},\n\t\"musify\":\t{\n\t\t\"version\":\t\"1.3.0\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"20260612_master\",\n\t\t\"commit id\":\t\"4cf23971a3d075d8c45602bbd240b02881685cf5\",\n\t\t\"commit date\":\t\"2026-06-12 10:11:24 +0800\"\n\t},\n\t\"musolver\":\t{\n\t\t\"version\":\t\"1.6.0\",\n\t\t\"build archs\":\t\"22,31\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"20260528_develop\",\n\t\t\"commit id\":\t\"7841b55db3cf9e2fb2a4d2a79637de860d36b704\",\n\t\t\"commit date\":\t\"2026-05-28 16:13:03 +0800\"\n\t},\n\t\"musparse\":\t{\n\t\t\"version\":\t\"1.7.0\",\n\t\t\"build archs\":\t\"22,31\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"20260527_develop\",\n\t\t\"commit id\":\t\"6bafe0cb41d329c40c457fa63a117a3309acb86d\",\n\t\t\"commit date\":\t\"2026-05-26 18:28:40 +0800\"\n\t},\n\t\"muthrust\":\t{\n\t\t\"version\":\t\"1.17.2\",\n\t\t\"git branch\":\t\"release_musa_5.2.0\",\n\t\t\"git tag\":\t\"No tag\",\n\t\t\"commit id\":\t\"01dcd7b43eef0b45dd023b9ac36a6d059fa8fc31\",\n\t\t\"commit date\":\t\"2026-06-09 10:58:18 +0800\"\n\t}\n}"
+  },
+  "display": {
+    "DISPLAY": ":20",
+    "MUJOCO_GL": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": null
+  },
+  "firmware": {
+    "status": "see commands.firmware",
+    "evidence": "read-only mthreads-gmi -q; no host changes"
+  }
+}
+Verified 64 official model files at 79a68d43c43bf2a2b281495be4c0fe7759506db2
+axinfra_home: /root/gpufree-data/g1-musa-20261128/sources/mujoco_warp_musa_c/dependencies/mujoco-musa/dependencies/axinfra/axinfra
+axInfrastructure 0.0.4 initialized:
+   MUSA Toolkit 5.2.0, Driver 5.2.0
+   Devices:
+     "cpu"      : "x86_64"
+     "musa:0"   : "MTT S4000" (48 GiB, mp_22, mempool supported)
+Loading mujoco musa kernels...
+[Info] found external kernel:_kinematics_root in module:mujoco_warp_musa
+[Info] launched kernel:_kinematics_root on [musa:0]
+[Info] found external kernel:_kinematics_level in module:mujoco_warp_musa
+[Info] launched kernel:_kinematics_level on [musa:0]
+[Info] found external kernel:_geom_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_geom_local_to_global on [musa:0]
+[Info] found external kernel:_site_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_site_local_to_global on [musa:0]
+[Info] found external kernel:_subtree_com_init in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_com_init on [musa:0]
+[Info] found external kernel:_subtree_com_acc in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_com_acc on [musa:0]
+[Info] found external kernel:_subtree_div in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_div on [musa:0]
+[Info] found external kernel:_cinert in module:mujoco_warp_musa
+[Info] launched kernel:_cinert on [musa:0]
+[Info] found external kernel:_cdof in module:mujoco_warp_musa
+[Info] launched kernel:_cdof on [musa:0]
+[Info] found external kernel:_cam_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_cam_local_to_global on [musa:0]
+[Info] found external kernel:_light_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_light_local_to_global on [musa:0]
+[Info] found external kernel:_flex_vertices in module:mujoco_warp_musa
+[Info] found external kernel:_flex_edges in module:mujoco_warp_musa
+[Info] found external kernel:_crb_accumulate in module:mujoco_warp_musa
+[Info] launched kernel:_crb_accumulate on [musa:0]
+[Info] found external kernel:_qM_sparse in module:mujoco_warp_musa
+[Info] launched kernel:_qM_sparse on [musa:0]
+[Info] found external kernel:_tendon_armature in module:mujoco_warp_musa
+[Info] found external kernel:_zero_nacon_ncollision in module:mujoco_warp_musa
+[Info] launched kernel:_zero_nacon_ncollision on [musa:0]
+[Info] found external kernel:_nxn_broadphase__kernel in module:mujoco_warp_musa
+[Info] launched kernel:_nxn_broadphase__kernel on [musa:0]
+[Info] found external kernel:_create_narrowphase_kernel___primitive_narrowphase in module:mujoco_warp_musa
+[Info] launched kernel:_create_narrowphase_kernel___primitive_narrowphase on [musa:0]
+[Info] found external kernel:_zero_constraint_counts in module:mujoco_warp_musa
+[Info] launched kernel:_zero_constraint_counts on [musa:0]
+[Info] found external kernel:_efc_equality_connect in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_weld in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_joint in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_flex in module:mujoco_warp_musa
+[Info] found external kernel:_num_equality in module:mujoco_warp_musa
+[Info] launched kernel:_num_equality on [musa:0]
+[Info] found external kernel:_efc_friction_dof in module:mujoco_warp_musa
+[Info] launched kernel:_efc_friction_dof on [musa:0]
+[Info] found external kernel:_efc_friction_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_limit_ball in module:mujoco_warp_musa
+[Info] found external kernel:_efc_limit_slide_hinge in module:mujoco_warp_musa
+[Info] launched kernel:_efc_limit_slide_hinge on [musa:0]
+[Info] found external kernel:_efc_limit_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_contact_pyramidal in module:mujoco_warp_musa
+[Info] launched kernel:_efc_contact_pyramidal on [musa:0]
+[Info] found external kernel:_transmission in module:mujoco_warp_musa
+[Info] launched kernel:_transmission on [musa:0]
+[Info] found external kernel:_sensor_pos in module:mujoco_warp_musa
+[Info] launched kernel:_sensor_pos on [musa:0]
+[Info] found external kernel:_limit_pos in module:mujoco_warp_musa
+[Info] found external kernel:_actuator_velocity__actuator_velocity in module:mujoco_warp_musa
+[Info] launched kernel:_actuator_velocity__actuator_velocity on [musa:0]
+[Info] found external kernel:_tendon_velocity__tendon_velocity in module:mujoco_warp_musa
+[Info] found external kernel:_comvel_root in module:mujoco_warp_musa
+[Info] launched kernel:_comvel_root on [musa:0]
+[Info] found external kernel:_comvel_level in module:mujoco_warp_musa
+[Info] launched kernel:_comvel_level on [musa:0]
+[Info] found external kernel:_spring_damper_dof_passive in module:mujoco_warp_musa
+[Info] launched kernel:_spring_damper_dof_passive on [musa:0]
+[Info] found external kernel:_flex_elasticity in module:mujoco_warp_musa
+[Info] found external kernel:_flex_bending in module:mujoco_warp_musa
+[Info] found external kernel:_qfrc_passive in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_passive on [musa:0]
+[Info] found external kernel:_cacc_world in module:mujoco_warp_musa
+[Info] launched kernel:_cacc_world on [musa:0]
+[Info] found external kernel:_cacc in module:mujoco_warp_musa
+[Info] launched kernel:_cacc on [musa:0]
+[Info] found external kernel:_cfrc in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc on [musa:0]
+[Info] found external kernel:_cfrc_backward in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc_backward on [musa:0]
+[Info] found external kernel:_qfrc_bias in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_bias on [musa:0]
+[Info] found external kernel:_tendon_dot in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_bias_coef in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_bias_qfrc in module:mujoco_warp_musa
+[Info] found external kernel:_sensor_vel in module:mujoco_warp_musa
+[Info] launched kernel:_sensor_vel on [musa:0]
+[Info] found external kernel:_limit_vel in module:mujoco_warp_musa
+[Info] found external kernel:_actuator_force in module:mujoco_warp_musa
+[Info] launched kernel:_actuator_force on [musa:0]
+[Info] found external kernel:_qfrc_actuator in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_actuator on [musa:0]
+[Info] found external kernel:_qfrc_smooth in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_smooth on [musa:0]
+[Info] found external kernel:_apply_ft in module:mujoco_warp_musa
+[Info] launched kernel:_apply_ft on [musa:0]
+[Info] found external kernel:_copy_CSR in module:mujoco_warp_musa
+[Info] launched kernel:_copy_CSR on [musa:0]
+[Info] found external kernel:_qLD_acc in module:mujoco_warp_musa
+[Info] launched kernel:_qLD_acc on [musa:0]
+[Info] found external kernel:_qLDiag_div in module:mujoco_warp_musa
+[Info] launched kernel:_qLDiag_div on [musa:0]
+[Info] found external kernel:_solve_LD_sparse_x_acc_up in module:mujoco_warp_musa
+[Info] launched kernel:_solve_LD_sparse_x_acc_up on [musa:0]
+[Info] found external kernel:_solve_LD_sparse_qLDiag_mul in module:mujoco_warp_musa
+[Info] launched kernel:_solve_LD_sparse_qLDiag_mul on [musa:0]
+[Info] found external kernel:_solve_LD_sparse_x_acc_down in module:mujoco_warp_musa
+[Info] launched kernel:_solve_LD_sparse_x_acc_down on [musa:0]
+[Info] found external kernel:solve_init_efc in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_efc on [musa:0]
+[Info] found external kernel:solve_init_jaref in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_jaref on [musa:0]
+[Info] found external kernel:mul_m_sparse_diag___mul_m_sparse_diag in module:mujoco_warp_musa
+[Info] launched kernel:mul_m_sparse_diag___mul_m_sparse_diag on [musa:0]
+[Info] found external kernel:mul_m_sparse_ij___mul_m_sparse_ij in module:mujoco_warp_musa
+[Info] launched kernel:mul_m_sparse_ij___mul_m_sparse_ij on [musa:0]
+[Info] found external kernel:update_constraint_init_cost in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_init_cost on [musa:0]
+[Info] found external kernel:update_constraint_efc in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_efc on [musa:0]
+[Info] found external kernel:update_constraint_init_qfrc_constraint in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_init_qfrc_constraint on [musa:0]
+[Info] found external kernel:update_constraint_gauss_cost__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_gauss_cost__kernel on [musa:0]
+[Info] found external kernel:update_gradient_zero_grad_dot in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_zero_grad_dot on [musa:0]
+[Info] found external kernel:update_gradient_grad in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_grad on [musa:0]
+[Info] found external kernel:update_gradient_JTDAJ_sparse_tiled__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_JTDAJ_sparse_tiled__kernel on [musa:0]
+[Info] found external kernel:update_gradient_set_h_qM_lower_sparse in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_set_h_qM_lower_sparse on [musa:0]
+[Info] found external kernel:update_gradient_cholesky__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_cholesky__kernel on [musa:0]
+[Info] found external kernel:solve_init_search in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_search on [musa:0]
+[Info] found external kernel:linesearch_jv_fused__kernel in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_jv_fused__kernel on [musa:0]
+[Info] found external kernel:linesearch_prepare_gauss in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_prepare_gauss on [musa:0]
+[Info] found external kernel:linesearch_prepare_quad in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_prepare_quad on [musa:0]
+[Info] found external kernel:linesearch_iterative in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_iterative on [musa:0]
+[Info] found external kernel:linesearch_qacc_ma in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_qacc_ma on [musa:0]
+[Info] found external kernel:linesearch_jaref in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_jaref on [musa:0]
+[Info] found external kernel:solve_zero_search_dot in module:mujoco_warp_musa
+[Info] launched kernel:solve_zero_search_dot on [musa:0]
+[Info] found external kernel:solve_search_update in module:mujoco_warp_musa
+[Info] launched kernel:solve_search_update on [musa:0]
+[Info] found external kernel:solve_done in module:mujoco_warp_musa
+[Info] launched kernel:solve_done on [musa:0]
+[Info] found external kernel:_sensor_touch in module:mujoco_warp_musa
+[Info] found external kernel:_sensor_tactile in module:mujoco_warp_musa
+[Info] found external kernel:_cfrc_ext in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc_ext on [musa:0]
+[Info] found external kernel:_cfrc_ext_equality in module:mujoco_warp_musa
+[Info] found external kernel:_cfrc_ext_contact in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc_ext_contact on [musa:0]
+[Info] found external kernel:_sensor_acc in module:mujoco_warp_musa
+[Info] launched kernel:_sensor_acc on [musa:0]
+[Info] found external kernel:_tendon_actuator_force_sensor in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_actuator_force_cutoff in module:mujoco_warp_musa
+[Info] found external kernel:_limit_frc in module:mujoco_warp_musa
+[Info] found external kernel:_qderiv_actuator_passive in module:mujoco_warp_musa
+[Info] launched kernel:_qderiv_actuator_passive on [musa:0]
+[Info] found external kernel:_qderiv_tendon_damping in module:mujoco_warp_musa
+[Info] launched kernel:_qderiv_tendon_damping on [musa:0]
+[Info] found external kernel:_next_activation in module:mujoco_warp_musa
+[Info] found external kernel:_next_velocity in module:mujoco_warp_musa
+[Info] launched kernel:_next_velocity on [musa:0]
+[Info] found external kernel:_next_position in module:mujoco_warp_musa
+[Info] launched kernel:_next_position on [musa:0]
+[Info] found external kernel:_next_time in module:mujoco_warp_musa
+[Info] launched kernel:_next_time on [musa:0]
+{
+  "scene": "g1",
+  "model_path": "/root/gpufree-data/g1-musa-20261128/reference/sources/menagerie/unitree_g1/scene_mjx.xml",
+  "mujoco": "3.4.0",
+  "worlds": 8,
+  "steps": 128,
+  "sim_seconds": 0.512,
+  "physics": "MooreThreads native C++/MUSA kernels via mujoco_warp.musa_api",
+  "state_device": "musa:0",
+  "torch_view_device": "musa:0",
+  "zero_copy_pointer_equal": true,
+  "state_shape": [
+    8,
+    36
+  ],
+  "nq": 36,
+  "nv": 35,
+  "nu": 29,
+  "all_worlds_finite": true,
+  "first_step_cpu_comparison": {
+    "qpos_max_abs_error": 8.270651630226666e-08,
+    "qvel_max_abs_error": 2.0557419784572595e-05,
+    "atol": 0.0005,
+    "rtol": 0.0005,
+    "qpos_allclose": true,
+    "qvel_allclose": true
+  },
+  "finite": true,
+  "max_total_contacts": 96,
+  "last_total_contacts": 96,
+  "multi_step_qpos_max_abs_error": 6.3644863202289015e-06,
+  "wall_seconds_including_cpu_reference_and_copies": 1.3394109471701086,
+  "gait_training": false
+}
+axinfra_home: /root/gpufree-data/g1-musa-20261128/sources/mujoco_warp_musa_c/dependencies/mujoco-musa/dependencies/axinfra/axinfra
+axInfrastructure 0.0.4 initialized:
+   MUSA Toolkit 5.2.0, Driver 5.2.0
+   Devices:
+     "cpu"      : "x86_64"
+     "musa:0"   : "MTT S4000" (48 GiB, mp_22, mempool supported)
+Loading mujoco musa kernels...
+/root/gpufree-data/g1-musa-20261128/.venv/lib/python3.10/site-packages/stable_baselines3/common/on_policy_algorithm.py:150: UserWarning: You are trying to run PPO on the GPU, but it is primarily intended to run on the CPU when not using a CNN policy (you are using ActorCriticPolicy which should be a MlpPolicy). See https://github.com/DLR-RM/stable-baselines3/issues/1245 for more info. You can pass `device='cpu'` or `export CUDA_VISIBLE_DEVICES=` to force using the CPU.Note: The model will train, but the GPU utilization will be poor and the training might take longer than on CPU.
+  warnings.warn(
+[Info] found external kernel:reset_data__reset_xfrc_applied in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_xfrc_applied on [musa:0]
+[Info] found external kernel:reset_data__reset_qM in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_qM on [musa:0]
+[Info] found external kernel:reset_data__reset_mocap in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_mocap on [musa:0]
+[Info] found external kernel:reset_data__reset_contact in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_contact on [musa:0]
+[Info] found external kernel:reset_data__reset_nworld in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_nworld on [musa:0]
+[Info] found external kernel:_kinematics_root in module:mujoco_warp_musa
+[Info] launched kernel:_kinematics_root on [musa:0]
+[Info] found external kernel:_kinematics_level in module:mujoco_warp_musa
+[Info] launched kernel:_kinematics_level on [musa:0]
+[Info] found external kernel:_geom_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_geom_local_to_global on [musa:0]
+[Info] found external kernel:_site_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_site_local_to_global on [musa:0]
+[Info] found external kernel:_subtree_com_init in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_com_init on [musa:0]
+[Info] found external kernel:_subtree_com_acc in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_com_acc on [musa:0]
+[Info] found external kernel:_subtree_div in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_div on [musa:0]
+[Info] found external kernel:_cinert in module:mujoco_warp_musa
+[Info] launched kernel:_cinert on [musa:0]
+[Info] found external kernel:_cdof in module:mujoco_warp_musa
+[Info] launched kernel:_cdof on [musa:0]
+[Info] found external kernel:_cam_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_cam_local_to_global on [musa:0]
+[Info] found external kernel:_light_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_light_local_to_global on [musa:0]
+[Info] found external kernel:_flex_vertices in module:mujoco_warp_musa
+[Info] found external kernel:_flex_edges in module:mujoco_warp_musa
+[Info] found external kernel:_crb_accumulate in module:mujoco_warp_musa
+[Info] launched kernel:_crb_accumulate on [musa:0]
+[Info] found external kernel:_qM_sparse in module:mujoco_warp_musa
+[Info] launched kernel:_qM_sparse on [musa:0]
+[Info] found external kernel:_tendon_armature in module:mujoco_warp_musa
+[Info] found external kernel:_zero_nacon_ncollision in module:mujoco_warp_musa
+[Info] launched kernel:_zero_nacon_ncollision on [musa:0]
+[Info] found external kernel:_nxn_broadphase__kernel in module:mujoco_warp_musa
+[Info] launched kernel:_nxn_broadphase__kernel on [musa:0]
+[Info] found external kernel:_create_narrowphase_kernel___primitive_narrowphase in module:mujoco_warp_musa
+[Info] launched kernel:_create_narrowphase_kernel___primitive_narrowphase on [musa:0]
+[Info] found external kernel:_zero_constraint_counts in module:mujoco_warp_musa
+[Info] launched kernel:_zero_constraint_counts on [musa:0]
+[Info] found external kernel:_efc_equality_connect in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_weld in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_joint in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_flex in module:mujoco_warp_musa
+[Info] found external kernel:_num_equality in module:mujoco_warp_musa
+[Info] launched kernel:_num_equality on [musa:0]
+[Info] found external kernel:_efc_friction_dof in module:mujoco_warp_musa
+[Info] launched kernel:_efc_friction_dof on [musa:0]
+[Info] found external kernel:_efc_friction_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_limit_ball in module:mujoco_warp_musa
+[Info] found external kernel:_efc_limit_slide_hinge in module:mujoco_warp_musa
+[Info] launched kernel:_efc_limit_slide_hinge on [musa:0]
+[Info] found external kernel:_efc_limit_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_contact_pyramidal in module:mujoco_warp_musa
+[Info] launched kernel:_efc_contact_pyramidal on [musa:0]
+[Info] found external kernel:_transmission in module:mujoco_warp_musa
+[Info] launched kernel:_transmission on [musa:0]
+[Info] found external kernel:_sensor_pos in module:mujoco_warp_musa
+[Info] launched kernel:_sensor_pos on [musa:0]
+[Info] found external kernel:_limit_pos in module:mujoco_warp_musa
+[Info] found external kernel:_actuator_velocity__actuator_velocity in module:mujoco_warp_musa
+[Info] launched kernel:_actuator_velocity__actuator_velocity on [musa:0]
+[Info] found external kernel:_tendon_velocity__tendon_velocity in module:mujoco_warp_musa
+[Info] found external kernel:_comvel_root in module:mujoco_warp_musa
+[Info] launched kernel:_comvel_root on [musa:0]
+[Info] found external kernel:_comvel_level in module:mujoco_warp_musa
+[Info] launched kernel:_comvel_level on [musa:0]
+[Info] found external kernel:_spring_damper_dof_passive in module:mujoco_warp_musa
+[Info] launched kernel:_spring_damper_dof_passive on [musa:0]
+[Info] found external kernel:_flex_elasticity in module:mujoco_warp_musa
+[Info] found external kernel:_flex_bending in module:mujoco_warp_musa
+[Info] found external kernel:_qfrc_passive in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_passive on [musa:0]
+[Info] found external kernel:_cacc_world in module:mujoco_warp_musa
+[Info] launched kernel:_cacc_world on [musa:0]
+[Info] found external kernel:_cacc in module:mujoco_warp_musa
+[Info] launched kernel:_cacc on [musa:0]
+[Info] found external kernel:_cfrc in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc on [musa:0]
+[Info] found external kernel:_cfrc_backward in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc_backward on [musa:0]
+[Info] found external kernel:_qfrc_bias in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_bias on [musa:0]
+[Info] found external kernel:_tendon_dot in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_bias_coef in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_bias_qfrc in module:mujoco_warp_musa
+[Info] found external kernel:_sensor_vel in module:mujoco_warp_musa
+[Info] launched kernel:_sensor_vel on [musa:0]
+[Info] found external kernel:_limit_vel in module:mujoco_warp_musa
+[Info] found external kernel:_actuator_force in module:mujoco_warp_musa
+[Info] launched kernel:_actuator_force on [musa:0]
+[Info] found external kernel:_qfrc_actuator in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_actuator on [musa:0]
+[Info] found external kernel:_qfrc_smooth in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_smooth on [musa:0]
+[Info] found external kernel:_apply_ft in module:mujoco_warp_musa
+[Info] launched kernel:_apply_ft on [musa:0]
+[Info] found external kernel:_copy_CSR in module:mujoco_warp_musa
+[Info] launched kernel:_copy_CSR on [musa:0]
+[Info] found external kernel:_qLD_acc in module:mujoco_warp_musa
+[Info] launched kernel:_qLD_acc on [musa:0]
+[Info] found external kernel:_qLDiag_div in module:mujoco_warp_musa
+[Info] launched kernel:_qLDiag_div on [musa:0]
+[Info] found external kernel:_solve_LD_sparse_x_acc_up in module:mujoco_warp_musa
+[Info] launched kernel:_solve_LD_sparse_x_acc_up on [musa:0]
+[Info] found external kernel:_solve_LD_sparse_qLDiag_mul in module:mujoco_warp_musa
+[Info] launched kernel:_solve_LD_sparse_qLDiag_mul on [musa:0]
+[Info] found external kernel:_solve_LD_sparse_x_acc_down in module:mujoco_warp_musa
+[Info] launched kernel:_solve_LD_sparse_x_acc_down on [musa:0]
+[Info] found external kernel:solve_init_efc in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_efc on [musa:0]
+[Info] found external kernel:solve_init_jaref in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_jaref on [musa:0]
+[Info] found external kernel:mul_m_sparse_diag___mul_m_sparse_diag in module:mujoco_warp_musa
+[Info] launched kernel:mul_m_sparse_diag___mul_m_sparse_diag on [musa:0]
+[Info] found external kernel:mul_m_sparse_ij___mul_m_sparse_ij in module:mujoco_warp_musa
+[Info] launched kernel:mul_m_sparse_ij___mul_m_sparse_ij on [musa:0]
+[Info] found external kernel:update_constraint_init_cost in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_init_cost on [musa:0]
+[Info] found external kernel:update_constraint_efc in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_efc on [musa:0]
+[Info] found external kernel:update_constraint_init_qfrc_constraint in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_init_qfrc_constraint on [musa:0]
+[Info] found external kernel:update_constraint_gauss_cost__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_gauss_cost__kernel on [musa:0]
+[Info] found external kernel:update_gradient_zero_grad_dot in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_zero_grad_dot on [musa:0]
+[Info] found external kernel:update_gradient_grad in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_grad on [musa:0]
+[Info] found external kernel:update_gradient_JTDAJ_sparse_tiled__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_JTDAJ_sparse_tiled__kernel on [musa:0]
+[Info] found external kernel:update_gradient_set_h_qM_lower_sparse in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_set_h_qM_lower_sparse on [musa:0]
+[Info] found external kernel:update_gradient_cholesky__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_cholesky__kernel on [musa:0]
+[Info] found external kernel:solve_init_search in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_search on [musa:0]
+[Info] found external kernel:linesearch_jv_fused__kernel in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_jv_fused__kernel on [musa:0]
+[Info] found external kernel:linesearch_prepare_gauss in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_prepare_gauss on [musa:0]
+[Info] found external kernel:linesearch_prepare_quad in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_prepare_quad on [musa:0]
+[Info] found external kernel:linesearch_iterative in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_iterative on [musa:0]
+[Info] found external kernel:linesearch_qacc_ma in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_qacc_ma on [musa:0]
+[Info] found external kernel:linesearch_jaref in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_jaref on [musa:0]
+[Info] found external kernel:solve_zero_search_dot in module:mujoco_warp_musa
+[Info] launched kernel:solve_zero_search_dot on [musa:0]
+[Info] found external kernel:solve_search_update in module:mujoco_warp_musa
+[Info] launched kernel:solve_search_update on [musa:0]
+[Info] found external kernel:solve_done in module:mujoco_warp_musa
+[Info] launched kernel:solve_done on [musa:0]
+[Info] found external kernel:_sensor_touch in module:mujoco_warp_musa
+[Info] found external kernel:_sensor_tactile in module:mujoco_warp_musa
+[Info] found external kernel:_cfrc_ext in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc_ext on [musa:0]
+[Info] found external kernel:_cfrc_ext_equality in module:mujoco_warp_musa
+[Info] found external kernel:_cfrc_ext_contact in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc_ext_contact on [musa:0]
+[Info] found external kernel:_sensor_acc in module:mujoco_warp_musa
+[Info] launched kernel:_sensor_acc on [musa:0]
+[Info] found external kernel:_tendon_actuator_force_sensor in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_actuator_force_cutoff in module:mujoco_warp_musa
+[Info] found external kernel:_limit_frc in module:mujoco_warp_musa
+[Info] found external kernel:_qderiv_actuator_passive in module:mujoco_warp_musa
+[Info] launched kernel:_qderiv_actuator_passive on [musa:0]
+[Info] found external kernel:_qderiv_tendon_damping in module:mujoco_warp_musa
+[Info] launched kernel:_qderiv_tendon_damping on [musa:0]
+[Info] found external kernel:_next_activation in module:mujoco_warp_musa
+[Info] found external kernel:_next_velocity in module:mujoco_warp_musa
+[Info] launched kernel:_next_velocity on [musa:0]
+[Info] found external kernel:_next_position in module:mujoco_warp_musa
+[Info] launched kernel:_next_position on [musa:0]
+[Info] found external kernel:_next_time in module:mujoco_warp_musa
+[Info] launched kernel:_next_time on [musa:0]
+{"steps": 1024, "elapsed_seconds": 9.846651279134676, "mean_episode_return": 21.544992643001024, "mean_episode_length": 59.5625, "optimization_epochs": 0, "policy_device": "musa", "physics": "native MUSA", "musa_allocated_bytes": 88064}
+{"steps": 2048, "elapsed_seconds": 26.45016995095648, "mean_episode_return": 21.265553317643935, "mean_episode_length": 59.78125, "optimization_epochs": 4, "policy_device": "musa", "physics": "native MUSA", "musa_allocated_bytes": 329216, "train/learning_rate": 0.0003, "train/entropy_loss": -41.140154123306274, "train/policy_gradient_loss": -0.03236080950591713, "train/value_loss": 27.67148983478546, "train/approx_kl": 0.006331214681267738, "train/clip_fraction": 0.02734375, "train/loss": 13.24364948272705, "train/explained_variance": -0.030136942863464355, "train/std": 0.9994028210639954, "train/n_updates": 4.0, "train/clip_range": 0.2}
+{"steps": 3072, "elapsed_seconds": 36.294834504136816, "mean_episode_return": 21.252637327008415, "mean_episode_length": 59.770833333333336, "optimization_epochs": 8, "policy_device": "musa", "physics": "native MUSA", "musa_allocated_bytes": 329216, "train/learning_rate": 0.0003, "train/entropy_loss": -41.12444591522217, "train/policy_gradient_loss": -0.02325458690756932, "train/value_loss": 23.13504958152771, "train/approx_kl": 0.003988279495388269, "train/clip_fraction": 0.0048828125, "train/loss": 11.999552726745605, "train/explained_variance": -0.005866646766662598, "train/std": 0.998837411403656, "train/n_updates": 8.0, "train/clip_range": 0.2}
+{"steps": 4096, "elapsed_seconds": 46.16214603302069, "mean_episode_return": 21.42303389593144, "mean_episode_length": 59.859375, "optimization_epochs": 12, "policy_device": "musa", "physics": "native MUSA", "musa_allocated_bytes": 329216, "train/learning_rate": 0.0003, "train/entropy_loss": -41.10305643081665, "train/policy_gradient_loss": -0.020329272956587374, "train/value_loss": 23.70375692844391, "train/approx_kl": 0.0037656256463378668, "train/clip_fraction": 0.00732421875, "train/loss": 11.35205364227295, "train/explained_variance": 0.005858182907104492, "train/std": 0.9978294968605042, "train/n_updates": 12.0, "train/clip_range": 0.2}
+{
+  "task": "g1",
+  "seed": 42,
+  "pretrained_weights": false,
+  "timesteps": 4096,
+  "worlds": 8,
+  "physics": "native MUSA MuJoCo kernels",
+  "policy_device": "musa",
+  "physics_state_devices": [
+    "musa:0",
+    "musa:0",
+    "musa:0"
+  ],
+  "zero_copy_state_pointer_equal": true,
+  "host_work": "Python scheduling, NumPy VecEnv observation/action boundary, evaluation and CPU Mesa rendering",
+  "cpu_dynamics_integration": false,
+  "mujoco": "3.4.0",
+  "audited_cpu_mj_step_calls": 0,
+  "graph_capture": false,
+  "host_early_stop": false,
+  "environment_wall_profile": {
+    "vector_steps": 512,
+    "action_upload_and_control_s": 0.1760309897363186,
+    "native_dispatch_and_sync_s": 36.80967661598697,
+    "reward_observation_and_download_s": 0.9813595791347325,
+    "terminal_reset_s": 0.08506035059690475,
+    "total_vecenv_step_s": 38.05212753545493
+  },
+  "profile_note": "Wall-clock stages include Python dispatch and synchronization; these are not pure GPU kernel timings",
+  "wall_seconds": 46.26741032814607,
+  "training_transitions_per_second": 88.52883640881585,
+  "optimization_epochs": 16,
+  "adam_step_counters": [
+    64
+  ],
+  "before_sha256": "2eb79f5dc27057d3e4472ebabee309789e8ede8140d054986108cfedc0362668",
+  "after_sha256": "c4a7e41cc534efa8d311fc6f8aadc2c825251cc32761dc3adc9b9ebc3002c2cc",
+  "parameters_changed": true,
+  "parameter_devices": [
+    "musa:0"
+  ],
+  "gradient_devices": [
+    "musa:0"
+  ],
+  "baseline_returns": [
+    48.72651521116495,
+    49.43106848746538,
+    49.43973035365343,
+    49.68239992111921,
+    50.09566089510918,
+    49.90384034067392,
+    50.694136805832386,
+    51.51739493757486,
+    48.796464905142784,
+    51.892284609377384
+  ],
+  "baseline_lengths": [
+    60,
+    61,
+    61,
+    61,
+    62,
+    62,
+    63,
+    64,
+    60,
+    64
+  ],
+  "trained_returns": [
+    48.70856311172247,
+    49.396974354982376,
+    49.40745958685875,
+    49.64703291654587,
+    49.77176842838526,
+    50.55646124482155,
+    50.057963751256466,
+    51.371424823999405,
+    49.610963709652424,
+    48.77691591531038
+  ],
+  "trained_lengths": [
+    60,
+    61,
+    61,
+    61,
+    61,
+    62,
+    62,
+    63,
+    61,
+    60
+  ],
+  "evaluation_seed": 20261128,
+  "evaluation_episodes": 10,
+  "before_video": {
+    "return": 50.73264531046152,
+    "control_steps": 63,
+    "sim_seconds": 1.26,
+    "video_fps": 25.0,
+    "seed": 777
+  },
+  "after_video": {
+    "return": 50.59862220287323,
+    "control_steps": 62,
+    "sim_seconds": 1.24,
+    "video_fps": 25.0,
+    "seed": 777
+  },
+  "g1_walking_learned": false
+}
+axinfra_home: /root/gpufree-data/g1-musa-20261128/sources/mujoco_warp_musa_c/dependencies/mujoco-musa/dependencies/axinfra/axinfra
+axInfrastructure 0.0.4 initialized:
+   MUSA Toolkit 5.2.0, Driver 5.2.0
+   Devices:
+     "cpu"      : "x86_64"
+     "musa:0"   : "MTT S4000" (48 GiB, mp_22, mempool supported)
+Loading mujoco musa kernels...
+/root/gpufree-data/g1-musa-20261128/.venv/lib/python3.10/site-packages/stable_baselines3/common/on_policy_algorithm.py:150: UserWarning: You are trying to run PPO on the GPU, but it is primarily intended to run on the CPU when not using a CNN policy (you are using ActorCriticPolicy which should be a MlpPolicy). See https://github.com/DLR-RM/stable-baselines3/issues/1245 for more info. You can pass `device='cpu'` or `export CUDA_VISIBLE_DEVICES=` to force using the CPU.Note: The model will train, but the GPU utilization will be poor and the training might take longer than on CPU.
+  warnings.warn(
+[Info] found external kernel:reset_data__reset_xfrc_applied in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_xfrc_applied on [musa:0]
+[Info] found external kernel:reset_data__reset_qM in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_qM on [musa:0]
+[Info] found external kernel:reset_data__reset_mocap in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_mocap on [musa:0]
+[Info] found external kernel:reset_data__reset_contact in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_contact on [musa:0]
+[Info] found external kernel:reset_data__reset_nworld in module:mujoco_warp_musa
+[Info] launched kernel:reset_data__reset_nworld on [musa:0]
+[Info] found external kernel:_kinematics_root in module:mujoco_warp_musa
+[Info] launched kernel:_kinematics_root on [musa:0]
+[Info] found external kernel:_kinematics_level in module:mujoco_warp_musa
+[Info] launched kernel:_kinematics_level on [musa:0]
+[Info] found external kernel:_geom_local_to_global in module:mujoco_warp_musa
+[Info] launched kernel:_geom_local_to_global on [musa:0]
+[Info] found external kernel:_site_local_to_global in module:mujoco_warp_musa
+[Info] found external kernel:_subtree_com_init in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_com_init on [musa:0]
+[Info] found external kernel:_subtree_com_acc in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_com_acc on [musa:0]
+[Info] found external kernel:_subtree_div in module:mujoco_warp_musa
+[Info] launched kernel:_subtree_div on [musa:0]
+[Info] found external kernel:_cinert in module:mujoco_warp_musa
+[Info] launched kernel:_cinert on [musa:0]
+[Info] found external kernel:_cdof in module:mujoco_warp_musa
+[Info] launched kernel:_cdof on [musa:0]
+[Info] found external kernel:_cam_local_to_global in module:mujoco_warp_musa
+[Info] found external kernel:_light_local_to_global in module:mujoco_warp_musa
+[Info] found external kernel:_flex_vertices in module:mujoco_warp_musa
+[Info] found external kernel:_flex_edges in module:mujoco_warp_musa
+[Info] found external kernel:_crb_accumulate in module:mujoco_warp_musa
+[Info] launched kernel:_crb_accumulate on [musa:0]
+[Info] found external kernel:_qM_dense in module:mujoco_warp_musa
+[Info] launched kernel:_qM_dense on [musa:0]
+[Info] found external kernel:_tendon_armature in module:mujoco_warp_musa
+[Info] found external kernel:_zero_nacon_ncollision in module:mujoco_warp_musa
+[Info] launched kernel:_zero_nacon_ncollision on [musa:0]
+[Info] found external kernel:_nxn_broadphase__kernel in module:mujoco_warp_musa
+[Info] found external kernel:_create_narrowphase_kernel___primitive_narrowphase in module:mujoco_warp_musa
+[Info] launched kernel:_create_narrowphase_kernel___primitive_narrowphase on [musa:0]
+[Info] found external kernel:_zero_constraint_counts in module:mujoco_warp_musa
+[Info] launched kernel:_zero_constraint_counts on [musa:0]
+[Info] found external kernel:_efc_equality_connect in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_weld in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_joint in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_equality_flex in module:mujoco_warp_musa
+[Info] found external kernel:_num_equality in module:mujoco_warp_musa
+[Info] launched kernel:_num_equality on [musa:0]
+[Info] found external kernel:_efc_friction_dof in module:mujoco_warp_musa
+[Info] launched kernel:_efc_friction_dof on [musa:0]
+[Info] found external kernel:_efc_friction_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_limit_ball in module:mujoco_warp_musa
+[Info] found external kernel:_efc_limit_slide_hinge in module:mujoco_warp_musa
+[Info] launched kernel:_efc_limit_slide_hinge on [musa:0]
+[Info] found external kernel:_efc_limit_tendon in module:mujoco_warp_musa
+[Info] found external kernel:_efc_contact_pyramidal in module:mujoco_warp_musa
+[Info] launched kernel:_efc_contact_pyramidal on [musa:0]
+[Info] found external kernel:_transmission in module:mujoco_warp_musa
+[Info] launched kernel:_transmission on [musa:0]
+[Info] found external kernel:_sensor_pos in module:mujoco_warp_musa
+[Info] found external kernel:_limit_pos in module:mujoco_warp_musa
+[Info] found external kernel:_actuator_velocity__actuator_velocity in module:mujoco_warp_musa
+[Info] launched kernel:_actuator_velocity__actuator_velocity on [musa:0]
+[Info] found external kernel:_tendon_velocity__tendon_velocity in module:mujoco_warp_musa
+[Info] found external kernel:_comvel_root in module:mujoco_warp_musa
+[Info] launched kernel:_comvel_root on [musa:0]
+[Info] found external kernel:_comvel_level in module:mujoco_warp_musa
+[Info] launched kernel:_comvel_level on [musa:0]
+[Info] found external kernel:_spring_damper_dof_passive in module:mujoco_warp_musa
+[Info] launched kernel:_spring_damper_dof_passive on [musa:0]
+[Info] found external kernel:_flex_elasticity in module:mujoco_warp_musa
+[Info] found external kernel:_flex_bending in module:mujoco_warp_musa
+[Info] found external kernel:_qfrc_passive in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_passive on [musa:0]
+[Info] found external kernel:_cacc_world in module:mujoco_warp_musa
+[Info] launched kernel:_cacc_world on [musa:0]
+[Info] found external kernel:_cacc in module:mujoco_warp_musa
+[Info] launched kernel:_cacc on [musa:0]
+[Info] found external kernel:_cfrc in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc on [musa:0]
+[Info] found external kernel:_cfrc_backward in module:mujoco_warp_musa
+[Info] launched kernel:_cfrc_backward on [musa:0]
+[Info] found external kernel:_qfrc_bias in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_bias on [musa:0]
+[Info] found external kernel:_tendon_dot in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_bias_coef in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_bias_qfrc in module:mujoco_warp_musa
+[Info] found external kernel:_sensor_vel in module:mujoco_warp_musa
+[Info] found external kernel:_limit_vel in module:mujoco_warp_musa
+[Info] found external kernel:_actuator_force in module:mujoco_warp_musa
+[Info] launched kernel:_actuator_force on [musa:0]
+[Info] found external kernel:_qfrc_actuator in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_actuator on [musa:0]
+[Info] found external kernel:_qfrc_smooth in module:mujoco_warp_musa
+[Info] launched kernel:_qfrc_smooth on [musa:0]
+[Info] found external kernel:_apply_ft in module:mujoco_warp_musa
+[Info] launched kernel:_apply_ft on [musa:0]
+[Info] found external kernel:_tile_cholesky_factorize_solve__cholesky_factorize_solve in module:mujoco_warp_musa
+[Info] launched kernel:_tile_cholesky_factorize_solve__cholesky_factorize_solve on [musa:0]
+[Info] found external kernel:solve_init_efc in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_efc on [musa:0]
+[Info] found external kernel:solve_init_jaref in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_jaref on [musa:0]
+[Info] found external kernel:mul_m_dense___mul_m_dense in module:mujoco_warp_musa
+[Info] launched kernel:mul_m_dense___mul_m_dense on [musa:0]
+[Info] found external kernel:update_constraint_init_cost in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_init_cost on [musa:0]
+[Info] found external kernel:update_constraint_efc in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_efc on [musa:0]
+[Info] found external kernel:update_constraint_init_qfrc_constraint in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_init_qfrc_constraint on [musa:0]
+[Info] found external kernel:update_constraint_gauss_cost__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_constraint_gauss_cost__kernel on [musa:0]
+[Info] found external kernel:update_gradient_zero_grad_dot in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_zero_grad_dot on [musa:0]
+[Info] found external kernel:update_gradient_grad in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_grad on [musa:0]
+[Info] found external kernel:update_gradient_JTDAJ_dense_tiled__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_JTDAJ_dense_tiled__kernel on [musa:0]
+[Info] found external kernel:update_gradient_cholesky__kernel in module:mujoco_warp_musa
+[Info] launched kernel:update_gradient_cholesky__kernel on [musa:0]
+[Info] found external kernel:solve_init_search in module:mujoco_warp_musa
+[Info] launched kernel:solve_init_search on [musa:0]
+[Info] found external kernel:linesearch_jv_fused__kernel in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_jv_fused__kernel on [musa:0]
+[Info] found external kernel:linesearch_prepare_gauss in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_prepare_gauss on [musa:0]
+[Info] found external kernel:linesearch_prepare_quad in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_prepare_quad on [musa:0]
+[Info] found external kernel:linesearch_iterative in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_iterative on [musa:0]
+[Info] found external kernel:linesearch_qacc_ma in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_qacc_ma on [musa:0]
+[Info] found external kernel:linesearch_jaref in module:mujoco_warp_musa
+[Info] launched kernel:linesearch_jaref on [musa:0]
+[Info] found external kernel:solve_zero_search_dot in module:mujoco_warp_musa
+[Info] launched kernel:solve_zero_search_dot on [musa:0]
+[Info] found external kernel:solve_search_update in module:mujoco_warp_musa
+[Info] launched kernel:solve_search_update on [musa:0]
+[Info] found external kernel:solve_done in module:mujoco_warp_musa
+[Info] launched kernel:solve_done on [musa:0]
+[Info] found external kernel:_sensor_touch in module:mujoco_warp_musa
+[Info] found external kernel:_sensor_tactile in module:mujoco_warp_musa
+[Info] found external kernel:_sensor_acc in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_actuator_force_sensor in module:mujoco_warp_musa
+[Info] found external kernel:_tendon_actuator_force_cutoff in module:mujoco_warp_musa
+[Info] found external kernel:_limit_frc in module:mujoco_warp_musa
+[Info] found external kernel:_rk_accumulate_velocity_acceleration in module:mujoco_warp_musa
+[Info] launched kernel:_rk_accumulate_velocity_acceleration on [musa:0]
+[Info] found external kernel:_next_position in module:mujoco_warp_musa
+[Info] launched kernel:_next_position on [musa:0]
+[Info] found external kernel:_next_velocity in module:mujoco_warp_musa
+[Info] launched kernel:_next_velocity on [musa:0]
+[Info] found external kernel:_next_activation in module:mujoco_warp_musa
+[Info] found external kernel:_next_time in module:mujoco_warp_musa
+[Info] launched kernel:_next_time on [musa:0]
+{"steps": 2048, "elapsed_seconds": 3.1591671749483794, "mean_episode_return": 7.34, "mean_episode_length": 8.34, "optimization_epochs": 0, "policy_device": "musa", "physics": "native MUSA", "musa_allocated_bytes": 43520}
+{"steps": 4096, "elapsed_seconds": 13.383613912854344, "mean_episode_return": 9.42, "mean_episode_length": 10.42, "optimization_epochs": 10, "policy_device": "musa", "physics": "native MUSA", "musa_allocated_bytes": 161792, "train/learning_rate": 0.0003, "train/entropy_loss": -1.4112690463662148, "train/policy_gradient_loss": -0.019721275952178985, "train/value_loss": 21.910761666297912, "train/approx_kl": 0.02164633944630623, "train/clip_fraction": 0.1166015625, "train/loss": 10.0817232131958, "train/explained_variance": 0.0002688169479370117, "train/std": 0.9865368008613586, "train/n_updates": 10.0, "train/clip_range": 0.2}
+{
+  "task": "pendulum",
+  "seed": 43,
+  "pretrained_weights": false,
+  "timesteps": 4096,
+  "worlds": 16,
+  "physics": "native MUSA MuJoCo kernels",
+  "policy_device": "musa",
+  "physics_state_devices": [
+    "musa:0",
+    "musa:0",
+    "musa:0"
+  ],
+  "zero_copy_state_pointer_equal": true,
+  "host_work": "Python scheduling, NumPy VecEnv observation/action boundary, evaluation and CPU Mesa rendering",
+  "cpu_dynamics_integration": false,
+  "mujoco": "3.4.0",
+  "audited_cpu_mj_step_calls": 0,
+  "graph_capture": false,
+  "host_early_stop": true,
+  "environment_wall_profile": {
+    "vector_steps": 256,
+    "action_upload_and_control_s": 0.046140728052705526,
+    "native_dispatch_and_sync_s": 4.636469890829176,
+    "reward_observation_and_download_s": 0.2890216442756355,
+    "terminal_reset_s": 0.295734598999843,
+    "total_vecenv_step_s": 5.26736686215736
+  },
+  "profile_note": "Wall-clock stages include Python dispatch and synchronization; these are not pure GPU kernel timings",
+  "wall_seconds": 13.832913757069036,
+  "training_transitions_per_second": 296.105366659054,
+  "optimization_epochs": 20,
+  "adam_step_counters": [
+    160
+  ],
+  "before_sha256": "bd7970e2cf8fa91186a1be8a2d9d76b6087ab5a9b04f8af3f3a9c80df2c29778",
+  "after_sha256": "556acf3cdad31a4efc93ff4e8f8717c242dd1a8a9eae8a1a34b981e15a422e00",
+  "parameters_changed": true,
+  "parameter_devices": [
+    "musa:0"
+  ],
+  "gradient_devices": [
+    "musa:0"
+  ],
+  "baseline_returns": [
+    18.0,
+    20.0,
+    21.0,
+    22.0,
+    22.0,
+    22.0,
+    27.0,
+    31.0,
+    33.0,
+    36.0
+  ],
+  "baseline_lengths": [
+    19,
+    21,
+    22,
+    23,
+    23,
+    23,
+    28,
+    32,
+    34,
+    37
+  ],
+  "trained_returns": [
+    31.0,
+    33.0,
+    37.0,
+    40.0,
+    41.0,
+    41.0,
+    42.0,
+    48.0,
+    50.0,
+    54.0
+  ],
+  "trained_lengths": [
+    32,
+    34,
+    38,
+    41,
+    42,
+    42,
+    43,
+    49,
+    51,
+    55
+  ],
+  "evaluation_seed": 20261128,
+  "evaluation_episodes": 10,
+  "before_video": {
+    "return": 28.0,
+    "control_steps": 29,
+    "sim_seconds": 1.16,
+    "video_fps": 25.0,
+    "seed": 777
+  },
+  "after_video": {
+    "return": 37.0,
+    "control_steps": 38,
+    "sim_seconds": 1.52,
+    "video_fps": 25.0,
+    "seed": 777
+  },
+  "g1_walking_learned": null
+}
+[NbConvertApp] Writing 215452 bytes to Browser_Lab.executed.ipynb

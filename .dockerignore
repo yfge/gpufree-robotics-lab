@@ -1,0 +1,13 @@
+.git
+.venv
+build
+build-evidence
+sources
+sysroot
+sysdeps
+reference
+source-archives
+artifacts
+web
+**/__pycache__
+**/*.pyc

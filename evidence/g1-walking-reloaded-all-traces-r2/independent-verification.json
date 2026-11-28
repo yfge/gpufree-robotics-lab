@@ -1,0 +1,39 @@
+{
+  "raw_trajectory_acceptance_recomputed": true,
+  "episodes_passed": 10,
+  "continuous_seconds": 10,
+  "forward_distance_range_m": [
+    5.151530742645264,
+    5.18703031539917
+  ],
+  "minimum_height_m": 0.7037963271141052,
+  "minimum_upright": 0.9876493215560913,
+  "foot_alternations": [
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
+  ],
+  "saved_weight_hash_matches_training_and_reloaded_policy": true,
+  "policy_state_sha256": "4723b78da8d57e345c2afb0160002ff1f2c7cb930b65bce57d4d668080818b35",
+  "cpu_mj_step_calls": 0,
+  "external_force_max_abs": 0,
+  "training_type": "PPO residual fine-tuning of a frozen official actor",
+  "from_random_weights_walking_achieved": false,
+  "training_transitions": 131072,
+  "adam_steps": [
+    137
+  ],
+  "files": {
+    "artifacts/g1-walking-reloaded-all-traces-r2/reloaded-all-trajectories.npz": "5ca09252e2f51da0c5276326220cb7bab8a1a1ad9fb4c3bddabc4c145634ff85",
+    "artifacts/g1-walking-reloaded-all-traces-r2/result.json": "f56a7a59e353814b406fb1b9eca19994664fa3879ca9cea83fdc518ca38fbb5a",
+    "artifacts/g1-walking-finetune-seed123-r1/policy.zip": "2a579f4a6cecf56d2895c1c3f5158835d1623b354e0cf3d081a46c8539393326",
+    "artifacts/g1-walking-finetune-seed123-r1/result.json": "4cb00fb200c24b38da56f7e32bc795a65c9a13ee8c86262a00611ae0d01753f2"
+  }
+}

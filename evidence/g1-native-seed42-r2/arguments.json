@@ -1,0 +1,9 @@
+{
+  "task": "g1",
+  "steps": 131072,
+  "worlds": 32,
+  "epochs": 10,
+  "seed": 42,
+  "out": "artifacts/g1-native-seed42-r2",
+  "graph": true
+}

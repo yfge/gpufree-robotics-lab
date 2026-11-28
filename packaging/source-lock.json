@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-28",
+  "repositories": [
+    {
+      "name": "mujoco_warp_musa_c",
+      "url": "https://github.com/MooreThreads/mujoco_warp_musa_c",
+      "commit": "ff587abf71f3f93adfd293003a9d42268ca2a40c",
+      "path": "sources/mujoco_warp_musa_c",
+      "archive_sha256": "8e177509c85f3b5132b4e4ff34557c4b7a3a2b2410a9186e920c5ec10136facb"
+    },
+    {
+      "name": "mujoco_musa",
+      "url": "https://github.com/MooreThreads/mujoco_musa",
+      "commit": "dcf16eb7bd0783af070e09168ed2b0f6c5deb009",
+      "path": "sources/mujoco_warp_musa_c/dependencies/mujoco-musa",
+      "archive_sha256": "0b225f77c189656f5f978cb13691839f4d8aeef5759fdf9f9b9d3100c2462988"
+    },
+    {
+      "name": "axInfrastructure",
+      "url": "https://github.com/MooreThreads/axInfrastructure",
+      "commit": "9f838fe4e894335068f5883ed00f2fac4bfff046",
+      "path": "sources/mujoco_warp_musa_c/dependencies/mujoco-musa/dependencies/axinfra",
+      "archive_sha256": "11ae3a864df68aac58ef5809d8d9f53b823664cb69bba18a62a2edb5e0561093"
+    }
+  ]
+}

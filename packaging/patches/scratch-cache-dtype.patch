@@ -1,0 +1,14 @@
+--- a/mujoco_warp/_src/mujoco_musa/cached_array.py
++++ b/mujoco_warp/_src/mujoco_musa/cached_array.py
+@@ -21,6 +21,11 @@
+ def get_cached_array(key: str, shape = None, dtype = None) -> ax.array:
+   if shape == None or dtype == None:
+     return array_cache[key] if key in array_cache else None
++  # GPUFree 2026-11-28: ax.array canonicalizes builtin scalar dtypes.
++  # Compare canonical types so warmup actually retains scratch allocations.
++  from axinfra._src.types import type_to_warp
++  dtype = type_to_warp(dtype)
++  shape = (shape,) if isinstance(shape, int) else tuple(shape)
+   if key not in array_cache or array_cache[key].shape != shape or array_cache[key].dtype != dtype:
+     array_cache[key] = ax.empty(shape=shape, dtype=dtype)
+   return array_cache[key]

@@ -1,0 +1,34 @@
+{
+  "scene": "g1",
+  "model_path": "/root/gpufree-data/g1-musa-20261128/reference/sources/menagerie/unitree_g1/scene_mjx.xml",
+  "mujoco": "3.4.0",
+  "worlds": 1,
+  "steps": 8,
+  "sim_seconds": 0.032,
+  "physics": "MooreThreads native C++/MUSA kernels via mujoco_warp.musa_api",
+  "state_device": "musa:0",
+  "torch_view_device": "musa:0",
+  "zero_copy_pointer_equal": true,
+  "state_shape": [
+    1,
+    36
+  ],
+  "nq": 36,
+  "nv": 35,
+  "nu": 29,
+  "all_worlds_finite": true,
+  "first_step_cpu_comparison": {
+    "qpos_max_abs_error": 8.270651630226666e-08,
+    "qvel_max_abs_error": 2.144118816604923e-05,
+    "atol": 0.0005,
+    "rtol": 0.0005,
+    "qpos_allclose": true,
+    "qvel_allclose": true
+  },
+  "finite": true,
+  "max_total_contacts": 12,
+  "last_total_contacts": 12,
+  "multi_step_qpos_max_abs_error": 1.428445400013374e-07,
+  "wall_seconds_including_cpu_reference_and_copies": 0.11413744813762605,
+  "gait_training": false
+}

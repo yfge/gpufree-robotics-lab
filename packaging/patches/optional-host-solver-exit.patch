@@ -1,0 +1,32 @@
+--- a/mujoco_warp/_src/mujoco_musa/solver.py
++++ b/mujoco_warp/_src/mujoco_musa/solver.py
+@@ -14,6 +14,8 @@
+ # ==============================================================================
+ 
+ from math import ceil
++import os
++GPUFREE_HOST_EARLY_EXIT_DEFAULT = os.getenv('GPUFREE_MUSA_HOST_EARLY_EXIT', '0') == '1'
+ 
+ import axinfra as ax
+ 
+@@ -547,12 +549,20 @@
+     # )
+     for _ in range(m.opt.iterations):
+       _solver_iteration(m, d, step_size_cost)
++      # GPUFree 2026-11-28: optional host scheduling after all worlds converge.
++      # Native math/tolerances are unchanged. Disable this during graph capture.
++      if getattr(m.opt, "gpufree_host_early_exit", GPUFREE_HOST_EARLY_EXIT_DEFAULT) and d.efc.done.numpy().all():
++        break
+   else:
+     # This branch is mostly for when JAX is used as it is currently not compatible
+     # with CUDA graph conditional.
+     # It should be removed when JAX becomes compatible.
+     for _ in range(m.opt.iterations):
+       _solver_iteration(m, d, step_size_cost)
++      # GPUFree 2026-11-28: optional host scheduling after all worlds converge.
++      # Native math/tolerances are unchanged. Disable this during graph capture.
++      if getattr(m.opt, "gpufree_host_early_exit", GPUFREE_HOST_EARLY_EXIT_DEFAULT) and d.efc.done.numpy().all():
++        break
+ 
+ 
+ def solve(m: mjmtp.Model, d: mjmtp.Data):

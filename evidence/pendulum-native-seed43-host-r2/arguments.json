@@ -1,0 +1,10 @@
+{
+  "task": "pendulum",
+  "steps": 131072,
+  "worlds": 16,
+  "epochs": 10,
+  "seed": 43,
+  "out": "artifacts/pendulum-native-seed43-host-r2",
+  "graph": false,
+  "host_early_stop": true
+}

@@ -1,0 +1,109 @@
+{
+  "task": "g1",
+  "seed": 42,
+  "pretrained_weights": false,
+  "timesteps": 131072,
+  "worlds": 32,
+  "physics": "native MUSA MuJoCo kernels",
+  "policy_device": "musa",
+  "physics_state_devices": [
+    "musa:0",
+    "musa:0",
+    "musa:0"
+  ],
+  "zero_copy_state_pointer_equal": true,
+  "host_work": "Python scheduling, NumPy VecEnv observation/action boundary, evaluation and CPU Mesa rendering",
+  "cpu_dynamics_integration": false,
+  "mujoco": "3.4.0",
+  "audited_cpu_mj_step_calls": 0,
+  "graph_capture": true,
+  "environment_wall_profile": {
+    "vector_steps": 4096,
+    "action_upload_and_control_s": 5.187552814139053,
+    "native_dispatch_and_sync_s": 510.3832464283332,
+    "reward_observation_and_download_s": 22.504939401056617,
+    "terminal_reset_s": 9.692172121955082,
+    "total_vecenv_step_s": 547.767910765484
+  },
+  "profile_note": "Wall-clock stages include Python dispatch and synchronization; these are not pure GPU kernel timings",
+  "wall_seconds": 644.0693785040639,
+  "training_transitions_per_second": 203.50602648496036,
+  "optimization_epochs": 320,
+  "adam_step_counters": [
+    5120
+  ],
+  "before_sha256": "2eb79f5dc27057d3e4472ebabee309789e8ede8140d054986108cfedc0362668",
+  "after_sha256": "07b0b8388d32516afcdacb195c6a1fee8dad4fc823ce5f7056cf6c4a3142351a",
+  "parameters_changed": true,
+  "parameter_devices": [
+    "musa:0"
+  ],
+  "gradient_devices": [
+    "musa:0"
+  ],
+  "baseline_returns": [
+    49.69639395177364,
+    49.599491626024246,
+    49.772035628557205,
+    49.407858066260815,
+    49.77027377486229,
+    50.042504377663136,
+    50.47874227911234,
+    50.47793761640787,
+    51.315688244998455,
+    51.90800151228905
+  ],
+  "baseline_lengths": [
+    61,
+    61,
+    61,
+    61,
+    61,
+    62,
+    62,
+    62,
+    63,
+    64
+  ],
+  "trained_returns": [
+    27.80785759910941,
+    28.20039926096797,
+    28.7830110155046,
+    29.63895585387945,
+    29.32436079159379,
+    30.029541485011578,
+    30.21723137795925,
+    30.197092417627573,
+    30.441242657601833,
+    30.60090070962906
+  ],
+  "trained_lengths": [
+    67,
+    68,
+    69,
+    70,
+    70,
+    71,
+    71,
+    71,
+    72,
+    72
+  ],
+  "evaluation_seed": 20261128,
+  "evaluation_episodes": 10,
+  "before_video": {
+    "return": 50.73271071910858,
+    "control_steps": 63,
+    "sim_seconds": 1.26,
+    "video_fps": 25.0,
+    "seed": 777
+  },
+  "after_video": {
+    "return": 28.93503338098526,
+    "control_steps": 69,
+    "sim_seconds": 1.3800000000000001,
+    "video_fps": 25.0,
+    "seed": 777
+  },
+  "g1_walking_learned": false
+}

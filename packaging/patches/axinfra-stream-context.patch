@@ -1,0 +1,20 @@
+--- a/axinfra/_src/context.py
++++ b/axinfra/_src/context.py
+@@ -263,10 +263,13 @@
+         if not self.musa_stream:
+             return
+ 
+-        if self.owner:
+-            runtime.core.ax_musa_stream_destroy(self.device.context, self.musa_stream)
+-        else:
+-            runtime.core.ax_musa_stream_unregister(self.device.context, self.musa_stream)
++        # GPUFree 2026-11-28: external stream cleanup needs its owning context.
++        # Match the context guard already used by Graph.__del__ in this module.
++        with self.device.context_guard:
++            if self.owner:
++                runtime.core.ax_musa_stream_destroy(self.device.context, self.musa_stream)
++            else:
++                runtime.core.ax_musa_stream_unregister(self.device.context, self.musa_stream)
+ 
+     @property
+     def cached_event(self) -> Event:

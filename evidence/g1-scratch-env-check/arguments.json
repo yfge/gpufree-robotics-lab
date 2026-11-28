@@ -1,0 +1,8 @@
+{
+  "out": "artifacts/g1-scratch-env-check",
+  "steps": 131072,
+  "worlds": 4,
+  "seed": 123,
+  "mode": "scratch",
+  "check": true
+}

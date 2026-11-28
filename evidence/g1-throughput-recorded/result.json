@@ -1,0 +1,281 @@
+{
+  "model": "/root/gpufree-data/g1-musa-20261128/reference/sources/menagerie/unitree_g1/scene_mjx.xml",
+  "mujoco": "3.4.0",
+  "steps_per_trial": 256,
+  "warmup_steps": 16,
+  "trials": 5,
+  "timestep": 0.004,
+  "solver_iterations": 5,
+  "ls_iterations": 8,
+  "integrator": 3,
+  "rows": [
+    {
+      "backend": "CPU MuJoCo",
+      "worlds": 1,
+      "cpu_threads": 1,
+      "seconds": [
+        0.017283812863752246,
+        0.017412329791113734,
+        0.01722610113210976,
+        0.01733923889696598,
+        0.017220337176695466
+      ],
+      "median_physics_steps_per_second": 14811.54661983672,
+      "all_worlds_finite": true,
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "CPU MuJoCo",
+      "worlds": 8,
+      "cpu_threads": 8,
+      "seconds": [
+        0.01806340296752751,
+        0.018249364104121923,
+        0.018384021008387208,
+        0.018096178071573377,
+        0.018299411982297897
+      ],
+      "median_physics_steps_per_second": 112223.08833968769,
+      "all_worlds_finite": true,
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "CPU MuJoCo",
+      "worlds": 32,
+      "cpu_threads": 16,
+      "seconds": [
+        0.05404251394793391,
+        0.054369596065953374,
+        0.05260919197462499,
+        0.052334056003019214,
+        0.05390504887327552
+      ],
+      "median_physics_steps_per_second": 151970.9224131943,
+      "all_worlds_finite": true,
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "CPU MuJoCo",
+      "worlds": 128,
+      "cpu_threads": 16,
+      "seconds": [
+        0.21322102705016732,
+        0.21119942795485258,
+        0.20463628298602998,
+        0.22852986794896424,
+        0.21211173594929278
+      ],
+      "median_physics_steps_per_second": 154484.61563594712,
+      "all_worlds_finite": true,
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "native MUSA direct",
+      "worlds": 1,
+      "seconds": [
+        1.974283462855965,
+        2.0061112409457564,
+        1.9824937861412764,
+        1.9949725351762027,
+        1.9833192550577223
+      ],
+      "preparation_seconds": [
+        0.1880824549589306,
+        0.14226597500965,
+        0.1418573260307312,
+        0.14202206791378558,
+        0.13971652300097048
+      ],
+      "median_physics_steps_per_second": 129.07654647488883,
+      "all_worlds_finite": true,
+      "final_total_contacts": 2,
+      "contact_capacity": 512,
+      "state_device": "musa:0",
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "native MUSA direct",
+      "worlds": 8,
+      "seconds": [
+        2.4331536639947444,
+        2.4384672369342297,
+        2.426504301140085,
+        2.406408981885761,
+        2.4077198288869113
+      ],
+      "preparation_seconds": [
+        0.17195391398854554,
+        0.17518243682570755,
+        0.17330498900264502,
+        0.1711770100519061,
+        0.17408166616223752
+      ],
+      "median_physics_steps_per_second": 844.0125158804599,
+      "all_worlds_finite": true,
+      "final_total_contacts": 16,
+      "contact_capacity": 1024,
+      "state_device": "musa:0",
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "native MUSA direct",
+      "worlds": 32,
+      "seconds": [
+        2.806784560903907,
+        2.8027233409229666,
+        2.809436932904646,
+        2.8110370729118586,
+        2.7931185059715062
+      ],
+      "preparation_seconds": [
+        0.2250192267820239,
+        0.224934026831761,
+        0.22602547402493656,
+        0.2274851710535586,
+        0.22287766495719552
+      ],
+      "median_physics_steps_per_second": 2918.642247826039,
+      "all_worlds_finite": true,
+      "final_total_contacts": 64,
+      "contact_capacity": 4096,
+      "state_device": "musa:0",
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "native MUSA direct",
+      "worlds": 128,
+      "seconds": [
+        3.712871565949172,
+        3.705558303045109,
+        3.724590006051585,
+        3.7226963241118938,
+        3.7304389469791204
+      ],
+      "preparation_seconds": [
+        0.43667921307496727,
+        0.4242505400907248,
+        0.43370121996849775,
+        0.42359239398501813,
+        0.4222192419692874
+      ],
+      "median_physics_steps_per_second": 8802.222138765861,
+      "all_worlds_finite": true,
+      "final_total_contacts": 256,
+      "contact_capacity": 16384,
+      "state_device": "musa:0",
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "native MUSA direct",
+      "worlds": 512,
+      "seconds": [
+        7.216062057996169,
+        7.208919814089313,
+        7.213275210931897,
+        7.205515735084191,
+        7.212603240041062
+      ],
+      "preparation_seconds": [
+        1.1501946980133653,
+        1.1526672488544136,
+        1.126485408982262,
+        1.114625166170299,
+        1.1235182748641819
+      ],
+      "median_physics_steps_per_second": 18172.634156880893,
+      "all_worlds_finite": true,
+      "final_total_contacts": 1024,
+      "contact_capacity": 65536,
+      "state_device": "musa:0",
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "native MUSA direct",
+      "worlds": 2048,
+      "seconds": [
+        21.765807469841093,
+        21.73269407497719,
+        21.74469793611206,
+        21.766790532972664,
+        21.739125075982884
+      ],
+      "preparation_seconds": [
+        4.181377768982202,
+        4.128739987034351,
+        3.9964387419167906,
+        4.110292213968933,
+        3.977508431999013
+      ],
+      "median_physics_steps_per_second": 24111.07303216659,
+      "all_worlds_finite": true,
+      "final_total_contacts": 4096,
+      "contact_capacity": 262144,
+      "state_device": "musa:0",
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "native MUSA graph",
+      "worlds": 1,
+      "seconds": [
+        1.8456227818969637,
+        1.8521975160110742,
+        1.832611926132813,
+        1.854506246978417,
+        1.8277797370683402
+      ],
+      "preparation_seconds": [
+        0.15058798692189157,
+        0.151813450967893,
+        0.1502725698519498,
+        0.15032873093150556,
+        0.15057235304266214
+      ],
+      "median_physics_steps_per_second": 138.70656697078624,
+      "all_worlds_finite": true,
+      "final_total_contacts": 2,
+      "contact_capacity": 512,
+      "state_device": "musa:0",
+      "provenance": "artifacts/g1-throughput/progress.json"
+    },
+    {
+      "backend": "native MUSA graph",
+      "worlds": 8,
+      "seconds": [
+        2.290656564058736,
+        2.2906277820002288,
+        2.26482271309942,
+        2.2778492670040578,
+        2.2652338929474354
+      ],
+      "preparation_seconds": [
+        0.18142862198874354,
+        0.18237923202104867,
+        0.1875043020118028,
+        0.1833309589419514,
+        0.18425281788222492
+      ],
+      "median_physics_steps_per_second": 899.0937327005983,
+      "all_worlds_finite": true,
+      "final_total_contacts": 16,
+      "contact_capacity": 1024,
+      "state_device": "musa:0",
+      "provenance": "artifacts/g1-throughput/progress.json"
+    }
+  ],
+  "graph_stress_accepted": false,
+  "incomplete_graph_worlds": [
+    32,
+    128,
+    512,
+    2048
+  ],
+  "failure_logs": [
+    "artifacts/g1-throughput.log",
+    "artifacts/g1-throughput-r2.log",
+    "artifacts/g1-throughput-r3.log",
+    "artifacts/g1-throughput-r4.log",
+    "artifacts/g1-throughput-r5.log"
+  ],
+  "scope": "Passive fixed home control; robot can fall. Physics only; excludes policy, reward, reset and rendering. Each listed row completed five trials. Incomplete graph configurations are not assigned throughput.",
+  "concurrency": "Measurements ran without other training jobs; later diagnostics used separate processes."
+}

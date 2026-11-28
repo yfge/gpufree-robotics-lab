@@ -1,0 +1,23 @@
+# Vendor torch and torch_musa are inherited; no PyPI torch replacement.
+numpy==1.26.4
+mujoco==3.4.0
+cmake==3.31.6
+gymnasium==1.2.1
+stable-baselines3==2.7.0
+imageio==2.38.0
+imageio-ffmpeg==0.6.0
+PyOpenGL==3.1.10
+opencv-python-headless==4.11.0.86
+# Runtime/report/notebook/test tools observed on this GPUFree base image.
+absl-py==2.5.0
+etils[epath]==1.13.0
+psutil==7.2.2
+scipy==1.15.3
+PyYAML==6.0.3
+matplotlib==3.10.9
+Pillow==12.3.0
+mistune==3.4.0
+tensorboard==2.20.0
+nbconvert==7.17.2
+nbformat==5.11.1
+ipykernel==7.3.0
