@@ -8,11 +8,7 @@ import time
 import imageio.v2 as imageio
 import mujoco
 import numpy as np
-import onnx
-from onnx import numpy_helper
-import onnxruntime as ort
 import torch
-import torch_musa
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -36,6 +32,8 @@ class ReferenceActor(torch.nn.Module):
     """Exact Torch implementation of this locked official ONNX actor."""
     def __init__(self):
         super().__init__()
+        import onnx
+        from onnx import numpy_helper
         path=ROOT/'reference/playground-g1/g1_policy.onnx'
         graph=onnx.load(path).graph
         expected=['Sub','Mul','Gemm','Sigmoid','Mul','Gemm','Sigmoid','Mul','Gemm','Sigmoid','Mul','Gemm','Split','Tanh']
@@ -70,6 +68,7 @@ def reference_obs(m,d,last,phase,command):
 
 
 def main():
+    import onnxruntime as ort
     p=argparse.ArgumentParser();p.add_argument('--backend',choices=['cpu','musa'],required=True)
     p.add_argument('--seconds',type=float,default=10);p.add_argument('--speed',type=float,default=.4)
     p.add_argument('--out',required=True);p.add_argument('--video',action='store_true')
@@ -86,6 +85,7 @@ def main():
     assert parity['torch_cpu_max_abs_error']<1e-5
     ax=mjw=native=None
     if a.backend=='musa':
+        import torch_musa
         import axinfra as ax
         import mujoco_warp.musa_api as mjw
         torch.zeros(1,device='musa');mjw.init();actor=actor.to('musa')

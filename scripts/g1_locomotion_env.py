@@ -1,7 +1,7 @@
-"""Native MUSA walking task with an explicitly identified pretrained controller.
+"""Native MUSA locomotion with separate random-policy and frozen-actor modes.
 
-The frozen official actor provides the base control. PPO learns a residual;
-this task must be described as fine-tuning, never training from random weights.
+Scratch mode does not instantiate or load ReferenceActor. Fine-tune mode keeps
+the official actor and learns a residual; that mode cannot meet the scratch goal.
 """
 import time
 import axinfra as ax
@@ -13,14 +13,17 @@ import torch_musa
 from stable_baselines3.common.vec_env import VecEnv
 from g1_reference_check import load_reference_model,ReferenceActor
 from native_vecenv import NativeMusaVecEnv
+from g1_scratch_recipe import load_task_model,select_observation,task_reward,recipe_rules
 
 
 class G1WalkEnv(NativeMusaVecEnv):
-    def __init__(self,worlds=128,speed=.4,residual_scale=.05,random_init=.005,scratch=False):
+    def __init__(self,worlds=128,speed=.4,residual_scale=.05,random_init=.005,scratch=False,recipe='legacy'):
         self.task='g1';self.render_mode=None;self.speed=speed;self.scale=residual_scale
-        self.random_init=random_init;self.scratch=scratch;self.rng=np.random.default_rng(42)
+        self.random_init=random_init;self.scratch=scratch;self.recipe=recipe;self.rng=np.random.default_rng(42)
+        if recipe!='legacy' and not scratch:raise ValueError('Scratch recipes never load a pretrained actor')
+        if recipe.startswith('legged12-'):self.scale=.5
         torch.zeros(1,device='musa');torch.musa.synchronize();mjw.init()
-        self.model,initial=load_reference_model();self.frame_skip=round(.02/self.model.opt.timestep)
+        self.model,initial=load_task_model(recipe);self.frame_skip=round(.02/self.model.opt.timestep)
         self.initial_qpos=initial.qpos.copy();self.initial_ctrl=initial.ctrl.copy()
         self.actor=None if scratch else ReferenceActor().to('musa')
         with ax.ScopedDevice('musa:0'):
@@ -44,11 +47,14 @@ class G1WalkEnv(NativeMusaVecEnv):
         self.last_residual=torch.zeros((worlds,self.action_count),device='musa')
         self.support=torch.zeros(worlds,device='musa',dtype=torch.int32)
         self.alternations=torch.zeros(worlds,device='musa',dtype=torch.int32)
+        self.previous_feet=torch.zeros((worlds,2,3),device='musa')
+        self.air_time=torch.zeros((worlds,2),device='musa');self.rules=recipe_rules(recipe)
         self.lengths=np.zeros(worlds,np.int64);self.returns=np.zeros(worlds,np.float64)
         self.actions=np.zeros((worlds,self.action_count),np.float32)
         self.start_x=np.zeros(worlds,np.float64)
         self.graph=None;self.clear_profile()
-        VecEnv.__init__(self,worlds,spaces.Box(-np.inf,np.inf,(103,),np.float32),spaces.Box(-1,1,(self.action_count,),np.float32))
+        self.observation_count=50 if recipe.startswith('legged12-') else 103
+        VecEnv.__init__(self,worlds,spaces.Box(-np.inf,np.inf,(self.observation_count,),np.float32),spaces.Box(-1,1,(self.action_count,),np.float32))
 
     def observation_tensor(self):
         gravity=-self.rotations[:,self.imu,2,:]
@@ -57,6 +63,7 @@ class G1WalkEnv(NativeMusaVecEnv):
                           self.last_actions,torch.cos(self.phase),torch.sin(self.phase)],dim=1)
         if self.scratch:
             obs=obs.clone();obs[:,3:6]*=.25;obs[:,41:70]*=.05
+        if self.recipe.startswith('legged12-'):obs=select_observation(obs,torch)
         return obs
 
     def reset_selected(self,selected):
@@ -75,6 +82,8 @@ class G1WalkEnv(NativeMusaVecEnv):
         torch.musa.synchronize()
         with ax.ScopedDevice('musa:0'):mjw.forward(self.m,self.d)
         ax.synchronize()
+        self.previous_feet[mask]=self.sites[mask][:,self.feet,:]
+        self.air_time[mask]=0
 
     def step_wait(self):
         started=time.perf_counter();residual=torch.tensor(self.actions,device='musa').clamp(-1,1)
@@ -106,8 +115,16 @@ class G1WalkEnv(NativeMusaVecEnv):
             reward+=.75*torch.exp(-(foot_height-desired).square().sum(dim=1)/.005)*(self.speed>.05)
             reward-=.5*(self.qpos[:,[8,9,14,15]]-self.home[[8,9,14,15]]).square().sum(dim=1)
             reward-=5*(self.qpos[:,2]-.75).square()
+        if self.recipe.startswith('legged12-'):
+            current_feet=self.sites[:,self.feet,:]
+            foot_velocity=(current_feet-self.previous_feet)/.02
+            self.air_time+=.02;contact=current_feet[:,:,2]<.01
+            landing=(self.air_time-.1).clamp(min=0,max=.4)*contact
+            reward=task_reward(self.qpos,self.qvel,velocity,gyro,current_feet,self.phase,self.home,self.speed,healthy,torch,self.recipe,foot_velocity,landing)
+            self.air_time[contact]=0
+            self.previous_feet.copy_(current_feet)
         self.last_actions.copy_(action);self.last_residual.copy_(residual)
-        self.phase.copy_((self.phase+2*np.pi*1.5*.02+np.pi)%(2*np.pi)-np.pi)
+        self.phase.copy_((self.phase+2*np.pi*self.rules['phase_hz']*.02+np.pi)%(2*np.pi)-np.pi)
         obs=self.observation_tensor().cpu().numpy().astype(np.float32)
         rewards=reward.cpu().numpy().astype(np.float32);terminated=(~healthy).cpu().numpy()
         self.lengths+=1;self.returns+=rewards;truncated=self.lengths>=500;done=terminated|truncated

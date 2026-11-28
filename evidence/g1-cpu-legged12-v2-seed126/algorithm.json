@@ -1,0 +1,9 @@
+{
+  "rollout_steps": 64,
+  "batch_size": 1024,
+  "epochs": 5,
+  "optimizer": "torch.optim.adam.Adam",
+  "foreach": true,
+  "adam_eps": 1e-05,
+  "entropy_coef": 0.003
+}

@@ -4,11 +4,22 @@
 
 基于 GPUFree MTT S4000 Pod，复用现有 Web OS / JupyterLab、MUSA SDK 和厂商 PyTorch，连接宇树 G1、原生 MUSA MuJoCo、PPO、训练曲线和评估视频。目标是让用户创建 GPUFree Pod 后，能在浏览器里复现机器人学习过程。
 
+**最终验收：G1 必须从随机权重学会稳定行走，连续至少 10 秒。目前尚未达标。** 下述预训练基策略上的微调只作为技术对照，不计入最终目标；从零训练另行留存配置、权重、轨迹和结果。
+
 [![GPUFree S4000 G1 十秒行走实测](docs/assets/g1-walking-preview.jpg)](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.1.0/gpufree-g1-walking-10s-demo.mp4)
 
 [查看实验发布包](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.0) · [G1 十秒行走文章](docs/g1-walking-10s.md) · [原生后端实测](docs/article.md) · [失败记录](docs/failures.md) · [实验留底](evidence/README.md)
 
-**最终验收：G1 必须从随机权重学会稳定行走，连续至少 10 秒。目前尚未达标。** 下述预训练基策略上的微调只作为技术对照，不计入最终目标；从零训练另行留存配置、权重、轨迹和结果。
+## 从随机权重开始
+
+完成下方基础构建后，在 GPUFree JupyterLab 打开 **`G1_From_Scratch.ipynb`**。当前研究配方使用 CPU 物理采样和 S4000 / MUSA 策略训练，随后在原生 MUSA 物理中独立验收；不加载官方预训练 actor。所有阶段保持分开的配置、代码快照、权重和轨迹，见 [从零训练记录](docs/from-scratch.md)。
+
+```bash
+source scripts/env.sh
+python scripts/g1_locomotion_train.py --mode scratch --physics cpu --recipe legged12-v1 \
+  --worlds 256 --rollout-steps 64 --batch-size 1024 --epochs 5 --optimizer foreach \
+  --steps 4194304 --seed 125 --out artifacts/g1-walking-my-scratch-run
+```
 
 ## G1 已验证连续十秒行走：官方基策略 + S4000 真实微调
 

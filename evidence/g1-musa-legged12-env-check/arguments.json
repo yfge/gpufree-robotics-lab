@@ -1,0 +1,11 @@
+{
+  "out": "artifacts/g1-musa-legged12-env-check",
+  "steps": 131072,
+  "worlds": 4,
+  "seed": 123,
+  "mode": "scratch",
+  "check": true,
+  "physics": "musa",
+  "recipe": "legged12-v1",
+  "resume": null
+}

@@ -1,0 +1,11 @@
+{
+  "out": "artifacts/g1-cpu-legged12-seed125-pilot",
+  "steps": 32768,
+  "worlds": 128,
+  "seed": 125,
+  "mode": "scratch",
+  "check": false,
+  "physics": "cpu",
+  "recipe": "legged12-v1",
+  "resume": null
+}

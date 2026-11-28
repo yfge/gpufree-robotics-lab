@@ -17,6 +17,8 @@ def main():
     q=trace['qpos'];v=trace['qvel'];feet=trace['foot_positions'];done=trace['done']
     assert q.shape==(500,10,36) and v.shape==(500,10,35)
     assert np.isfinite(q).all() and np.isfinite(v).all()
+    np.testing.assert_allclose(np.linalg.norm(q[:,:,3:7],axis=2),1,rtol=0,atol=1e-4)
+    assert (np.linalg.norm(np.diff(q[:,:,:3],axis=0),axis=2)<.15).all(),'Root position must be continuous'
     assert abs(float(trace['control_dt'])-.02)<1e-12
     assert not done[:-1].any() and done[-1].all()
     up=1-2*(q[:,:,4]**2+q[:,:,5]**2)
@@ -29,7 +31,9 @@ def main():
         assert abs(float(q[-1,i,0])-result['episodes'][i]['forward_distance_m'])<1e-5
         assert count==result['episodes'][i]['foot_alternations']
     assert (q[-1,:,0]>=1).all()
-    assert result['cpu_mj_step_calls']==0 and learned['cpu_mj_step_calls']==0
+    assert result['cpu_mj_step_calls']==0
+    if learned['state_device']=='cpu':assert learned['cpu_mj_step_calls']>0 and 'CPU' in learned['physics']
+    else:assert learned['cpu_mj_step_calls']==0 and learned['state_device']=='musa:0'
     assert result['external_force_max_abs']==0 and result['root_joint_type']==0
     np.testing.assert_allclose(result['gravity'],[0,0,-9.81],rtol=0,atol=1e-12)
     import torch
@@ -39,12 +43,20 @@ def main():
     assert digest==learned['after_sha256']==result['saved_policy_state_sha256']
     assert learned['before_sha256']!=learned['after_sha256'] and learned['parameters_changed']
     assert learned['gradient_devices']==['musa:0'] and learned['policy_devices']==['musa:0']
+    scratch=not learned['pretrained_weights'] and learned['mode']=='scratch'
+    if scratch:
+        lineage=json.loads((training/'scratch-lineage-verification.json').read_text())
+        assert lineage['from_random_weights_lineage_verified'] and not lineage['pretrained_actor_or_teacher_loaded']
+        assert lineage['total_transitions']==learned['timesteps']
+        assert lineage['root_to_final'][-1]['final_state_sha256']==digest
     report={'raw_trajectory_acceptance_recomputed':True,'episodes_passed':10,'continuous_seconds':10,
             'forward_distance_range_m':[float(q[-1,:,0].min()),float(q[-1,:,0].max())],
             'minimum_height_m':float(q[:,:,2].min()),'minimum_upright':float(up.min()),
             'foot_alternations':counts,'saved_weight_hash_matches_training_and_reloaded_policy':True,
             'policy_state_sha256':digest,'cpu_mj_step_calls':0,'external_force_max_abs':0,
-            'training_type':learned['training_type'],'from_random_weights_walking_achieved':False,
+            'training_type':learned['training_type'],'training_physics':learned['physics'],
+            'training_cpu_mj_step_calls':learned['cpu_mj_step_calls'],
+            'from_random_weights_walking_achieved':scratch,
             'training_transitions':learned['timesteps'],'adam_steps':learned['adam_step_counters'],
             'files':{str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest()
                      for path in [run/'reloaded-all-trajectories.npz',run/'result.json',training/'policy.zip',training/'result.json']}}

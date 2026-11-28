@@ -18,6 +18,10 @@
 | 构建重跑直接覆盖了正在使用的实验共享库 | 构建脚本原来使用原地 cp；覆盖后，旧直接调用对照在 86016 次采样后停止、倒立摆 host 运行以 139 退出、第二次笔记本报告 SIGSEGV。修正为复制到新文件后原子 rename，并在无活动训练时构建、做 G1 数值复核，再从随机权重重跑参考训练 | `final-bootstrap-check.log`、`pendulum-native-seed43-host.exit`、`notebook-execution-r2.log`、对应目录 `interrupted.txt`、`final-bootstrap-atomic.log`、`g1-atomic-rebuild-check/` |
 | 上游两项盒体边碰撞没有产生接触 | 仍未解决，不能宣布整个后端完全兼容。G1 平面接触与 CPU 数值对照另行验证 | `vendor-tests.log`、`vendor-tests-cache-fixed.log` |
 | 多批量图压力基准失败 | 原始基准完成 CPU 四档、直接 MUSA 六档、图模式 1/8 世界共 12 组有效五次测量；随后出现 H2D 错误 999。独立进程、固定对象及不同预热顺序的复测仍出现错误 1、782（GPU firmware hangs）、999 和释放异常，因此 32 世界及以上图压力未验收。默认笔记本和基准已切回直接步进 | `g1-throughput.log`、`g1-throughput-r2` 至 `r5` 的日志、代码快照及退出状态；`g1-throughput-recorded/result.json` |
+| G1 原生 MUSA 从零训练 1048576 次仍跌倒 | 平均存活约 1.41 秒，最长 1.46 秒，0/10 行走通过；保留权重，不用官方 actor 的成功代替 | `g1-walking-scratch-seed124-r1/` |
+| `legged12-v1` 存活与前进达标，却没有抬脚 | CPU 采样 / MUSA 更新累计 4227072 次；原生 MUSA 独立复测前移 3.14–3.25 米，但交替次数全为零，判为滑步、0/10 通过 | `g1-cpu-legged12-seed125-4m/`、`g1-scratch-candidate-a-native/` |
+| `legged12-v2` 加强滑移惩罚后退回站立 | 累计 8421376 次；最终前移约 0.05 米、双脚交替为零。中途原生 MUSA 重载也未通过；继续课程试验，保留本轮失败 | `g1-cpu-legged12-v2-seed126/`、`g1-scratch-candidate-b-native/` |
+| 普通 Torch Adam 的 `fused=True` 不支持 MUSA | plain / foreach 首步相对 CPU 最大误差约 1.49e-8；训练采用已验证的 Adam，不将未测试的厂商融合优化器当作可用路径 | `musa-optimizer-check/` |
 
 ## 两项碰撞失败的诊断范围
 

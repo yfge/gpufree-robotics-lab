@@ -1,0 +1,7 @@
+{
+  "policy": "artifacts/g1-scratch-candidate-a/policy.zip",
+  "out": "artifacts/g1-scratch-candidate-a-native",
+  "seed": 20261129,
+  "mode": "scratch",
+  "recipe": "legged12-v1"
+}

@@ -1,4 +1,4 @@
-"""Actual native MUSA PPO: explicitly separate warm-start residual and scratch."""
+"""Real PPO on MUSA, with explicit physics backend and initialization provenance."""
 import argparse
 import hashlib
 import json
@@ -86,49 +86,112 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=131072)
     p.add_argument('--worlds',type=int,default=128);p.add_argument('--seed',type=int,default=123)
     p.add_argument('--mode',choices=['fine-tune','scratch'],default='fine-tune');p.add_argument('--check',action='store_true')
+    p.add_argument('--physics',choices=['musa','cpu'],default='musa')
+    p.add_argument('--recipe',choices=['legacy','legged12-v1','legged12-v2','legged12-v3','legged12-v4'],default='legacy')
+    p.add_argument('--resume',help='Resume only a recorded checkpoint from this project and the same task mode/recipe')
+    p.add_argument('--rollout-steps',type=int,default=128);p.add_argument('--batch-size',type=int,default=512)
+    p.add_argument('--epochs',type=int,default=10);p.add_argument('--optimizer',choices=['auto','plain','foreach'],default='auto')
+    p.add_argument('--entropy-coef',type=float,default=0.)
+    p.add_argument('--speed',type=float,default=.4)
+    p.add_argument('--learning-rate',type=float)
+    p.add_argument('--reset-log-std',type=float,help='Explicitly reset only exploration noise when resuming an own policy')
+    p.add_argument('--defer-render',action='store_true',help='Retain all trajectories; render separately after learning')
     a=p.parse_args();out=ROOT/a.out;out.mkdir(parents=True,exist_ok=False);(out/'code').mkdir()
-    for name in ('g1_locomotion_train.py','g1_locomotion_env.py','g1_reference_check.py','native_vecenv.py'):
+    for name in ('g1_locomotion_train.py','g1_locomotion_env.py','g1_reference_check.py','native_vecenv.py','native_smoke.py','g1_cpu_env.py','g1_scratch_recipe.py','g1_walking_dashboard.py'):
         shutil.copy2(ROOT/'scripts'/name,out/'code'/name)
     (out/'arguments.json').write_text(json.dumps(vars(a),indent=2))
-    shutil.copy2(ROOT/'reference/playground-g1/reference.lock.json',out/'upstream.lock.json')
+    lock_source=ROOT/('reference/playground-g1/reference.lock.json' if a.recipe=='legacy' else 'packaging/model.lock.json')
+    shutil.copy2(lock_source,out/'upstream.lock.json')
+    shutil.copy2(ROOT/'packaging/source-lock.json',out/'native-source.lock.json')
     torch.set_num_threads(1);is_scratch=a.mode=='scratch'
-    env=G1WalkEnv(worlds=a.worlds,residual_scale=.25 if is_scratch else .05,scratch=is_scratch)
+    if a.physics=='cpu' and not is_scratch:raise ValueError('CPU rollout is a separate from-scratch experiment')
+    if a.physics=='cpu':
+        from g1_cpu_env import G1CpuEnv
+        Env=G1CpuEnv
+    else:Env=G1WalkEnv
+    from g1_scratch_recipe import recipe_rules,select_observation
+    (out/'recipe.json').write_text(json.dumps(recipe_rules(a.recipe) if a.recipe.startswith('legged12-') else {'id':'legacy','settings':'See archived environment source'},indent=2))
+    env=Env(worlds=a.worlds,speed=a.speed,residual_scale=.25 if is_scratch else .05,scratch=is_scratch,recipe=a.recipe)
     initial=env.reset();cpu=mujoco.MjData(env.model);cpu.qpos[:]=env.qpos[0].cpu().numpy();cpu.qvel[:]=env.qvel[0].cpu().numpy()
     mujoco.mj_forward(env.model,cpu)
-    expected=reference_obs(env.model,cpu,np.zeros(29),np.array([0,np.pi]),np.array([.4,0,0]))
+    expected=reference_obs(env.model,cpu,np.zeros(29),np.array([0,np.pi]),np.array([a.speed,0,0]))
+    expected[12:41]=cpu.qpos[7:]-env.initial_qpos[7:]
     if is_scratch:expected[3:6]*=.25;expected[41:70]*=.05
+    if a.recipe.startswith('legged12-'):expected=select_observation(expected[None],np)[0]
     error=float(np.max(np.abs(initial[0]-expected)))
     assert error<1e-4,('Native observation mismatch',error)
-    ownership={'observation_initial_cpu_max_error':error,'qpos_pointer_equal':env.qpos.data_ptr()==env.d.qpos.ptr,
+    ownership={'observation_initial_cpu_max_error':error,'qpos_pointer_equal':env.qpos.data_ptr()==env.d.qpos.ptr if a.physics=='musa' else None,
                'state_device':str(env.qpos.device),'reference_actor_device':str(next(env.actor.parameters()).device) if env.actor else None}
     (out/'ownership.json').write_text(json.dumps(ownership,indent=2))
-    cpu_steps=0;original=mujoco.mj_step
+    cpu_steps=0;cpu_substeps=0;original=mujoco.mj_step
     def audit(*args,**kwargs):
-        nonlocal cpu_steps
-        cpu_steps+=1;return original(*args,**kwargs)
+        nonlocal cpu_steps,cpu_substeps
+        cpu_steps+=1;cpu_substeps+=int(kwargs.get('nstep',1));return original(*args,**kwargs)
     mujoco.mj_step=audit
     if a.check:
         for _ in range(32):env.step(np.zeros((env.num_envs,env.action_count),np.float32))
         assert torch.isfinite(env.qpos).all()
         (out/'result.json').write_text(json.dumps({'check_passed':True,**ownership,'cpu_mj_step_calls':cpu_steps},indent=2))
-        print('Native G1 walking environment check passed',ownership,flush=True);env.close();return
-    model=PPO('MlpPolicy',env,device='musa',n_steps=128,batch_size=512,n_epochs=10,seed=a.seed,
-              learning_rate=1e-4 if not is_scratch else 3e-4,ent_coef=0,target_kl=.01,
-              policy_kwargs={'net_arch':dict(pi=[128,128],vf=[128,128]),'log_std_init':-2 if not is_scratch else -1},
-              tensorboard_log=str(out/'tensorboard'),verbose=0)
-    evalenv=G1WalkEnv(worlds=10,residual_scale=env.scale,scratch=is_scratch)
+        print('G1 walking environment check passed',a.physics,ownership,flush=True);env.close();return
+    resume_sha=None;resume_loaded_hash=None
+    if a.resume:
+        checkpoint=ROOT/a.resume;previous=json.loads((checkpoint.parent/'arguments.json').read_text())
+        parent_recipe=previous.get('recipe','legacy')
+        compatible=parent_recipe==a.recipe or {parent_recipe,a.recipe}<=set(['legged12-v1','legged12-v2','legged12-v3','legged12-v4'])
+        assert previous['mode']==a.mode and compatible
+        resume_sha=hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+        model=PPO.load(checkpoint,env=env,device='musa',tensorboard_log=str(out/'tensorboard'))
+        resume_loaded_hash=digest(model.policy)
+        model.set_random_seed(a.seed)
+        model.n_envs=env.num_envs;model.n_steps=a.rollout_steps;model.batch_size=a.batch_size;model.n_epochs=a.epochs;model.ent_coef=a.entropy_coef
+        model.rollout_buffer=model.rollout_buffer_class(model.n_steps,model.observation_space,model.action_space,
+                            device=model.device,gamma=model.gamma,gae_lambda=model.gae_lambda,n_envs=env.num_envs,**model.rollout_buffer_kwargs)
+        if a.optimizer!='auto':
+            for group in model.policy.optimizer.param_groups:group['foreach']=a.optimizer=='foreach'
+        if a.reset_log_std is not None:
+            with torch.no_grad():model.policy.log_std.fill_(a.reset_log_std)
+    else:
+        opt_kwargs={'eps':1e-5}
+        if a.optimizer!='auto':opt_kwargs['foreach']=a.optimizer=='foreach'
+        model=PPO('MlpPolicy',env,device='musa',n_steps=a.rollout_steps,batch_size=a.batch_size,n_epochs=a.epochs,seed=a.seed,
+                  learning_rate=a.learning_rate or (1e-4 if not is_scratch else 3e-4),ent_coef=a.entropy_coef,target_kl=.02 if a.recipe.startswith('legged12-') else .01,
+                  policy_kwargs={'net_arch':dict(pi=[128,128],vf=[128,128]),'log_std_init':-2 if not is_scratch else -1,'optimizer_kwargs':opt_kwargs},
+                  tensorboard_log=str(out/'tensorboard'),verbose=0)
+    if a.learning_rate is not None:
+        from stable_baselines3.common.utils import FloatSchedule
+        model.learning_rate=a.learning_rate;model.lr_schedule=FloatSchedule(a.learning_rate)
+    assert all(p.device.type=='musa' for p in model.policy.parameters())
+    assert (env.num_envs*model.n_steps)%model.batch_size==0
+    (out/'algorithm.json').write_text(json.dumps({'rollout_steps':model.n_steps,'batch_size':model.batch_size,'epochs':model.n_epochs,
+                                                'optimizer':type(model.policy.optimizer).__module__+'.'+type(model.policy.optimizer).__name__,
+                                                'foreach':model.policy.optimizer.param_groups[0].get('foreach'),
+                                                'adam_eps':model.policy.optimizer.param_groups[0]['eps'],'entropy_coef':model.ent_coef},indent=2))
+    if is_scratch:assert env.actor is None
+    evalenv=Env(worlds=10,speed=a.speed,residual_scale=env.scale,scratch=is_scratch,recipe=a.recipe)
     before_hash=digest(model.policy);reference_hash=digest(env.actor) if env.actor else None
     before=evaluate(model,evalenv,out,'before')
-    env.seed(a.seed);env.clear_profile();start=time.perf_counter();model.learn(a.steps,callback=Metrics(out))
-    torch.musa.synchronize();ax.synchronize();elapsed=time.perf_counter()-start
+    if not a.defer_render:render_trajectory(evalenv,out,'before')
+    env.seed(a.seed);env.clear_profile();start_step=model.num_timesteps;start=time.perf_counter()
+    model.learn(a.steps,callback=Metrics(out),reset_num_timesteps=not bool(a.resume))
+    torch.musa.synchronize()
+    if a.physics=='musa':ax.synchronize()
+    elapsed=time.perf_counter()-start
     after_hash=digest(model.policy);model.save(out/'policy')
     trained=evaluate(model,evalenv,out,'after')
-    result={'mode':a.mode,'pretrained_weights':not is_scratch,'training_type':'PPO from random weights' if is_scratch else 'PPO residual fine-tuning of a frozen official actor',
-            'timesteps':model.num_timesteps,'worlds':a.worlds,'seed':a.seed,'wall_seconds_training':elapsed,
-            'control_dt':.02,'physics_timestep':env.model.opt.timestep,'physics':'native MUSA MuJoCo; direct dispatch',
+    kind=('Continued PPO from this project random-init lineage' if a.resume else 'PPO from random weights') if is_scratch else 'PPO residual fine-tuning of a frozen official actor'
+    result={'mode':a.mode,'pretrained_weights':not is_scratch,'training_type':kind,
+            'timesteps':model.num_timesteps,'training_transitions_this_run':model.num_timesteps-start_step,
+            'worlds':a.worlds,'seed':a.seed,'wall_seconds_training':elapsed,'recipe':a.recipe,
+            'resumed_own_checkpoint':a.resume,'resume_checkpoint_file_sha256':resume_sha,
+            'resume_loaded_state_sha256':resume_loaded_hash,'exploration_log_std_reset':a.reset_log_std,
+            'parent_recipe':previous.get('recipe','legacy') if a.resume else None,
+            'control_dt':.02,'physics_timestep':env.model.opt.timestep,
+            'physics':'native MUSA MuJoCo; direct dispatch' if a.physics=='musa' else 'CPU MuJoCo persistent threaded rollout; PPO on MUSA',
             'state_device':str(env.qpos.device),'policy_devices':sorted({str(p.device) for p in model.policy.parameters()}),
             'gradient_devices':sorted({str(p.grad.device) for p in model.policy.parameters() if p.grad is not None}),
-            'cpu_mj_step_calls':cpu_steps,'before_sha256':before_hash,'after_sha256':after_hash,
+            'cpu_mj_step_calls':cpu_steps,'cpu_integration_substeps':cpu_substeps,'before_sha256':before_hash,'after_sha256':after_hash,
+            'gravity':env.model.opt.gravity.tolist(),'root_joint_type':int(env.model.jnt_type[0]),
+            'pretrained_actor_loaded':env.actor is not None,
             'parameters_changed':before_hash!=after_hash,'reference_actor_sha256':reference_hash,
             'reference_actor_unchanged':reference_hash==digest(env.actor) if env.actor else None,'optimization_epochs':model._n_updates,
             'adam_step_counters':sorted({int(s['step'].item()) for s in model.policy.optimizer.state.values()}),
@@ -136,9 +199,11 @@ def main():
             'walking_10s_episodes_passed':sum(row['walking_10s_passed'] for row in trained),
             'evaluation_episodes':len(trained),'environment_wall_profile':env.profile,**ownership}
     (out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)
-    assert result['parameters_changed'] and cpu_steps==0
-    render_trajectory(evalenv,out,'before');render_trajectory(evalenv,out,'after')
-    (out/'render-complete.txt').write_text('CPU Mesa rendered recorded native MUSA trajectories; no integration replay.\n')
+    assert result['parameters_changed'] and ((cpu_steps==0) if a.physics=='musa' else (cpu_steps>0))
+    if not a.defer_render:
+        render_trajectory(evalenv,out,'after')
+        (out/'render-complete.txt').write_text('CPU Mesa rendered recorded '+a.physics+' physics trajectories; no integration replay.\n')
+    else:(out/'render-deferred.txt').write_text('Raw evaluation trajectories retained; no video rendered by this run.\n')
     from g1_walking_dashboard import build
     build(out)
     evalenv.close();env.close()

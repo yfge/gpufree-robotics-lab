@@ -1,0 +1,16 @@
+{
+  "out": "artifacts/g1-legged12-v2-cpu-check",
+  "steps": 131072,
+  "worlds": 4,
+  "seed": 123,
+  "mode": "scratch",
+  "check": true,
+  "physics": "cpu",
+  "recipe": "legged12-v2",
+  "resume": null,
+  "rollout_steps": 128,
+  "batch_size": 512,
+  "epochs": 10,
+  "optimizer": "auto",
+  "entropy_coef": 0.0
+}

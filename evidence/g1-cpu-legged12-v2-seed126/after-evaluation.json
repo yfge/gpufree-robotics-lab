@@ -1,0 +1,102 @@
+[
+  {
+    "environment": 0,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.78812626054983,
+    "fell": false,
+    "forward_distance_m": 0.05126415193080902,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 1,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.781368005087845,
+    "fell": false,
+    "forward_distance_m": 0.05382267013192177,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 2,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.76000154541505,
+    "fell": false,
+    "forward_distance_m": 0.04767807200551033,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 3,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.778821185384482,
+    "fell": false,
+    "forward_distance_m": 0.04835278540849686,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 4,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.799194570891919,
+    "fell": false,
+    "forward_distance_m": 0.05092225968837738,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 5,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.762182345528391,
+    "fell": false,
+    "forward_distance_m": 0.048863980919122696,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 6,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.776627337589652,
+    "fell": false,
+    "forward_distance_m": 0.05085781589150429,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 7,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.775730665644197,
+    "fell": false,
+    "forward_distance_m": 0.0514114648103714,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 8,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.768811896895887,
+    "fell": false,
+    "forward_distance_m": 0.04952318221330643,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  },
+  {
+    "environment": 9,
+    "steps": 500,
+    "seconds": 10.0,
+    "return": 12.789048161729026,
+    "fell": false,
+    "forward_distance_m": 0.0494837611913681,
+    "foot_alternations": 0,
+    "walking_10s_passed": false
+  }
+]

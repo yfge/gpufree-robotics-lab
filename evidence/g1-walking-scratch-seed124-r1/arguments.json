@@ -1,0 +1,8 @@
+{
+  "out": "artifacts/g1-walking-scratch-seed124-r1",
+  "steps": 1048576,
+  "worlds": 128,
+  "seed": 124,
+  "mode": "scratch",
+  "check": false
+}

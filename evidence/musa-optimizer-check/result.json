@@ -1,0 +1,38 @@
+{
+  "scope": "Synthetic actor/critic optimizer check; not G1 throughput or walking",
+  "torch": "2.11.0.post1",
+  "torch_musa": "2.11.0.post1+b431668",
+  "rows": [
+    {
+      "mode": "plain",
+      "passed": true,
+      "first_update_cpu_max_error": 1.4901161193847656e-08,
+      "updates": 100,
+      "wall_seconds": 0.287862170021981,
+      "parameter_devices": [
+        "musa:0"
+      ],
+      "gradient_devices": [
+        "musa:0"
+      ]
+    },
+    {
+      "mode": "foreach",
+      "passed": true,
+      "first_update_cpu_max_error": 1.4901161193847656e-08,
+      "updates": 100,
+      "wall_seconds": 0.1531455460935831,
+      "parameter_devices": [
+        "musa:0"
+      ],
+      "gradient_devices": [
+        "musa:0"
+      ]
+    },
+    {
+      "mode": "fused",
+      "passed": false,
+      "error": "torch.optim.Adam(fused=True) is not supported, try torch_musa.optim.FusedAdam instead"
+    }
+  ]
+}
