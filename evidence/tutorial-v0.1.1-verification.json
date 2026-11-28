@@ -1,0 +1,25 @@
+{
+  "checked_on": "2026-11-28",
+  "tutorial_steps": 11,
+  "bash_blocks_syntax_checked": 16,
+  "video_count": 18,
+  "all_embedded_video_hashes_match_original_files": true,
+  "full_source_files": 62,
+  "all_embedded_source_hashes_match_original_files": true,
+  "actual_pod_preflight": {
+    "real_pod_torch_musa_preflight_passed": true,
+    "distribution_version": "2.11.0.post1",
+    "module_build_version": "2.11.0.post1+b431668",
+    "static_render_passed": true,
+    "tutorial_snippets_executed": 2
+  },
+  "browser": "User Chrome,authenticated GPUFree Jupyter route",
+  "browser_all_18_videos_ready_state": 4,
+  "browser_video_errors": 0,
+  "sample_short_clip_played_to_seconds": 1.28,
+  "sample_native_clip_played_to_seconds": 10,
+  "source_appendix_expand_verified": true,
+  "desktop_width": 2500,
+  "document_scroll_width": 2500,
+  "offline_html_sha256": "e2e1f25bf4b5f3df037ebe5c9df1910e86190abc933c597aab7474d5031b5ddd"
+}

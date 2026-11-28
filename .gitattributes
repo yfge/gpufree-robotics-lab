@@ -2,3 +2,6 @@
 evidence/** -whitespace
 *.csv -whitespace
 *.patch -whitespace
+
+# The generated appendix preserves source/patch whitespace byte for byte.
+docs/full-source.md -whitespace

@@ -10,6 +10,8 @@
 
 [查看实验发布包](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.0) · [从随机权重学会行走：技术文章](docs/from-scratch.md) · [原生后端实测](docs/article.md) · [失败记录](docs/failures.md) · [实验留底](evidence/README.md)
 
+新版 **[逐步复现教程](docs/from-scratch.md)** 已加入 18 段逐轮结果视频、每次调整的参数与思路，以及 [全部项目源码全文](docs/full-source.md)。教程和完整源码附件见 [v0.1.1](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.1)；原始实验留底保留在 v0.1.0。
+
 ## 从随机权重开始
 
 完成下方基础构建后，在 GPUFree JupyterLab 打开 **`G1_From_Scratch.ipynb`**。完整课程先使用 CPU 物理采样和 S4000 / MUSA 策略训练，再进入原生 MUSA 物理执行真实 PPO 更新和独立验收；不加载官方预训练 actor。所有阶段保持分开的配置、代码快照、权重和轨迹，见 [从零训练记录](docs/from-scratch.md)。
