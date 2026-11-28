@@ -72,6 +72,10 @@ MuJoCo Playground 固定提交为 `e8fd2fb4b0372960b0fa785e08c31f1e0960b44e`，�
 
 训练内评估使用种子 `20261128`。另提供独立程序，在新进程重新加载保存权重，用新种子复测，结果单独留在 `artifacts/g1-walking-reloaded-*`，以各次 `result.json` 和退出码为准。
 
+![GPUFree 十秒行走的原始状态和训练指标](assets/g1-walking-validation.png)
+
+图中行走状态来自独立重载后的十回合原始轨迹；训练回报保持真实量程，缺测批次不补零。
+
 ## 在 GPUFree 浏览器中复现
 
 先按仓库 README 完成匹配 GPUFree MUSA 基础环境的检查和构建。新增入口：

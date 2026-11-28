@@ -1,0 +1,7 @@
+{
+  "code_cells_passed": 5,
+  "mode": "quick",
+  "notebook": "G1_Walking.ipynb",
+  "training_type": "official base + actual PPO residual fine-tuning",
+  "final_random_initialization_goal_achieved": false
+}

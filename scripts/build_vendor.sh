@@ -38,5 +38,8 @@ mkdir -p "$task_vendor/mujoco_warp/_src/mujoco_musa/bin"
 cp build/mujoco-musa/libmujoco_musa_shared.so "$task_vendor/mujoco_warp/_src/mujoco_musa/bin/libmujoco_musa_shared.so.new"
 mv -f "$task_vendor/mujoco_warp/_src/mujoco_musa/bin/libmujoco_musa_shared.so.new" "$task_vendor/mujoco_warp/_src/mujoco_musa/bin/libmujoco_musa_shared.so"
 sha256sum "$task_ax/axinfra/bin/libaxinfra.so" "$task_vendor/mujoco_warp/_src/mujoco_musa/bin/libmujoco_musa_shared.so" > artifacts/built-libraries.sha256
+python scripts/export_article.py
+python scripts/export_article.py --input docs/g1-walking-10s.md
+python scripts/export_article.py --input docs/from-scratch.md
 if [ "${1:-}" = --install-only ]; then exit 0; fi
 python -c 'import torch, torch_musa, axinfra as ax, mujoco_warp.musa_api as mjw; mjw.init(); print("GPUFree MUSA backend initialized:",torch.musa.get_device_name(0), ax.get_devices())'
