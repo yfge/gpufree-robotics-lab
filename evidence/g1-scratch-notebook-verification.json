@@ -1,0 +1,10 @@
+{
+  "notebook": "G1_From_Scratch.quick.executed.ipynb",
+  "mode": "quick",
+  "code_cells_passed": 3,
+  "real_random_init_cpu_and_musa_training": true,
+  "native_independent_evaluation": true,
+  "quick_walking_accepted": false,
+  "pipeline": "artifacts/g1-scratch-notebook-20261128-212301-759005-pipeline/pipeline.json",
+  "notebook_sha256": "a1aa70fd3639c5ffa999ab65ba71177cba7ee8cbf1b46fd1d5eeb34b1ba60ac6"
+}

@@ -53,6 +53,8 @@ class G1CpuEnv(VecEnv):
         obs[:,3:6]*=.25;obs[:,41:70]*=.05
         return select_observation(obs,np) if self.recipe.startswith('legged12-') else obs
 
+    def simulation_times(self):return np.array([d.time for d in self.datas])
+
     def reset_selected(self,selected):
         selected=np.asarray(selected,dtype=bool);indices=np.flatnonzero(selected)
         if not len(indices):return
@@ -109,6 +111,7 @@ class G1CpuEnv(VecEnv):
             info={'TimeLimit.truncated':bool(truncated[i] and not terminated[i]),'physics':'CPU MuJoCo'}
             if done[i]:info.update(terminal_observation=obs[i].copy(),terminal_qpos=q[i].copy(),terminal_qvel=v[i].copy(),
                                    terminal_ctrl=self._ctrl[i].copy(),terminal_feet=foot[i].copy(),
+                                   terminal_simulation_time=float(self.datas[i].time),
                                    episode={'r':float(self.returns[i]),'l':int(self.lengths[i])},forward_distance_m=float(q[i,0]),
                                    fell=bool(terminated[i]),foot_alternations=int(self.alternations[i]))
             infos.append(info)

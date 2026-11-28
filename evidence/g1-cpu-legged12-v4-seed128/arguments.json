@@ -1,0 +1,20 @@
+{
+  "out": "artifacts/g1-cpu-legged12-v4-seed128",
+  "steps": 8388608,
+  "worlds": 256,
+  "seed": 128,
+  "mode": "scratch",
+  "check": false,
+  "physics": "cpu",
+  "recipe": "legged12-v4",
+  "resume": "artifacts/g1-cpu-legged12-seed125-4m/policy.zip",
+  "rollout_steps": 64,
+  "batch_size": 1024,
+  "epochs": 5,
+  "optimizer": "foreach",
+  "entropy_coef": 0.01,
+  "speed": 0.2,
+  "learning_rate": null,
+  "reset_log_std": -0.9,
+  "defer_render": true
+}

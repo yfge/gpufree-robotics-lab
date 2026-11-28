@@ -6,7 +6,7 @@
 
 实验日期：2026-11-28。代码见 [GPUFree Robotics Lab](https://github.com/yfge/gpufree-robotics-lab)，实验包、权重和视频见 [Releases](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.0)。
 
-项目的最终验收明确要求从随机权重学会稳定行走。本篇记录的是技术对照与中间结果，不能据此宣布项目达标。
+本篇保留预训练微调对照；从随机权重的最终训练与十秒验收见 [最新技术文章](from-scratch.md)。
 
 ## 为什么延长时间上限没有解决跌倒
 

@@ -1,0 +1,7 @@
+{
+  "policy": "artifacts/g1-scratch-musa-final-seed129/policy.zip",
+  "out": "artifacts/g1-scratch-musa-final-reloaded",
+  "seed": 20261204,
+  "mode": "scratch",
+  "recipe": "legged12-v3"
+}

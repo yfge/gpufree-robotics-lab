@@ -1,0 +1,7 @@
+{
+  "policy": "artifacts/g1-cpu-legged12-v3-seed127/policy.zip",
+  "out": "artifacts/g1-scratch-v3-final-native",
+  "seed": 20261203,
+  "mode": "scratch",
+  "recipe": "legged12-v3"
+}

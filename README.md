@@ -4,24 +4,22 @@
 
 基于 GPUFree MTT S4000 Pod，复用现有 Web OS / JupyterLab、MUSA SDK 和厂商 PyTorch，连接宇树 G1、原生 MUSA MuJoCo、PPO、训练曲线和评估视频。目标是让用户创建 GPUFree Pod 后，能在浏览器里复现机器人学习过程。
 
-**最终验收：G1 必须从随机权重学会稳定行走，连续至少 10 秒。目前尚未达标。** 下述预训练基策略上的微调只作为技术对照，不计入最终目标；从零训练另行留存配置、权重、轨迹和结果。
+**G1 已从随机权重学会十秒行走：最终保存权重在原生 MUSA 新进程中 10/10 回合通过，前进约 2.47–3.24 米，每回合交替抬脚 19 次。没有加载预训练 actor。** 训练链明确采用 CPU 物理课程采样、全程 S4000 / MUSA 策略更新，以及最后的原生 MUSA 物理 PPO 继续训练。
 
-[![GPUFree S4000 G1 十秒行走实测](docs/assets/g1-walking-preview.jpg)](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.1.0/gpufree-g1-walking-10s-demo.mp4)
+[![GPUFree S4000 G1 从随机权重学会十秒行走](docs/assets/g1-from-scratch-preview.jpg)](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.1.0/gpufree-g1-from-scratch-10s-demo.mp4)
 
-[查看实验发布包](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.0) · [G1 十秒行走文章](docs/g1-walking-10s.md) · [原生后端实测](docs/article.md) · [失败记录](docs/failures.md) · [实验留底](evidence/README.md)
+[查看实验发布包](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.0) · [从随机权重学会行走：技术文章](docs/from-scratch.md) · [原生后端实测](docs/article.md) · [失败记录](docs/failures.md) · [实验留底](evidence/README.md)
 
 ## 从随机权重开始
 
-完成下方基础构建后，在 GPUFree JupyterLab 打开 **`G1_From_Scratch.ipynb`**。当前研究配方使用 CPU 物理采样和 S4000 / MUSA 策略训练，随后在原生 MUSA 物理中独立验收；不加载官方预训练 actor。所有阶段保持分开的配置、代码快照、权重和轨迹，见 [从零训练记录](docs/from-scratch.md)。
+完成下方基础构建后，在 GPUFree JupyterLab 打开 **`G1_From_Scratch.ipynb`**。完整课程先使用 CPU 物理采样和 S4000 / MUSA 策略训练，再进入原生 MUSA 物理执行真实 PPO 更新和独立验收；不加载官方预训练 actor。所有阶段保持分开的配置、代码快照、权重和轨迹，见 [从零训练记录](docs/from-scratch.md)。
 
 ```bash
 source scripts/env.sh
-python scripts/g1_locomotion_train.py --mode scratch --physics cpu --recipe legged12-v1 \
-  --worlds 256 --rollout-steps 64 --batch-size 1024 --epochs 5 --optimizer foreach \
-  --steps 4194304 --seed 125 --out artifacts/g1-walking-my-scratch-run
+python scripts/run_g1_scratch.py --mode full --prefix my-g1-scratch-run
 ```
 
-## G1 已验证连续十秒行走：官方基策略 + S4000 真实微调
+## 独立对照：官方基策略 + S4000 真实微调
 
 在 GPUFree MTT S4000 上完成 **131,072 次真实采样、137 次 Adam 更新**。残差策略参数与梯度位于 MUSA；训练后 10/10 个回合连续行走 10 秒，前进约 5.14–5.18 米并交替抬脚。新进程重新加载权重、换种子后再次 10/10 通过，保存权重哈希匹配。
 
@@ -46,11 +44,12 @@ python scripts/g1_walking_dashboard.py --run artifacts/g1-walking-my-run
 | G1 原生 GPU 物理 | 真实接触仿真；状态位于 `musa:0`；短程 CPU 数值对照通过 |
 | 早期 G1 PPO 训练 | 简化任务从随机权重采样 131,072 次，32 并行环境，5,120 次 Adam 更新；**仍会跌倒，未学会稳定行走** |
 | 最小平衡任务 | 从随机权重训练 131,072 次；10/10 个评估回合达到 1,000 步；学习阶段约 218 秒 |
-| 训练位置 | 物理状态、策略参数和梯度在 MUSA；训练 CPU `mj_step` 调用审计为 0 |
+| 从零行走主结果 | 累计 12,681,216 次采样；CPU 物理课程 + 原生 MUSA 物理继续训练；全程策略与梯度在 MUSA；最终独立验收 10/10 |
+| 原生阶段审计 | 物理状态、策略参数和梯度在 MUSA；原生阶段 CPU `mj_step` 调用审计为 0 |
 | 浏览器体验 | Jupyter 笔记本、曲线、训练前后视频；沿用 GPUFree 现有访问入口 |
 | 后端测试 | 779 项中 776 通过、2 项盒体边碰撞失败、1 项跳过，进程退出码 1 |
 
-早期简化 G1 策略评估平均存活约 1.4 秒，回报下降；参数更新不代表学会行走。新行走任务使用专用模型和官方基控制器，两套结果分别记录。默认入口使用直接步进，图压力路径仍存在未解决错误。当前实测批量中 MUSA 纯物理吞吐低于 CPU 线程基准，详见文章。
+早期简化 G1 策略评估平均存活约 1.4 秒，回报下降；参数更新不代表学会行走。预训练微调对照使用专用模型和官方基控制器；从随机权重的主结果另行保留完整训练链。默认入口使用直接步进，图压力路径仍存在未解决错误。当前实测批量中 MUSA 纯物理吞吐低于 CPU 线程基准，详见文章。
 
 ## 在 GPUFree Pod 中开始
 
@@ -105,9 +104,12 @@ CPU 负责 Python 调度、SB3 NumPy 接口、数据传输、评估组织与 Mes
 
 | Release 文件 | 内容 |
 |---|---|
-| `gpufree-g1-musa-repro-20261128.tar.gz` | 完整原生 MUSA 实验快照：固定源码、G1 模型、私有 Mesa、日志、失败、权重、轨迹及视频 |
+| `gpufree-g1-musa-repro-20261128.tar.gz` | 早期原生 MUSA 实验快照：固定源码、G1 模型、私有 Mesa、日志、失败、权重、轨迹及视频 |
 | `gpufree-musa-official-sources-20261128.tar.gz` | 三份未经本地补丁修改的官方源码归档与哈希 |
-| `gpufree-g1-walking-s4000-20261128.tar.gz` | 十秒行走的追加实验包：官方参考来源、实际微调、独立重载评估、源码快照和完整轨迹 |
+| `gpufree-g1-walking-s4000-20261128.tar.gz` | 完整追加发行快照：固定原生源码与依赖、从零训练链、独立验收、失败和对照、权重与轨迹 |
+| `g1-from-scratch-musa-final-seed129-policy.zip` | 最终从随机权重训练链的策略；与锁定的 `legged12-v3` 环境配套 |
+| `gpufree-g1-from-scratch-10s-demo.mp4` / `.srt` | 最终保存权重在原生 MUSA 中的十秒行走，1 倍速，突出 GPUFree |
+| `gpufree-g1-from-scratch-article.html` | 嵌入实测图表的离线技术文章 |
 | `g1-walking-finetune-seed123-r1-policy.zip` | 本次训练的残差策略；需要配合同一锁定的官方基策略 |
 | `playground-g1-official-reference-policy.onnx` | 单独标明来源的官方基策略，不是本次训练产生的权重 |
 | `gpufree-g1-walking-10s-demo.mp4` | 训练后十秒实际行走，1 倍速；画面标明微调方式 |
@@ -123,6 +125,6 @@ CPU 负责 Python 调度、SB3 NumPy 接口、数据传输、评估组织与 Mes
 
 - [源码提交和归档哈希](packaging/source-lock.json)、[G1 模型锁](packaging/model.lock.json)、[Python 依赖](requirements.txt)、[局部补丁](packaging/patches)。
 - [镜像模板](packaging/Dockerfile.experimental) 复用 GPUFree 基础镜像及现有服务；镜像构建、新 Pod 冷启动、重启数据保留和独立 Web OS 实时三维交互尚未验收。
-- 十秒行走已在上述微调对照中验证；最终验收仍要求从随机权重学会稳定行走。复杂地形和抗扰能力尚未验收。
+- 从随机权重的十秒行走已通过当前平面任务验收。复杂地形、强扰动、长时间稳定性和实机迁移尚未验收。
 
 本仓库项目代码按 Apache-2.0 发布；第三方代码、模型与依赖遵循各自许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。宇树 G1 模型保留 Unitree 的 BSD 风格许可证。本实验不代表设备或模型厂商的背书。

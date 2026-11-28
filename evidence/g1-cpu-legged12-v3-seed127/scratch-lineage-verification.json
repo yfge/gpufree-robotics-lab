@@ -1,0 +1,66 @@
+{
+  "from_random_weights_lineage_verified": true,
+  "root_to_final": [
+    {
+      "run": "artifacts/g1-cpu-legged12-seed125-pilot",
+      "seed": 125,
+      "transitions_this_run": 32768,
+      "cumulative_transitions": 32768,
+      "initial_state_sha256": "a7f9795daeef09f6a5eda56f19b1cab8988d423d7e96de09ba2b582603f752de",
+      "final_state_sha256": "e0a4adeb34da04414a727699ea9f763be365107cddae48335101d97c3d761707",
+      "policy_file_sha256": "0d7a2023c8efe81a97b0e5261751178028287374b959c229d8bc9f37858cd540",
+      "code_sha256": {
+        "g1_cpu_env.py": "d21c491757a54def97e9bea2c24fa6a618d675d855a7d509d412a5b080d4c564",
+        "g1_locomotion_env.py": "5b56b894748f39f965c50909fc0cb83b7db68449c5fdbad03b8d9659c2a898ad",
+        "g1_locomotion_train.py": "5949ca4b4831ee2b74e439304d3e22425932eea8fcb447eee9dce016fedf8b3c",
+        "g1_reference_check.py": "b39614618533ab84ddddfd2fd5b5c8ef525bd715e802e051a894662fa520e1fb",
+        "g1_scratch_recipe.py": "e47a022c50cbf6e26abf2b6037847b670963e979890933a570c924171b6963b7",
+        "g1_walking_dashboard.py": "dfa461151372fecf094438fbe7b9a2cb4969323f8dbb4d82bdecde1be41280b4",
+        "native_smoke.py": "8dcf567527eefb7c232553c81e521873abe22d8505a76605bc500c8bb01d2aef",
+        "native_vecenv.py": "2246b4fbaa1d3d298708679065f2073c453a79cf57deb709c04e77b9962a21f4"
+      },
+      "random_initialization_reproduced_without_saved_weights": true
+    },
+    {
+      "run": "artifacts/g1-cpu-legged12-seed125-4m",
+      "seed": 125,
+      "transitions_this_run": 4194304,
+      "cumulative_transitions": 4227072,
+      "initial_state_sha256": "e0a4adeb34da04414a727699ea9f763be365107cddae48335101d97c3d761707",
+      "final_state_sha256": "1fbf1e1034d82bfb49fd73ec9381773674ea7473711960b18a11c04e84a0482a",
+      "policy_file_sha256": "30b09ad8b444c15678e3d632f7fc8d2aaa0552e002ebbffb42e4ae84b7412950",
+      "code_sha256": {
+        "g1_cpu_env.py": "d21c491757a54def97e9bea2c24fa6a618d675d855a7d509d412a5b080d4c564",
+        "g1_locomotion_env.py": "5b56b894748f39f965c50909fc0cb83b7db68449c5fdbad03b8d9659c2a898ad",
+        "g1_locomotion_train.py": "e9b7fce36ec8426c462225fc0cec2522344a339fb89f6ee3e6e18eec78541623",
+        "g1_reference_check.py": "b39614618533ab84ddddfd2fd5b5c8ef525bd715e802e051a894662fa520e1fb",
+        "g1_scratch_recipe.py": "e47a022c50cbf6e26abf2b6037847b670963e979890933a570c924171b6963b7",
+        "g1_walking_dashboard.py": "88068543b7b0a8db79a080241f0b09c76675098fc43371d96fb4f75cd1725fb5",
+        "native_smoke.py": "8dcf567527eefb7c232553c81e521873abe22d8505a76605bc500c8bb01d2aef",
+        "native_vecenv.py": "2246b4fbaa1d3d298708679065f2073c453a79cf57deb709c04e77b9962a21f4"
+      }
+    },
+    {
+      "run": "artifacts/g1-cpu-legged12-v3-seed127",
+      "seed": 127,
+      "transitions_this_run": 8388608,
+      "cumulative_transitions": 12615680,
+      "initial_state_sha256": "b683780d8d1fc5d4eeca6e5bcc280622b47ed66b88ae1be841cc58af7dc7e685",
+      "final_state_sha256": "2270a8601a99fbddac9dc36087e70ed1fc213404a159f5d79556dd316a2365eb",
+      "policy_file_sha256": "515d37f3b045749d018ee2dfb039ae01310e48cc77d67ce44370150d8ecff025",
+      "code_sha256": {
+        "g1_cpu_env.py": "870f64d5b0cf2c53e945dea41522e462a9cf98307e6d2baf187e9c74ec00ac6e",
+        "g1_locomotion_env.py": "76bca2ba863798aed7b4c0a5f4dbe8046f9e1f9a21316561b998f8c1bdde331d",
+        "g1_locomotion_train.py": "456160818ea6a2ac8105917f024de1ab54ff9c807b814488bc5bce6500f9063f",
+        "g1_reference_check.py": "b39614618533ab84ddddfd2fd5b5c8ef525bd715e802e051a894662fa520e1fb",
+        "g1_scratch_recipe.py": "d8bdad577e0dbfdac96c037853a996235773ecacc8ebf90addee927630f2849a",
+        "g1_walking_dashboard.py": "88068543b7b0a8db79a080241f0b09c76675098fc43371d96fb4f75cd1725fb5",
+        "native_smoke.py": "8dcf567527eefb7c232553c81e521873abe22d8505a76605bc500c8bb01d2aef",
+        "native_vecenv.py": "2246b4fbaa1d3d298708679065f2073c453a79cf57deb709c04e77b9962a21f4"
+      },
+      "exploration_log_std_reset": -0.9
+    }
+  ],
+  "total_transitions": 12615680,
+  "pretrained_actor_or_teacher_loaded": false
+}

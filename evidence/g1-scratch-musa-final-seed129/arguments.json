@@ -1,0 +1,20 @@
+{
+  "out": "artifacts/g1-scratch-musa-final-seed129",
+  "steps": 65536,
+  "worlds": 128,
+  "seed": 129,
+  "mode": "scratch",
+  "check": false,
+  "physics": "musa",
+  "recipe": "legged12-v3",
+  "resume": "artifacts/g1-cpu-legged12-v3-seed127/policy.zip",
+  "rollout_steps": 64,
+  "batch_size": 512,
+  "epochs": 5,
+  "optimizer": "foreach",
+  "entropy_coef": 0.001,
+  "speed": 0.4,
+  "learning_rate": 0.0001,
+  "reset_log_std": -1.5,
+  "defer_render": true
+}

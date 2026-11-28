@@ -30,6 +30,7 @@ class G1WalkEnv(NativeMusaVecEnv):
             self.m=mjw.put_model(self.model);self.m.opt.gpufree_host_early_exit=False
             self.d=mjw.put_data(self.model,initial,nworld=worlds,nconmax=128,njmax=512)
             self.qpos=ax.to_torch(self.d.qpos);self.qvel=ax.to_torch(self.d.qvel);self.ctrl=ax.to_torch(self.d.ctrl)
+            self.times=ax.to_torch(self.d.time)
             self.sensors=ax.to_torch(self.d.sensordata);self.sites=ax.to_torch(self.d.site_xpos)
             self.rotations=ax.to_torch(self.d.site_xmat)
         self.imu=self.model.site('imu_in_pelvis').id
@@ -65,6 +66,8 @@ class G1WalkEnv(NativeMusaVecEnv):
             obs=obs.clone();obs[:,3:6]*=.25;obs[:,41:70]*=.05
         if self.recipe.startswith('legged12-'):obs=select_observation(obs,torch)
         return obs
+
+    def simulation_times(self):return self.times.detach().cpu().numpy().copy()
 
     def reset_selected(self,selected):
         selected=np.asarray(selected,dtype=bool)
@@ -137,6 +140,7 @@ class G1WalkEnv(NativeMusaVecEnv):
                             terminal_qvel=self.qvel[i].cpu().numpy().copy(),
                             terminal_ctrl=self.ctrl[i].cpu().numpy().copy(),
                             terminal_feet=self.sites[i,self.feet,:].cpu().numpy().copy(),
+                            terminal_simulation_time=float(self.times[i].item()),
                             episode={'r':float(self.returns[i]),'l':int(self.lengths[i])},
                             forward_distance_m=float(q[0]-self.start_x[i]),fell=bool(terminated[i]),
                             foot_alternations=int(self.alternations[i].item()))

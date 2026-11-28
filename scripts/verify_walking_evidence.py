@@ -45,6 +45,7 @@ def main():
     assert learned['gradient_devices']==['musa:0'] and learned['policy_devices']==['musa:0']
     scratch=not learned['pretrained_weights'] and learned['mode']=='scratch'
     if scratch:
+        np.testing.assert_allclose(trace['physics_time'],np.broadcast_to((np.arange(500)+1)[:,None]*.02,(500,10)),rtol=0,atol=.0005)
         lineage=json.loads((training/'scratch-lineage-verification.json').read_text())
         assert lineage['from_random_weights_lineage_verified'] and not lineage['pretrained_actor_or_teacher_loaded']
         assert lineage['total_transitions']==learned['timesteps']
@@ -58,6 +59,7 @@ def main():
             'training_cpu_mj_step_calls':learned['cpu_mj_step_calls'],
             'from_random_weights_walking_achieved':scratch,
             'training_transitions':learned['timesteps'],'adam_steps':learned['adam_step_counters'],
+            'native_physics_time_checked':scratch,
             'files':{str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest()
                      for path in [run/'reloaded-all-trajectories.npz',run/'result.json',training/'policy.zip',training/'result.json']}}
     (run/'independent-verification.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

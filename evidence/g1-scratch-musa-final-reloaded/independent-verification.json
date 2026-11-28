@@ -1,0 +1,42 @@
+{
+  "raw_trajectory_acceptance_recomputed": true,
+  "episodes_passed": 10,
+  "continuous_seconds": 10,
+  "forward_distance_range_m": [
+    2.4719157218933105,
+    3.23701810836792
+  ],
+  "minimum_height_m": 0.7216238379478455,
+  "minimum_upright": 0.8755211234092712,
+  "foot_alternations": [
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19
+  ],
+  "saved_weight_hash_matches_training_and_reloaded_policy": true,
+  "policy_state_sha256": "60835a596b97ca97af748d409b0a165477dba28404c950273e5452cb08ecf4c3",
+  "cpu_mj_step_calls": 0,
+  "external_force_max_abs": 0,
+  "training_type": "Continued PPO from this project random-init lineage",
+  "training_physics": "native MUSA MuJoCo; direct dispatch",
+  "training_cpu_mj_step_calls": 0,
+  "from_random_weights_walking_achieved": true,
+  "training_transitions": 12681216,
+  "adam_steps": [
+    50635
+  ],
+  "native_physics_time_checked": true,
+  "files": {
+    "artifacts/g1-scratch-musa-final-reloaded/reloaded-all-trajectories.npz": "16c10e4e2ffb0a96319ac2f5fc77311610643a9e4a489ae63b26f6ae962d39c2",
+    "artifacts/g1-scratch-musa-final-reloaded/result.json": "240029c9ab71cb08fe3f10100de05db876ff93e0ed1d9b6fee6104fce0980588",
+    "artifacts/g1-scratch-musa-final-seed129/policy.zip": "4550a8c8c52fad098e8bf5c55683f56f0740d0bdad11446d161d86fe22fa89c6",
+    "artifacts/g1-scratch-musa-final-seed129/result.json": "2e8419013c346247af4c1f5b8fe0977d300d0346ff7f12eb8d43d617a053d5e2"
+  }
+}

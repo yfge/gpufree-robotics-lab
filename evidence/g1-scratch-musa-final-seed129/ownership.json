@@ -1,0 +1,6 @@
+{
+  "observation_initial_cpu_max_error": 1.1932570487260818e-08,
+  "qpos_pointer_equal": true,
+  "state_device": "musa:0",
+  "reference_actor_device": null
+}

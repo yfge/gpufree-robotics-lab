@@ -39,18 +39,21 @@ class Metrics(BaseCallback):
 
 def evaluate(model,env,out,label,seed=20261128):
     env.seed(seed);obs=env.reset();rows=[];finished=set();poses=[];feet=[]
-    all_poses=[];all_velocities=[];all_controls=[];all_feet=[];all_actions=[];all_done=[]
+    all_poses=[];all_velocities=[];all_controls=[];all_feet=[];all_actions=[];all_done=[];all_times=[]
     for _ in range(500):
         action=np.zeros((env.num_envs,env.action_count),np.float32) if model is None else model.predict(obs,deterministic=True)[0]
         obs,_,done,infos=env.step(action)
         qp=env.qpos.cpu().numpy().copy();qv=env.qvel.cpu().numpy().copy();ctrl=env.ctrl.cpu().numpy().copy()
         fp=env.sites[:,env.feet,:].cpu().numpy().copy()
+        clocks=env.simulation_times()
         for i in range(env.num_envs):
             if done[i]:
                 qp[i]=infos[i]['terminal_qpos'];qv[i]=infos[i]['terminal_qvel']
                 ctrl[i]=infos[i]['terminal_ctrl'];fp[i]=infos[i]['terminal_feet']
+                clocks[i]=infos[i]['terminal_simulation_time']
         all_poses.append(qp);all_velocities.append(qv);all_controls.append(ctrl);all_feet.append(fp)
         all_actions.append(action.copy());all_done.append(done.copy())
+        all_times.append(clocks)
         q=infos[0]['terminal_qpos'] if done[0] else env.qpos[0].cpu().numpy().copy()
         if 0 not in finished:
             poses.append(q);feet.append(fp[0].copy())
@@ -67,7 +70,7 @@ def evaluate(model,env,out,label,seed=20261128):
     np.savez_compressed(out/f'{label}-trajectory.npz',qpos=poses,foot_positions=feet)
     np.savez_compressed(out/f'{label}-all-trajectories.npz',qpos=all_poses,qvel=all_velocities,
                         controls=all_controls,foot_positions=all_feet,policy_actions=all_actions,done=all_done,
-                        control_dt=.02,seed=seed)
+                        physics_time=all_times,control_dt=.02,seed=seed)
     (out/f'{label}-evaluation.json').write_text(json.dumps(rows,indent=2));print(label,json.dumps(rows),flush=True)
     return rows
 
@@ -131,7 +134,9 @@ def main():
     if a.check:
         for _ in range(32):env.step(np.zeros((env.num_envs,env.action_count),np.float32))
         assert torch.isfinite(env.qpos).all()
-        (out/'result.json').write_text(json.dumps({'check_passed':True,**ownership,'cpu_mj_step_calls':cpu_steps},indent=2))
+        clocks=env.simulation_times();np.testing.assert_allclose(clocks,.64,rtol=0,atol=1e-4)
+        (out/'result.json').write_text(json.dumps({'check_passed':True,**ownership,'cpu_mj_step_calls':cpu_steps,
+                                                  'physical_time_range_seconds':[float(clocks.min()),float(clocks.max())]},indent=2))
         print('G1 walking environment check passed',a.physics,ownership,flush=True);env.close();return
     resume_sha=None;resume_loaded_hash=None
     if a.resume:

@@ -1,0 +1,26 @@
+{
+  "browser": "User Chrome via connected browser extension",
+  "source": "Authenticated GPUFree Pod Jupyter files route",
+  "training_transitions_displayed": 12681216,
+  "native_independent_episodes_passed_displayed": 10,
+  "videos": [
+    {
+      "source": "original random policy CPU physics",
+      "seconds": 1.24,
+      "width": 960,
+      "height": 540,
+      "ready_state": 4
+    },
+    {
+      "source": "final policy native MUSA independent evaluation",
+      "seconds": 10,
+      "width": 960,
+      "height": 540,
+      "ready_state": 4,
+      "played_to_seconds": 10
+    }
+  ],
+  "desktop_width": 2500,
+  "document_scroll_width": 2500,
+  "kept_open_as_deliverable": true
+}
