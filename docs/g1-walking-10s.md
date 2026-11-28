@@ -6,6 +6,8 @@
 
 实验日期：2026-11-28。代码见 [GPUFree Robotics Lab](https://github.com/yfge/gpufree-robotics-lab)，实验包、权重和视频见 [Releases](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.0)。
 
+项目的最终验收明确要求从随机权重学会稳定行走。本篇记录的是技术对照与中间结果，不能据此宣布项目达标。
+
 ## 为什么延长时间上限没有解决跌倒
 
 旧任务本来允许每回合运行 20 秒。简化 PPO 的固定种子评估约 1.4 秒便触发跌倒终止；固定 home 姿态的 CPU 与 MUSA 对照均约 1.24 秒结束。增加录像长度或放宽回合上限不能建立稳定行走能力。

@@ -8,6 +8,8 @@
 
 [查看实验发布包](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.0) · [G1 十秒行走文章](docs/g1-walking-10s.md) · [原生后端实测](docs/article.md) · [失败记录](docs/failures.md) · [实验留底](evidence/README.md)
 
+**最终验收：G1 必须从随机权重学会稳定行走，连续至少 10 秒。目前尚未达标。** 下述预训练基策略上的微调只作为技术对照，不计入最终目标；从零训练另行留存配置、权重、轨迹和结果。
+
 ## G1 已验证连续十秒行走：官方基策略 + S4000 真实微调
 
 在 GPUFree MTT S4000 上完成 **131,072 次真实采样、137 次 Adam 更新**。残差策略参数与梯度位于 MUSA；训练后 10/10 个回合连续行走 10 秒，前进约 5.14–5.18 米并交替抬脚。新进程重新加载权重、换种子后再次 10/10 通过，保存权重哈希匹配。
@@ -110,6 +112,6 @@ CPU 负责 Python 调度、SB3 NumPy 接口、数据传输、评估组织与 Mes
 
 - [源码提交和归档哈希](packaging/source-lock.json)、[G1 模型锁](packaging/model.lock.json)、[Python 依赖](requirements.txt)、[局部补丁](packaging/patches)。
 - [镜像模板](packaging/Dockerfile.experimental) 复用 GPUFree 基础镜像及现有服务；镜像构建、新 Pod 冷启动、重启数据保留和独立 Web OS 实时三维交互尚未验收。
-- 十秒行走已在上述微调范围内验证；从随机权重学会完整步态、更多种子、地形和抗扰能力属于继续研究的方向。
+- 十秒行走已在上述微调对照中验证；最终验收仍要求从随机权重学会稳定行走。复杂地形和抗扰能力尚未验收。
 
 本仓库项目代码按 Apache-2.0 发布；第三方代码、模型与依赖遵循各自许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。宇树 G1 模型保留 Unitree 的 BSD 风格许可证。本实验不代表设备或模型厂商的背书。
