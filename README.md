@@ -12,6 +12,8 @@
 
 新版 **[逐步复现教程](docs/from-scratch.md)** 已加入 18 段逐轮结果视频、每次调整的参数与思路，以及 [全部项目源码全文](docs/full-source.md)。教程和完整源码附件见 [v0.1.1](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.1)；原始实验留底保留在 v0.1.0。
 
+新增 **[公众号从 0 到 1 图文教程](docs/wechat-g1.md)**：从 GPUFree 选机、选镜像、开通实例和打开终端开始，保留每轮调整思路与视频，文末附完整源码；[18 轮原速视频合集](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.1.2/gpufree-g1-all-18-rounds.mp4) 可用于公众号视频素材。排版稿、离线参考版和全部发布素材见 [v0.1.2](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.2)，操作见[公众号发布说明](docs/wechat-publishing.md)。
+
 ## 从随机权重开始
 
 完成下方基础构建后，在 GPUFree JupyterLab 打开 **`G1_From_Scratch.ipynb`**。完整课程先使用 CPU 物理采样和 S4000 / MUSA 策略训练，再进入原生 MUSA 物理执行真实 PPO 更新和独立验收；不加载官方预训练 actor。所有阶段保持分开的配置、代码快照、权重和轨迹，见 [从零训练记录](docs/from-scratch.md)。
@@ -57,7 +59,7 @@ python scripts/g1_walking_dashboard.py --run artifacts/g1-walking-my-run
 
 ### 1. 选择匹配的环境
 
-本次验证组合为 Ubuntu 22.04 x86_64、Python 3.10.12、MTT S4000 48 GiB、驱动 `5.2.0-server`、MUSA SDK `5.2.0`、厂商 `torch==2.11.0.post1`、`torch_musa==2.11.0.post1+b431668`。Pod 提供 30 CPU / 100 GiB 内存。基础镜像控制台显示名为 GPUFree `vLLM MUSA / 261118`，registry digest 尚未锁定。
+本次验证组合为 Ubuntu 22.04 x86_64、Python 3.10.12、MTT S4000 48 GiB、驱动 `5.2.0-server`、MUSA SDK `5.2.0`、厂商 `torch==2.11.0.post1`、`torch_musa` 发行包 `2.11.0.post1`（模块构建号 `2.11.0.post1+b431668`）。Pod 提供 30 CPU / 100 GiB 内存。基础镜像控制台显示名为 GPUFree `vLLM MUSA / 261118`，registry digest 尚未锁定。
 
 保留 GPUFree 镜像原有 Torch/MUSA。构建脚本会核验版本；其他镜像、驱动和设备组合需要重新验证。图像由 CPU Mesa llvmpipe 渲染。
 

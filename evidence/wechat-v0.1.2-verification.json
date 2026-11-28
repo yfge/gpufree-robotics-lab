@@ -1,0 +1,183 @@
+{
+  "article": "docs/wechat-g1.md",
+  "version": "v0.1.2",
+  "training_baseline": "v0.1.0",
+  "source_and_individual_videos": "v0.1.1",
+  "bash_blocks_parsed": 16,
+  "embedded_videos": 20,
+  "embedded_video_sha256": [
+    "e5cc3b7cd3644751dfe2e01b5cbb84600e4896d7b674eb43b7a6f9d4ea806b83",
+    "db63f0ea4bef661ce732d961292fe75364e38e8e4a9f78e806a448f813deb0c6",
+    "292414e8c5251e71a6f9c700d6d3f80f7e50053275b5dd351effb97f0530f8dc",
+    "6e59fecebf9095492de3f6074f897686762a25c553b7d739b42bbf7422d1d572",
+    "9c5131d5e4563c3c2b9e940a571e87f23cafda286790325f4f1a8d7e6240f19f",
+    "5f0881e15c5e3bf4298ee104c46e0e21737f06b6ee5020d7996b411d8bb32570",
+    "8a0a6a0b559799fe9240bd462a83eb90ca9a01c94a1c175f89ca90945b442b23",
+    "b52cf299c7b546cef898ed55af8560902163e4ac6e3569b1c83756629a0146cd",
+    "b92781e7e22ebcba8b7294ba8d3ab33c6609c2d813479ec90988642f65a3705e",
+    "a67c913715d3b7b51fae6583b3e69885eed8eead63d3b90f2e6862d19f218668",
+    "1951d8c270dabca3f05d24459c3ab60751433896c2ff3ecbebd2cc4a2eee1a1e",
+    "5785d2cec0f2e7e9157c6240ca44d49c0f19706b26e608c936dcdb708182378c",
+    "5692aa4803bfc48b2890e1ddd0ee8e52ce20a8ccc3adf01813183232681da53a",
+    "d43dbcca7856cb787b1bb6dd976912cc2e817fc5f0787c1991512e344732968c",
+    "8c504ed8a8c60ac757fb4d0c127efe3d8a374b64555f14c86477ee23bc22c887",
+    "37962b030ef78be8b9d60d413f14d5e90161f72c3a651f336f9f87b2e120bc46",
+    "b5ebb498dffaaff35187dfec2bded3b0d5fcde41e9b48d6480e0b73438f55e8a",
+    "e5a016887c04db83fcd01df4438a4bfc2e2440f8249a0d4ef8686ed9f3462e1f",
+    "2dc33847cdf14d85f7c123003d016b9f94ca78c54cb7df7d7455c93aaf73049e",
+    "6837c139a4ea166b4e65064be6f74333bbc3851db1158bd0a5424164be7a15e3"
+  ],
+  "embedded_project_sources": 62,
+  "source_file_sha256_checked": true,
+  "images": 28,
+  "onboarding_images": 8,
+  "browser": {
+    "checked_at": "2026-11-28",
+    "mobile": {
+      "brokenImages": [],
+      "scrollWidth": 390,
+      "sourceFiles": 62,
+      "steps": [
+        "01 · 在 GPUFree 租用一台 S4000",
+        "02 · 打开浏览器终端，检查这台机器",
+        "03 · 构建后端，先让 G1 出现在画面里",
+        "04 · 先把“学会走路”的标准写清楚",
+        "05 · 从随机权重开始，逐步训练",
+        "06 · 新进程重新加载，验收真正的十秒",
+        "07 · 在 GPUFree 浏览器里看曲线和运动",
+        "08 · 用完下载结果，再去控制台关机"
+      ],
+      "videos": [
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 137.52,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.2,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.4,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.4,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.28,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.28,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.24,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.24,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 10,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.24,
+          "error": null,
+          "ready": 4
+        },
+        {
+          "duration": 1.24,
+          "error": null,
+          "ready": 4
+        }
+      ],
+      "viewport": 390
+    },
+    "source_expander_opened_and_closed": true
+  },
+  "compilation": {
+    "fps": 25,
+    "frames": 3438,
+    "seconds": 137.52,
+    "source_frames_once_at_original_rate": true,
+    "title_frames_per_round": 50
+  },
+  "fresh_instance_check": {
+    "image": "vLLM MUSA/261118",
+    "gpu": "MTT S4000",
+    "cpu_cores": 30,
+    "memory_gb": 100,
+    "data_disk_gb": 50,
+    "hourly_price_yuan_observed": 1.98,
+    "status_observed_after_check": "已关机",
+    "torch_dist": "2.11.0.post1",
+    "torch_musa_dist": "2.11.0.post1",
+    "torch_musa_build": "2.11.0.post1+b431668",
+    "musa_tensor_sum": 6.0,
+    "scope": "Provisioning, JupyterLab entry and runtime check; existing completed training evidence retained."
+  },
+  "style_check": {
+    "passed": true,
+    "paragraphs": 158,
+    "single_sentence_paragraphs": 42,
+    "issues": []
+  }
+}
