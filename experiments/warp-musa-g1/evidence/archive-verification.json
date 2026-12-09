@@ -1,0 +1,8 @@
+{
+  "archive": "gpufree-warp-g1-through-r10-20261209.tar.gz",
+  "sha256": "272b200f68bda3aa953cdfe9ecf21902db34d7b0386639eb9bf25a7be98a809b",
+  "archive_bytes": 76674496,
+  "verified_files": 763,
+  "all_manifest_files_match": true,
+  "scope": "New Warp-MUSA backend real training through r10. No stable forward-walking success yet. Excludes active r11/r12 and all credentials."
+}

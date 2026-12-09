@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "Synthetic rotated states and CPU reference kinematics, no PPO success claim",
+  "yaw_radians": [
+    0.0,
+    1.5707963267948966,
+    -1.5707963267948966,
+    3.141592653589793
+  ],
+  "observation_heading_max_error": 5.960464466436832e-08,
+  "reward_cpu_gpu_max_error": 5.8412551906528165e-08,
+  "gpu_rewards": [
+    0.6914433240890503,
+    0.5836206674575806,
+    0.5872701406478882,
+    0.49303138256073
+  ],
+  "world_velocity_input": [
+    0.4,
+    0,
+    0
+  ],
+  "yaw_pi_over_2_cpu_local_velocity": [
+    0.0,
+    -0.4000000059604646,
+    0.0
+  ],
+  "observation_device": "musa:0"
+}

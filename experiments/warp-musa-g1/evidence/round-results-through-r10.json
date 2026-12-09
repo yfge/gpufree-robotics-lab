@@ -1,0 +1,4198 @@
+{
+  "provider": "GPUFree",
+  "backend": "new Python/Warp backend",
+  "stable_forward_walking_passed": false,
+  "rounds": [
+    {
+      "round": "r00-env-check",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r00-env-check",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 128,
+        "steps": 1048576,
+        "seed": 225,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": null,
+        "reset_logstd": null,
+        "note": "check-new-backend-reset-graph-and-throughput",
+        "check": true,
+        "no_graph": false
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "check": true,
+        "cpu_mj_step_calls": 0,
+        "worlds": 128,
+        "control_steps": 64,
+        "seconds": 3.2664925319995746,
+        "transitions_per_second": 2507.88878889164,
+        "profile": {
+          "control_steps": 126,
+          "physics_seconds": 5.63489998699697,
+          "reset_seconds": 8.582826717998614
+        },
+        "before": [
+          {
+            "environment": 0,
+            "steps": 62,
+            "return": 1.670598030090332,
+            "fell": true,
+            "forward_distance_m": 0.5518969297409058,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 61,
+            "return": 1.5936017036437988,
+            "fell": true,
+            "forward_distance_m": 0.555274248123169,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 62,
+            "return": 1.6611109972000122,
+            "fell": true,
+            "forward_distance_m": 0.5559297800064087,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 61,
+            "return": 1.6474575996398926,
+            "fell": true,
+            "forward_distance_m": 0.52934330701828,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 60,
+            "return": 1.5801260471343994,
+            "fell": true,
+            "forward_distance_m": 0.5265907645225525,
+            "foot_alternations": 0,
+            "seconds": 1.2,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 62,
+            "return": 1.6731947660446167,
+            "fell": true,
+            "forward_distance_m": 0.5499371886253357,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 61,
+            "return": 1.6331889629364014,
+            "fell": true,
+            "forward_distance_m": 0.5361457467079163,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 61,
+            "return": 1.63563871383667,
+            "fell": true,
+            "forward_distance_m": 0.5359911918640137,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 62,
+            "return": 1.6819748878479004,
+            "fell": true,
+            "forward_distance_m": 0.546116054058075,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 62,
+            "return": 1.6935755014419556,
+            "fell": true,
+            "forward_distance_m": 0.540999710559845,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          }
+        ]
+      },
+      "final_progress": {}
+    },
+    {
+      "round": "r00b-reset-graph-check",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r00b-reset-graph-check",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 256,
+        "steps": 1048576,
+        "seed": 225,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": null,
+        "reset_logstd": null,
+        "note": "same-official-reset-and-forward-captured-to-reduce-python-dispatch",
+        "check": true,
+        "no_graph": false,
+        "reset_graph": true
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "check": true,
+        "cpu_mj_step_calls": 0,
+        "worlds": 256,
+        "control_steps": 64,
+        "seconds": 4.150503570999717,
+        "transitions_per_second": 3947.472811366271,
+        "profile": {
+          "control_steps": 126,
+          "physics_seconds": 7.45360516900837,
+          "reset_seconds": 1.0754285619996153
+        },
+        "before": [
+          {
+            "environment": 0,
+            "steps": 62,
+            "return": 1.6705982685089111,
+            "fell": true,
+            "forward_distance_m": 0.5518954992294312,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 61,
+            "return": 1.593603491783142,
+            "fell": true,
+            "forward_distance_m": 0.5552759766578674,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 62,
+            "return": 1.6611099243164062,
+            "fell": true,
+            "forward_distance_m": 0.5559308528900146,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 61,
+            "return": 1.6474602222442627,
+            "fell": true,
+            "forward_distance_m": 0.5293426513671875,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 60,
+            "return": 1.5801297426223755,
+            "fell": true,
+            "forward_distance_m": 0.526589035987854,
+            "foot_alternations": 0,
+            "seconds": 1.2,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 62,
+            "return": 1.6731953620910645,
+            "fell": true,
+            "forward_distance_m": 0.5499362945556641,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 61,
+            "return": 1.6331822872161865,
+            "fell": true,
+            "forward_distance_m": 0.5361480116844177,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 61,
+            "return": 1.635633945465088,
+            "fell": true,
+            "forward_distance_m": 0.5359902381896973,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 62,
+            "return": 1.6820001602172852,
+            "fell": true,
+            "forward_distance_m": 0.5461021661758423,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 62,
+            "return": 1.6935778856277466,
+            "fell": true,
+            "forward_distance_m": 0.5409988164901733,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          }
+        ]
+      },
+      "final_progress": {}
+    },
+    {
+      "round": "r00c-512-world-check",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r00c-512-world-check",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 512,
+        "steps": 1048576,
+        "seed": 225,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": null,
+        "reset_logstd": null,
+        "note": "isolated-512-world-throughput-check-with-official-reset-graph",
+        "check": true,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "check": true,
+        "cpu_mj_step_calls": 0,
+        "worlds": 512,
+        "control_steps": 64,
+        "seconds": 6.476238883000406,
+        "transitions_per_second": 5059.72688654418,
+        "profile": {
+          "control_steps": 126,
+          "physics_seconds": 12.040774039994176,
+          "reset_seconds": 1.142688075001388
+        },
+        "before": [
+          {
+            "environment": 0,
+            "steps": 62,
+            "return": 1.6705955266952515,
+            "fell": true,
+            "forward_distance_m": 0.5518979430198669,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 61,
+            "return": 1.593612551689148,
+            "fell": true,
+            "forward_distance_m": 0.5552711486816406,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 62,
+            "return": 1.6611121892929077,
+            "fell": true,
+            "forward_distance_m": 0.5559293627738953,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 61,
+            "return": 1.647461175918579,
+            "fell": true,
+            "forward_distance_m": 0.5293424129486084,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 60,
+            "return": 1.5801259279251099,
+            "fell": true,
+            "forward_distance_m": 0.5265901684761047,
+            "foot_alternations": 0,
+            "seconds": 1.2,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 62,
+            "return": 1.673185110092163,
+            "fell": true,
+            "forward_distance_m": 0.5499393939971924,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 61,
+            "return": 1.6331908702850342,
+            "fell": true,
+            "forward_distance_m": 0.536145031452179,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 61,
+            "return": 1.6356420516967773,
+            "fell": true,
+            "forward_distance_m": 0.5359911918640137,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 62,
+            "return": 1.682002067565918,
+            "fell": true,
+            "forward_distance_m": 0.5461012125015259,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 62,
+            "return": 1.693576693534851,
+            "fell": true,
+            "forward_distance_m": 0.5409995317459106,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          }
+        ]
+      },
+      "final_progress": {}
+    },
+    {
+      "round": "r00d-1024-world-check",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r00d-1024-world-check",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 1024,
+        "steps": 1048576,
+        "seed": 225,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": null,
+        "reset_logstd": null,
+        "note": "isolated-1024-world-throughput-check-before-scaling-training",
+        "check": true,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "check": true,
+        "cpu_mj_step_calls": 0,
+        "worlds": 1024,
+        "control_steps": 64,
+        "seconds": 10.918942918999164,
+        "transitions_per_second": 6002.046213280055,
+        "profile": {
+          "control_steps": 126,
+          "physics_seconds": 20.671985407000648,
+          "reset_seconds": 1.323165533000065
+        },
+        "before": [
+          {
+            "environment": 0,
+            "steps": 62,
+            "return": 1.6705920696258545,
+            "fell": true,
+            "forward_distance_m": 0.5518978238105774,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 61,
+            "return": 1.5936046838760376,
+            "fell": true,
+            "forward_distance_m": 0.5552765130996704,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 62,
+            "return": 1.6611136198043823,
+            "fell": true,
+            "forward_distance_m": 0.5559306144714355,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 61,
+            "return": 1.647461175918579,
+            "fell": true,
+            "forward_distance_m": 0.5293431282043457,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 60,
+            "return": 1.5801297426223755,
+            "fell": true,
+            "forward_distance_m": 0.5265893936157227,
+            "foot_alternations": 0,
+            "seconds": 1.2,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 62,
+            "return": 1.6731928586959839,
+            "fell": true,
+            "forward_distance_m": 0.5499375462532043,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 61,
+            "return": 1.6331883668899536,
+            "fell": true,
+            "forward_distance_m": 0.5361457467079163,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 61,
+            "return": 1.6356254816055298,
+            "fell": true,
+            "forward_distance_m": 0.535991907119751,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 62,
+            "return": 1.6819992065429688,
+            "fell": true,
+            "forward_distance_m": 0.5461016297340393,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 62,
+            "return": 1.693578839302063,
+            "fell": true,
+            "forward_distance_m": 0.5409989356994629,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          }
+        ]
+      },
+      "final_progress": {}
+    },
+    {
+      "round": "r00e-v7-check",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r00e-v7-check",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 128,
+        "steps": 1048576,
+        "seed": 229,
+        "recipe": "legged12-v7",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r07-v4-weight-shift/policy.pt",
+        "reset_logstd": null,
+        "note": "Check new heading feedback and world velocity objective on GPU before full PPO; old code archived and per-round snapshots preserved",
+        "check": true,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208,
+        "eval_worlds": 10
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "check": true,
+        "cpu_mj_step_calls": 0,
+        "worlds": 128,
+        "control_steps": 64,
+        "seconds": 3.224148633002187,
+        "transitions_per_second": 2540.825790767582,
+        "profile": {
+          "control_steps": 64,
+          "physics_seconds": 2.7997344760369742,
+          "reset_seconds": 0.9957724939959007
+        },
+        "before": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 142.66217041015625,
+            "fell": false,
+            "forward_distance_m": 0.041433338075876236,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 131.53639221191406,
+            "fell": false,
+            "forward_distance_m": -0.12529778480529785,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 137.1787567138672,
+            "fell": false,
+            "forward_distance_m": -0.08356673270463943,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 134.96690368652344,
+            "fell": false,
+            "forward_distance_m": -0.06704948097467422,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 136.52105712890625,
+            "fell": false,
+            "forward_distance_m": -0.0428420789539814,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 113.70965576171875,
+            "fell": false,
+            "forward_distance_m": -0.17817403376102448,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 131.51234436035156,
+            "fell": false,
+            "forward_distance_m": -0.0647972822189331,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 145.15931701660156,
+            "fell": false,
+            "forward_distance_m": 0.0015748401638120413,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 128.41421508789062,
+            "fell": false,
+            "forward_distance_m": -0.06493688374757767,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 141.83497619628906,
+            "fell": false,
+            "forward_distance_m": -0.03172196075320244,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ]
+      },
+      "final_progress": {}
+    },
+    {
+      "round": "r01-random-pilot",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r01-random-pilot",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 256,
+        "steps": 1048576,
+        "seed": 225,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": null,
+        "reset_logstd": null,
+        "note": "random-initialization-reuse-explicit-v3-reward-no-checkpoint",
+        "check": false,
+        "no_graph": false
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {},
+      "final_progress": {
+        "steps_this_round": 65536,
+        "steps_total": 65536,
+        "elapsed_seconds": 29.3433247439998,
+        "transitions_per_second": 2233.4210786186036,
+        "rollout_seconds": 7.3578563080000094,
+        "episode_length_mean": 59.09,
+        "episode_return_mean": -0.9185975933074951,
+        "episode_distance_mean": 0.4604052421450615,
+        "episode_alternations_mean": 0.06,
+        "loss": -0.03434139813762158,
+        "approx_kl": 0.008977633182439604,
+        "log_std_mean": -1.0050580501556396,
+        "gradient_norm_before_clip": 1.1564275026321411,
+        "optimizer_updates": 320,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0
+      }
+    },
+    {
+      "round": "r01b-interrupted-checkpoint-eval",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r01b-interrupted-checkpoint-eval",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 32,
+        "steps": 1048576,
+        "seed": 225,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r01-random-pilot/latest.pt",
+        "reset_logstd": null,
+        "note": "independent-evaluation-of-interrupted-65536-transition-checkpoint",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": true,
+        "eval_seed": 20261208
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "evaluation_only": true,
+        "checkpoint": "/root/gpufree-data/g1-warp-scratch-20261208/r01-random-pilot/latest.pt",
+        "checkpoint_sha256": "f5ff38dc68d98557a6d9405f0265d83c8a95836420ad7f79ad87c36298cccff3",
+        "policy_sha256": "b2fa38506cf8aa08034d51dac81df9d04ca5ca7864b431f7afcd51e6f93d2fa5",
+        "steps_total": 65536,
+        "lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "b2fa38506cf8aa08034d51dac81df9d04ca5ca7864b431f7afcd51e6f93d2fa5",
+          "parent_file_sha256": "f5ff38dc68d98557a6d9405f0265d83c8a95836420ad7f79ad87c36298cccff3"
+        },
+        "cpu_mj_step_calls": 0,
+        "walking_10s_episodes_passed": 0,
+        "episodes": [
+          {
+            "environment": 0,
+            "steps": 67,
+            "return": 1.9835381507873535,
+            "fell": true,
+            "forward_distance_m": 0.5522413849830627,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 65,
+            "return": 1.8756986856460571,
+            "fell": true,
+            "forward_distance_m": 0.5371684432029724,
+            "foot_alternations": 0,
+            "seconds": 1.3,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 67,
+            "return": 1.9716805219650269,
+            "fell": true,
+            "forward_distance_m": 0.5572072267532349,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 66,
+            "return": 1.9597153663635254,
+            "fell": true,
+            "forward_distance_m": 0.5320945978164673,
+            "foot_alternations": 0,
+            "seconds": 1.32,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 65,
+            "return": 1.8674119710922241,
+            "fell": true,
+            "forward_distance_m": 0.5397587418556213,
+            "foot_alternations": 0,
+            "seconds": 1.3,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 67,
+            "return": 1.9886724948883057,
+            "fell": true,
+            "forward_distance_m": 0.5495281219482422,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 66,
+            "return": 1.936724305152893,
+            "fell": true,
+            "forward_distance_m": 0.5413338541984558,
+            "foot_alternations": 0,
+            "seconds": 1.32,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 66,
+            "return": 1.941183090209961,
+            "fell": true,
+            "forward_distance_m": 0.5414499044418335,
+            "foot_alternations": 0,
+            "seconds": 1.32,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 67,
+            "return": 1.999818205833435,
+            "fell": true,
+            "forward_distance_m": 0.5445267558097839,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 67,
+            "return": 2.0176994800567627,
+            "fell": true,
+            "forward_distance_m": 0.537225067615509,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          }
+        ]
+      },
+      "final_progress": {}
+    },
+    {
+      "round": "r02-v3-reset-graph",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r02-v3-reset-graph",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 256,
+        "steps": 1048576,
+        "seed": 225,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r01-random-pilot/latest.pt",
+        "reset_logstd": null,
+        "note": "engineering-only-capture-reset-to-avoid-repeated-forward-allocation",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "b2fa38506cf8aa08034d51dac81df9d04ca5ca7864b431f7afcd51e6f93d2fa5",
+          "parent_file_sha256": "f5ff38dc68d98557a6d9405f0265d83c8a95836420ad7f79ad87c36298cccff3"
+        },
+        "steps_this_round": 1048576,
+        "steps_total": 1114112,
+        "optimizer_updates_this_round": 5120,
+        "training_seconds": 406.4435679899998,
+        "transitions_per_second": 2579.880904957018,
+        "before_sha256": "b2fa38506cf8aa08034d51dac81df9d04ca5ca7864b431f7afcd51e6f93d2fa5",
+        "after_sha256": "e6b3766d741e9946630fb90d1e927e0a804b061a44e71cf4345dfb45415d38a5",
+        "parameters_changed": true,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          5440
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 67,
+            "return": 1.9835069179534912,
+            "fell": true,
+            "forward_distance_m": 0.5522396564483643,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 65,
+            "return": 1.8756203651428223,
+            "fell": true,
+            "forward_distance_m": 0.5371889472007751,
+            "foot_alternations": 0,
+            "seconds": 1.3,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 67,
+            "return": 1.9716522693634033,
+            "fell": true,
+            "forward_distance_m": 0.5572057962417603,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 66,
+            "return": 1.9596879482269287,
+            "fell": true,
+            "forward_distance_m": 0.5320985913276672,
+            "foot_alternations": 0,
+            "seconds": 1.32,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 65,
+            "return": 1.8673710823059082,
+            "fell": true,
+            "forward_distance_m": 0.539760410785675,
+            "foot_alternations": 0,
+            "seconds": 1.3,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 67,
+            "return": 1.9886445999145508,
+            "fell": true,
+            "forward_distance_m": 0.5495263338088989,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 66,
+            "return": 1.9366968870162964,
+            "fell": true,
+            "forward_distance_m": 0.5413310527801514,
+            "foot_alternations": 0,
+            "seconds": 1.32,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 66,
+            "return": 1.9411463737487793,
+            "fell": true,
+            "forward_distance_m": 0.5414552092552185,
+            "foot_alternations": 0,
+            "seconds": 1.32,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 67,
+            "return": 1.9997916221618652,
+            "fell": true,
+            "forward_distance_m": 0.5445249676704407,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 67,
+            "return": 2.0176708698272705,
+            "fell": true,
+            "forward_distance_m": 0.5372243523597717,
+            "foot_alternations": 0,
+            "seconds": 1.34,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 29.58475685119629,
+            "fell": false,
+            "forward_distance_m": 0.004505298566073179,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 29.563892364501953,
+            "fell": false,
+            "forward_distance_m": 0.0025850150268524885,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 29.59752082824707,
+            "fell": false,
+            "forward_distance_m": 0.003883386729285121,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 29.561674118041992,
+            "fell": false,
+            "forward_distance_m": 0.004396085161715746,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 29.5618839263916,
+            "fell": false,
+            "forward_distance_m": 0.0014734257711097598,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 29.597503662109375,
+            "fell": false,
+            "forward_distance_m": 0.004246556665748358,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 29.566326141357422,
+            "fell": false,
+            "forward_distance_m": 0.0037137202452868223,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 29.56534767150879,
+            "fell": false,
+            "forward_distance_m": 0.004163337405771017,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 29.571401596069336,
+            "fell": false,
+            "forward_distance_m": 0.005255742929875851,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 29.58936309814453,
+            "fell": false,
+            "forward_distance_m": 0.00515836663544178,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 4663,
+          "physics_seconds": 329.7774751150064,
+          "reset_seconds": 51.44798771696787
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 1048576,
+        "steps_total": 1114112,
+        "elapsed_seconds": 406.4363325009999,
+        "transitions_per_second": 2579.926832691367,
+        "rollout_seconds": 5.649980192999465,
+        "episode_length_mean": 156.88,
+        "episode_return_mean": 3.515479990243912,
+        "episode_distance_mean": 0.22114674061536788,
+        "episode_alternations_mean": 1.07,
+        "loss": -0.0031568359583616255,
+        "approx_kl": 0.010614499036819325,
+        "log_std_mean": -1.1208832263946533,
+        "gradient_norm_before_clip": 1.1220110654830933,
+        "optimizer_updates": 5120,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0
+      }
+    },
+    {
+      "round": "r03-v1-random-control",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r03-v1-random-control",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 256,
+        "steps": 2097152,
+        "seed": 225,
+        "recipe": "legged12-v1",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": null,
+        "reset_logstd": null,
+        "note": "random-initialized-v1-reward-control-before-v3-gait-curriculum",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "fef72dbe5b2b7fe91ef9bf9d3370e01f170b7a887e9e6313f9eac6a7ad6c21c9"
+        },
+        "steps_this_round": 2097152,
+        "steps_total": 2097152,
+        "optimizer_updates_this_round": 10240,
+        "training_seconds": 739.5039666359999,
+        "transitions_per_second": 2835.890129893332,
+        "before_sha256": "fef72dbe5b2b7fe91ef9bf9d3370e01f170b7a887e9e6313f9eac6a7ad6c21c9",
+        "after_sha256": "405e54f8ae92de54e258922105b364b51c902fe467f7a702f1916bf7cfca898c",
+        "parameters_changed": true,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          10240
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 62,
+            "return": 0.2663445472717285,
+            "fell": true,
+            "forward_distance_m": 0.5518324971199036,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 61,
+            "return": 0.22005343437194824,
+            "fell": true,
+            "forward_distance_m": 0.5552417635917664,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 62,
+            "return": 0.2611067295074463,
+            "fell": true,
+            "forward_distance_m": 0.5558764934539795,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 61,
+            "return": 0.2568957805633545,
+            "fell": true,
+            "forward_distance_m": 0.5292911529541016,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 60,
+            "return": 0.2194826602935791,
+            "fell": true,
+            "forward_distance_m": 0.5265805721282959,
+            "foot_alternations": 0,
+            "seconds": 1.2,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 62,
+            "return": 0.2685372829437256,
+            "fell": true,
+            "forward_distance_m": 0.5498727560043335,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 61,
+            "return": 0.24823856353759766,
+            "fell": true,
+            "forward_distance_m": 0.5361000895500183,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 61,
+            "return": 0.24774885177612305,
+            "fell": true,
+            "forward_distance_m": 0.5359507203102112,
+            "foot_alternations": 0,
+            "seconds": 1.22,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 62,
+            "return": 0.27426648139953613,
+            "fell": true,
+            "forward_distance_m": 0.5460320711135864,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 62,
+            "return": 0.28192102909088135,
+            "fell": true,
+            "forward_distance_m": 0.5409382581710815,
+            "foot_alternations": 0,
+            "seconds": 1.24,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 18.473230361938477,
+            "fell": false,
+            "forward_distance_m": 0.0025459693279117346,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 18.469566345214844,
+            "fell": false,
+            "forward_distance_m": -0.00018181480118073523,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 18.46535873413086,
+            "fell": false,
+            "forward_distance_m": 0.002679013181477785,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 18.472240447998047,
+            "fell": false,
+            "forward_distance_m": 0.0026132483035326004,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 18.458820343017578,
+            "fell": false,
+            "forward_distance_m": -0.0005057136295363307,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 18.468725204467773,
+            "fell": false,
+            "forward_distance_m": 0.0028491683769971132,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 18.469173431396484,
+            "fell": false,
+            "forward_distance_m": 0.002061567734926939,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 18.47688102722168,
+            "fell": false,
+            "forward_distance_m": 0.0017463865224272013,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 18.476552963256836,
+            "fell": false,
+            "forward_distance_m": 0.003445190144702792,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 18.472654342651367,
+            "fell": false,
+            "forward_distance_m": 0.0037673688493669033,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 8754,
+          "physics_seconds": 603.1847213210476,
+          "reset_seconds": 75.69423165897933
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 2097152,
+        "steps_total": 2097152,
+        "elapsed_seconds": 739.4973385899993,
+        "transitions_per_second": 2835.9155477133195,
+        "rollout_seconds": 5.181258049999997,
+        "episode_length_mean": 481.71,
+        "episode_return_mean": 9.415019159317017,
+        "episode_distance_mean": 0.7518730036914348,
+        "episode_alternations_mean": 0.19,
+        "loss": -0.014237111317925155,
+        "approx_kl": 0.014435350064013619,
+        "log_std_mean": -1.1270116567611694,
+        "gradient_norm_before_clip": 1.2621405124664307,
+        "optimizer_updates": 10240,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0
+      }
+    },
+    {
+      "round": "r04-v3-exploration-1024",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r04-v3-exploration-1024",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 1024,
+        "steps": 4194304,
+        "seed": 226,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 2048,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r02-v3-reset-graph/policy.pt",
+        "reset_logstd": -0.9,
+        "note": "continue-own-standing-policy-increase-exploration-and-sampling-volume-keep-v3-reward",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "886792392eac8799e8fe2027bce3ca3464efce731d12644502db8ff5a149a469",
+          "parent_file_sha256": "e4b88e934372384473a6912188b6c15ec1b651d988211d5849ad1155ed848b71"
+        },
+        "steps_this_round": 4194304,
+        "steps_total": 5308416,
+        "optimizer_updates_this_round": 10240,
+        "training_seconds": 989.3846248529999,
+        "transitions_per_second": 4239.30582165978,
+        "before_sha256": "886792392eac8799e8fe2027bce3ca3464efce731d12644502db8ff5a149a469",
+        "after_sha256": "4d29ac12d4d6d101f233a67e2bdddc32fd5e74f9eb72f62cf4d5ca13fc211201",
+        "parameters_changed": true,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          15680
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 29.584758758544922,
+            "fell": false,
+            "forward_distance_m": 0.004504718352109194,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 29.5638370513916,
+            "fell": false,
+            "forward_distance_m": 0.0025553882587701082,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 29.597553253173828,
+            "fell": false,
+            "forward_distance_m": 0.0038870673161000013,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 29.561674118041992,
+            "fell": false,
+            "forward_distance_m": 0.004396670963615179,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 29.561857223510742,
+            "fell": false,
+            "forward_distance_m": 0.0014637934509664774,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 29.59747314453125,
+            "fell": false,
+            "forward_distance_m": 0.004248440265655518,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 29.566408157348633,
+            "fell": false,
+            "forward_distance_m": 0.0037272556219249964,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 29.56525993347168,
+            "fell": false,
+            "forward_distance_m": 0.004169145133346319,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 29.57139778137207,
+            "fell": false,
+            "forward_distance_m": 0.005255762487649918,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 29.589351654052734,
+            "fell": false,
+            "forward_distance_m": 0.005155292805284262,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 29.18883514404297,
+            "fell": false,
+            "forward_distance_m": 0.009417765773832798,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 29.17024040222168,
+            "fell": false,
+            "forward_distance_m": 0.006487817969173193,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 29.190250396728516,
+            "fell": false,
+            "forward_distance_m": 0.009647511877119541,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 29.171062469482422,
+            "fell": false,
+            "forward_distance_m": 0.009049737825989723,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 29.161165237426758,
+            "fell": false,
+            "forward_distance_m": 0.0059384810738265514,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 29.19404411315918,
+            "fell": false,
+            "forward_distance_m": 0.009848221205174923,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 29.170888900756836,
+            "fell": false,
+            "forward_distance_m": 0.008604488335549831,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 29.177629470825195,
+            "fell": false,
+            "forward_distance_m": 0.008394155651330948,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 29.183019638061523,
+            "fell": false,
+            "forward_distance_m": 0.01010606437921524,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 29.193790435791016,
+            "fell": false,
+            "forward_distance_m": 0.010621502064168453,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 5096,
+          "physics_seconds": 944.8646473799636,
+          "reset_seconds": 116.75016392601356
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 4194304,
+        "steps_total": 5308416,
+        "elapsed_seconds": 989.377101815001,
+        "transitions_per_second": 4239.338056546485,
+        "rollout_seconds": 14.122692230999746,
+        "episode_length_mean": 474.74,
+        "episode_return_mean": 16.9639852809906,
+        "episode_distance_mean": 0.47297371761873364,
+        "episode_alternations_mean": 0.74,
+        "loss": 0.019486981257796288,
+        "approx_kl": 0.011060549204194104,
+        "log_std_mean": -1.004190444946289,
+        "gradient_norm_before_clip": 1.1910693645477295,
+        "optimizer_updates": 10240,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0,
+        "torch_memory_allocated_bytes": 19856384,
+        "torch_memory_reserved_bytes": 48234496
+      }
+    },
+    {
+      "round": "r05-v1-longer-1024",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r05-v1-longer-1024",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 1024,
+        "steps": 2097152,
+        "seed": 226,
+        "recipe": "legged12-v1",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 2048,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r03-v1-random-control/policy.pt",
+        "reset_logstd": null,
+        "note": "v1-curriculum-continue-to-four-million-before-gait-reward-change",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "405e54f8ae92de54e258922105b364b51c902fe467f7a702f1916bf7cfca898c",
+          "parent_file_sha256": "c4491793e83e9f065aa8d523d72808bdde02bf4e35cdaf8ab48f7ec02ead9da8"
+        },
+        "steps_this_round": 2097152,
+        "steps_total": 4194304,
+        "optimizer_updates_this_round": 5120,
+        "training_seconds": 439.43768622600055,
+        "transitions_per_second": 4772.353545757214,
+        "before_sha256": "405e54f8ae92de54e258922105b364b51c902fe467f7a702f1916bf7cfca898c",
+        "after_sha256": "9b91598859d42cd8bcdf577a27cfab6577d9e93b6890ac3ab5f0df8643346182",
+        "parameters_changed": true,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          15360
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 18.47321891784668,
+            "fell": false,
+            "forward_distance_m": 0.002545145805925131,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 18.469562530517578,
+            "fell": false,
+            "forward_distance_m": -0.0001810576068237424,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 18.465391159057617,
+            "fell": false,
+            "forward_distance_m": 0.0026784727815538645,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 18.472270965576172,
+            "fell": false,
+            "forward_distance_m": 0.0026128327008336782,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 18.458831787109375,
+            "fell": false,
+            "forward_distance_m": -0.0005059869727119803,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 18.468717575073242,
+            "fell": false,
+            "forward_distance_m": 0.002849280834197998,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 18.46919822692871,
+            "fell": false,
+            "forward_distance_m": 0.0020616163965314627,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 18.476905822753906,
+            "fell": false,
+            "forward_distance_m": 0.0017463157419115305,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 18.476581573486328,
+            "fell": false,
+            "forward_distance_m": 0.003444971051067114,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 18.472640991210938,
+            "fell": false,
+            "forward_distance_m": 0.0037673157639801502,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 18.777929306030273,
+            "fell": false,
+            "forward_distance_m": 0.008700416423380375,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 18.771169662475586,
+            "fell": false,
+            "forward_distance_m": 0.006001814268529415,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 18.769269943237305,
+            "fell": false,
+            "forward_distance_m": 0.008832764811813831,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 18.76541519165039,
+            "fell": false,
+            "forward_distance_m": 0.00878285150974989,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 18.756460189819336,
+            "fell": false,
+            "forward_distance_m": 0.005621591582894325,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 18.775320053100586,
+            "fell": false,
+            "forward_distance_m": 0.00897714402526617,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 18.763961791992188,
+            "fell": false,
+            "forward_distance_m": 0.008232691325247288,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 18.775047302246094,
+            "fell": false,
+            "forward_distance_m": 0.00794170517474413,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 18.777265548706055,
+            "fell": false,
+            "forward_distance_m": 0.009580057114362717,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 18.776897430419922,
+            "fell": false,
+            "forward_distance_m": 0.009882728569209576,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 3048,
+          "physics_seconds": 544.3672962620158,
+          "reset_seconds": 15.504901059002805
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 2097152,
+        "steps_total": 4194304,
+        "elapsed_seconds": 439.4291406550001,
+        "transitions_per_second": 4772.44635363519,
+        "rollout_seconds": 12.227236018999974,
+        "episode_length_mean": 498.08,
+        "episode_return_mean": 11.936854190826416,
+        "episode_distance_mean": 1.03573679625988,
+        "episode_alternations_mean": 0.09,
+        "loss": 0.09368231808766722,
+        "approx_kl": 0.008242844187316222,
+        "log_std_mean": -1.1940274238586426,
+        "gradient_norm_before_clip": 1.2604542970657349,
+        "optimizer_updates": 5120,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0,
+        "torch_memory_allocated_bytes": 19856384,
+        "torch_memory_reserved_bytes": 48234496
+      }
+    },
+    {
+      "round": "r06-v5-velocity-gated",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r06-v5-velocity-gated",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 1024,
+        "steps": 4194304,
+        "seed": 226,
+        "recipe": "legged12-v5",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 2048,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r02-v3-reset-graph/policy.pt",
+        "reset_logstd": -0.9,
+        "note": "paired-with-r04-gate-gait-bonuses-by-forward-speed-track-weight-1-to-3-and-zero-center-yaw",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208,
+        "eval_worlds": 10
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "886792392eac8799e8fe2027bce3ca3464efce731d12644502db8ff5a149a469",
+          "parent_file_sha256": "e4b88e934372384473a6912188b6c15ec1b651d988211d5849ad1155ed848b71"
+        },
+        "steps_this_round": 4194304,
+        "steps_total": 5308416,
+        "optimizer_updates_this_round": 10240,
+        "training_seconds": 969.7876903399992,
+        "transitions_per_second": 4324.971374435071,
+        "before_sha256": "886792392eac8799e8fe2027bce3ca3464efce731d12644502db8ff5a149a469",
+        "after_sha256": "d321ed0a3b05269ca7e191b76c76aad54bf318b1218cc5e051c448c6ce27f83e",
+        "parameters_changed": true,
+        "pretrained_reference_module_loaded": false,
+        "evaluation_worlds": 10,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          15680
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 12.520940780639648,
+            "fell": false,
+            "forward_distance_m": 0.004504819866269827,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 12.470662117004395,
+            "fell": false,
+            "forward_distance_m": 0.0025552113074809313,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 12.546783447265625,
+            "fell": false,
+            "forward_distance_m": 0.003884704317897558,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 12.48112964630127,
+            "fell": false,
+            "forward_distance_m": 0.0043957289308309555,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 12.458182334899902,
+            "fell": false,
+            "forward_distance_m": 0.0014669019728899002,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 12.550041198730469,
+            "fell": false,
+            "forward_distance_m": 0.004247390665113926,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 12.490803718566895,
+            "fell": false,
+            "forward_distance_m": 0.003713820828124881,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 12.479259490966797,
+            "fell": false,
+            "forward_distance_m": 0.004154829308390617,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 12.507102012634277,
+            "fell": false,
+            "forward_distance_m": 0.005256067030131817,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 12.533387184143066,
+            "fell": false,
+            "forward_distance_m": 0.005157048813998699,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 19.52941131591797,
+            "fell": false,
+            "forward_distance_m": 0.04066241532564163,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 22.81215476989746,
+            "fell": false,
+            "forward_distance_m": 0.4183250963687897,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 22.254011154174805,
+            "fell": false,
+            "forward_distance_m": 0.11446700990200043,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 21.272171020507812,
+            "fell": false,
+            "forward_distance_m": -0.16936717927455902,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 20.380985260009766,
+            "fell": false,
+            "forward_distance_m": -0.051766350865364075,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 20.595197677612305,
+            "fell": false,
+            "forward_distance_m": 0.3664889335632324,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 21.352602005004883,
+            "fell": false,
+            "forward_distance_m": 0.34042757749557495,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 23.789636611938477,
+            "fell": false,
+            "forward_distance_m": -0.4286791682243347,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 19.58769416809082,
+            "fell": false,
+            "forward_distance_m": 0.17563700675964355,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 19.69318199157715,
+            "fell": false,
+            "forward_distance_m": 0.327751100063324,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 4096,
+          "physics_seconds": 739.4414440800538,
+          "reset_seconds": 116.61107287102277
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 4194304,
+        "steps_total": 5308416,
+        "elapsed_seconds": 969.7793131379985,
+        "transitions_per_second": 4325.008734645132,
+        "rollout_seconds": 13.77040507700076,
+        "episode_length_mean": 483.11,
+        "episode_return_mean": 22.45963728427887,
+        "episode_distance_mean": -0.39432186491787435,
+        "episode_alternations_mean": 7.78,
+        "loss": 0.09606156758964061,
+        "approx_kl": 0.013404772357807815,
+        "log_std_mean": -1.0404777526855469,
+        "gradient_norm_before_clip": 1.4189304113388062,
+        "optimizer_updates": 10240,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0,
+        "torch_memory_allocated_bytes": 19863040,
+        "torch_memory_reserved_bytes": 48234496
+      }
+    },
+    {
+      "round": "r07-v4-weight-shift",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r07-v4-weight-shift",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 1024,
+        "steps": 8388608,
+        "seed": 227,
+        "recipe": "legged12-v4",
+        "speed": 0.4,
+        "rollout": 32,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r04-v3-exploration-1024/policy.pt",
+        "reset_logstd": -0.9,
+        "note": "stronger-foot-phase-reward-and-explicit-lateral-weight-shift",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208,
+        "eval_worlds": 10
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "f8442093a6d660eac04719a9877306f2b513e0a0adb97b0742f082c2c9f7c985",
+          "parent_file_sha256": "0b30bf63c1e31d0be0cb52338bbb448d660ba7120eb22b7d88cbaded47cdf10e"
+        },
+        "steps_this_round": 8388608,
+        "steps_total": 13697024,
+        "optimizer_updates_this_round": 40924,
+        "training_seconds": 2072.649916260998,
+        "transitions_per_second": 4047.286487788933,
+        "before_sha256": "f8442093a6d660eac04719a9877306f2b513e0a0adb97b0742f082c2c9f7c985",
+        "after_sha256": "e9d6b7938f7a487ae8bb518ec789c2691019f97f4001d46c5241aa7b2a7cb8f5",
+        "parameters_changed": true,
+        "pretrained_reference_module_loaded": false,
+        "evaluation_worlds": 10,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          56604
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 135.96315002441406,
+            "fell": false,
+            "forward_distance_m": 0.010728263296186924,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 135.88658142089844,
+            "fell": false,
+            "forward_distance_m": 0.007824333384633064,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 136.02537536621094,
+            "fell": false,
+            "forward_distance_m": 0.010938539169728756,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 135.83799743652344,
+            "fell": false,
+            "forward_distance_m": 0.01041586697101593,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 135.90965270996094,
+            "fell": false,
+            "forward_distance_m": 0.007262495346367359,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 136.03854370117188,
+            "fell": false,
+            "forward_distance_m": 0.011126863770186901,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 135.90542602539062,
+            "fell": false,
+            "forward_distance_m": 0.009957480244338512,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 135.84568786621094,
+            "fell": false,
+            "forward_distance_m": 0.009748563170433044,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 135.94483947753906,
+            "fell": false,
+            "forward_distance_m": 0.011433042585849762,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 135.97010803222656,
+            "fell": false,
+            "forward_distance_m": 0.011915197595953941,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 155.3065185546875,
+            "fell": false,
+            "forward_distance_m": 0.10314837098121643,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 150.68283081054688,
+            "fell": false,
+            "forward_distance_m": 0.0889335423707962,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 151.7301788330078,
+            "fell": false,
+            "forward_distance_m": 0.07027162611484528,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 152.47076416015625,
+            "fell": false,
+            "forward_distance_m": 0.09751288592815399,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 153.148681640625,
+            "fell": false,
+            "forward_distance_m": 0.08160188049077988,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 152.96514892578125,
+            "fell": false,
+            "forward_distance_m": 0.09987564384937286,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 149.72015380859375,
+            "fell": false,
+            "forward_distance_m": 0.05443422868847847,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 153.45489501953125,
+            "fell": false,
+            "forward_distance_m": 0.1499459147453308,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 149.33827209472656,
+            "fell": false,
+            "forward_distance_m": 0.057105693966150284,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 153.3695831298828,
+            "fell": false,
+            "forward_distance_m": 0.08769901096820831,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 8192,
+          "physics_seconds": 1485.817853046181,
+          "reset_seconds": 218.6052726227863
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 8388608,
+        "steps_total": 13697024,
+        "elapsed_seconds": 2072.6423741089966,
+        "transitions_per_second": 4047.3012154864196,
+        "rollout_seconds": 6.914695986000879,
+        "episode_length_mean": 446.44,
+        "episode_return_mean": 114.15193535804748,
+        "episode_distance_mean": 0.22656373937614263,
+        "episode_alternations_mean": 14.04,
+        "loss": 3.42125226855278,
+        "approx_kl": 0.012323489360278472,
+        "log_std_mean": -0.04226880520582199,
+        "gradient_norm_before_clip": 2.5289957523345947,
+        "optimizer_updates": 40924,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0,
+        "torch_memory_allocated_bytes": 10622464,
+        "torch_memory_reserved_bytes": 31457280
+      }
+    },
+    {
+      "round": "r07m-independent-mid-eval",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r07m-independent-mid-eval",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 10,
+        "steps": 1048576,
+        "seed": 227,
+        "recipe": "legged12-v4",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r07-v4-weight-shift/mid-snapshot.pt",
+        "reset_logstd": null,
+        "note": "independent-midpoint-check-of-real-weight-shift-policy",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": true,
+        "eval_seed": 20261209,
+        "eval_worlds": 10
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "evaluation_only": true,
+        "checkpoint": "/root/gpufree-data/g1-warp-scratch-20261208/r07-v4-weight-shift/mid-snapshot.pt",
+        "checkpoint_sha256": "40d6c39e365eb7f4dae9d8c25496f8c2cdfeace66194973bd325c076b8b92bf1",
+        "policy_sha256": "475226abe2b07fa32be32a78081692ba5b11dde5e53544a3901d65dde46212d4",
+        "steps_total": 9502720,
+        "lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "475226abe2b07fa32be32a78081692ba5b11dde5e53544a3901d65dde46212d4",
+          "parent_file_sha256": "40d6c39e365eb7f4dae9d8c25496f8c2cdfeace66194973bd325c076b8b92bf1"
+        },
+        "cpu_mj_step_calls": 0,
+        "walking_10s_episodes_passed": 0,
+        "episodes": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 142.00057983398438,
+            "fell": false,
+            "forward_distance_m": 0.38532695174217224,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 141.8656768798828,
+            "fell": false,
+            "forward_distance_m": 0.3844570815563202,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 141.8499755859375,
+            "fell": false,
+            "forward_distance_m": 0.38254058361053467,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 141.65187072753906,
+            "fell": false,
+            "forward_distance_m": 0.3779340386390686,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 142.18719482421875,
+            "fell": false,
+            "forward_distance_m": 0.4221813678741455,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 141.85272216796875,
+            "fell": false,
+            "forward_distance_m": 0.3837403655052185,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 141.66796875,
+            "fell": false,
+            "forward_distance_m": 0.35946962237358093,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 142.03411865234375,
+            "fell": false,
+            "forward_distance_m": 0.43103671073913574,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 142.14913940429688,
+            "fell": false,
+            "forward_distance_m": 0.39035338163375854,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 142.6087646484375,
+            "fell": false,
+            "forward_distance_m": 0.33773210644721985,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ]
+      },
+      "final_progress": {}
+    },
+    {
+      "round": "r08-v1-to-v3-curriculum",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r08-v1-to-v3-curriculum",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 1024,
+        "steps": 8388608,
+        "seed": 227,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 32,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r05-v1-longer-1024/policy.pt",
+        "reset_logstd": -0.9,
+        "note": "four-million-v1-own-checkpoint-then-eight-million-v3-gait-curriculum",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208,
+        "eval_worlds": 10
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "e25ade4c8dab0398edd06c85cfff982840f239722eedb183ee36f421d6a0af13",
+          "parent_file_sha256": "c4ae848779b5e2d3178984c385f36027f39f5320d19c8540b23a5f16af116a8f"
+        },
+        "steps_this_round": 8388608,
+        "steps_total": 12582912,
+        "optimizer_updates_this_round": 38755,
+        "training_seconds": 2032.4182918959996,
+        "transitions_per_second": 4127.402333195126,
+        "before_sha256": "e25ade4c8dab0398edd06c85cfff982840f239722eedb183ee36f421d6a0af13",
+        "after_sha256": "d22aec7233c5210e949fa71455a573498bc35d25bf9d7158c860ba678c266829",
+        "parameters_changed": true,
+        "pretrained_reference_module_loaded": false,
+        "evaluation_worlds": 10,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          54115
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 30.108530044555664,
+            "fell": false,
+            "forward_distance_m": 0.010003568604588509,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 30.095787048339844,
+            "fell": false,
+            "forward_distance_m": 0.007414480205625296,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 30.10266876220703,
+            "fell": false,
+            "forward_distance_m": 0.010096997022628784,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 30.086816787719727,
+            "fell": false,
+            "forward_distance_m": 0.010265957564115524,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 30.078100204467773,
+            "fell": false,
+            "forward_distance_m": 0.007088989485055208,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 30.10983657836914,
+            "fell": false,
+            "forward_distance_m": 0.010218849405646324,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 30.087356567382812,
+            "fell": false,
+            "forward_distance_m": 0.009669953025877476,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 30.10018539428711,
+            "fell": false,
+            "forward_distance_m": 0.009347821585834026,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 30.1038875579834,
+            "fell": false,
+            "forward_distance_m": 0.010967646725475788,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 30.108379364013672,
+            "fell": false,
+            "forward_distance_m": 0.01118211168795824,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 27.586448669433594,
+            "fell": false,
+            "forward_distance_m": 0.0301725622266531,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 27.573945999145508,
+            "fell": false,
+            "forward_distance_m": 0.027778955176472664,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 27.60652732849121,
+            "fell": false,
+            "forward_distance_m": 0.02798755280673504,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 27.613229751586914,
+            "fell": false,
+            "forward_distance_m": 0.029717952013015747,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 27.614978790283203,
+            "fell": false,
+            "forward_distance_m": 0.026031356304883957,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 27.583221435546875,
+            "fell": false,
+            "forward_distance_m": 0.029598062857985497,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 27.57260513305664,
+            "fell": false,
+            "forward_distance_m": 0.028452415019273758,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 27.589378356933594,
+            "fell": false,
+            "forward_distance_m": 0.02830808237195015,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 27.599925994873047,
+            "fell": false,
+            "forward_distance_m": 0.03405674546957016,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 27.572635650634766,
+            "fell": false,
+            "forward_distance_m": 0.02765064314007759,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 8192,
+          "physics_seconds": 1491.0128601911347,
+          "reset_seconds": 202.36207600340276
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 8388608,
+        "steps_total": 12582912,
+        "elapsed_seconds": 2032.4093323310008,
+        "transitions_per_second": 4127.420528215633,
+        "rollout_seconds": 6.839687676001631,
+        "episode_length_mean": 451.75,
+        "episode_return_mean": 16.59412558555603,
+        "episode_distance_mean": 1.0806323793530463,
+        "episode_alternations_mean": 5.08,
+        "loss": -0.047405465668998656,
+        "approx_kl": 0.01627506905970222,
+        "log_std_mean": -0.5339514017105103,
+        "gradient_norm_before_clip": 1.4675041437149048,
+        "optimizer_updates": 38755,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0,
+        "torch_memory_allocated_bytes": 10622464,
+        "torch_memory_reserved_bytes": 31457280
+      }
+    },
+    {
+      "round": "r09-v3-low-noise",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r09-v3-low-noise",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 1024,
+        "steps": 8388608,
+        "seed": 228,
+        "recipe": "legged12-v3",
+        "speed": 0.4,
+        "rollout": 32,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.0,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r08-v1-to-v3-curriculum/policy.pt",
+        "reset_logstd": -1.8,
+        "note": "r08 deterministic policy still stands despite stochastic training steps; same v3 reward and PPO lr, reduce exploration std exp(-1.8)=0.165 and remove entropy bonus to test policy mean learning",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208,
+        "eval_worlds": 10
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "a0330e694d1c73f0d667c53252df4b2f4ce045df3a97ba9baac351a888a8e2c8",
+          "parent_file_sha256": "edab5256c99453810aa8b2a7acd4b7e142837f5d69dbb74d4c1d2017fbe79179"
+        },
+        "steps_this_round": 8388608,
+        "steps_total": 20971520,
+        "optimizer_updates_this_round": 3053,
+        "training_seconds": 1629.4413603020002,
+        "transitions_per_second": 5148.1496691880075,
+        "before_sha256": "a0330e694d1c73f0d667c53252df4b2f4ce045df3a97ba9baac351a888a8e2c8",
+        "after_sha256": "0c5e8f7bb488e11296a0c37462356184834417e0069113c3f8a436f708a186a0",
+        "parameters_changed": true,
+        "pretrained_reference_module_loaded": false,
+        "evaluation_worlds": 10,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          57168
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 27.589752197265625,
+            "fell": false,
+            "forward_distance_m": 0.03121342696249485,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 27.572463989257812,
+            "fell": false,
+            "forward_distance_m": 0.027950210496783257,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 27.597919464111328,
+            "fell": false,
+            "forward_distance_m": 0.02825884521007538,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 27.614112854003906,
+            "fell": false,
+            "forward_distance_m": 0.029457787051796913,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 27.61604118347168,
+            "fell": false,
+            "forward_distance_m": 0.026643099263310432,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 27.59284019470215,
+            "fell": false,
+            "forward_distance_m": 0.030249925330281258,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 27.58694076538086,
+            "fell": false,
+            "forward_distance_m": 0.028787462040781975,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 27.575767517089844,
+            "fell": false,
+            "forward_distance_m": 0.028445322066545486,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 27.597410202026367,
+            "fell": false,
+            "forward_distance_m": 0.03414410725235939,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 27.563369750976562,
+            "fell": false,
+            "forward_distance_m": 0.02662871591746807,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 26.484848022460938,
+            "fell": false,
+            "forward_distance_m": 0.643191933631897,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 26.808055877685547,
+            "fell": false,
+            "forward_distance_m": 0.32756808400154114,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 27.042312622070312,
+            "fell": false,
+            "forward_distance_m": 0.35290971398353577,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 26.86562156677246,
+            "fell": false,
+            "forward_distance_m": 0.34934812784194946,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 27.0387020111084,
+            "fell": false,
+            "forward_distance_m": 0.3682900667190552,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 26.920949935913086,
+            "fell": false,
+            "forward_distance_m": 0.37268781661987305,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 26.318843841552734,
+            "fell": false,
+            "forward_distance_m": 0.5683341026306152,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 26.741044998168945,
+            "fell": false,
+            "forward_distance_m": 0.3558489680290222,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 26.664806365966797,
+            "fell": false,
+            "forward_distance_m": 0.38564351201057434,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 26.990591049194336,
+            "fell": false,
+            "forward_distance_m": 0.28299832344055176,
+            "foot_alternations": 0,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 8192,
+          "physics_seconds": 1474.9095264860443,
+          "reset_seconds": 72.49011039693141
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 8388608,
+        "steps_total": 20971520,
+        "elapsed_seconds": 1629.433139986002,
+        "transitions_per_second": 5148.1756410527305,
+        "rollout_seconds": 6.832319216999167,
+        "episode_length_mean": 500.0,
+        "episode_return_mean": 25.149847984313965,
+        "episode_distance_mean": 0.6773669296503066,
+        "episode_alternations_mean": 0.03,
+        "loss": 0.22775132954120636,
+        "approx_kl": 0.01413155347108841,
+        "log_std_mean": -1.8297803401947021,
+        "gradient_norm_before_clip": 3.9996464252471924,
+        "optimizer_updates": 3053,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0,
+        "torch_memory_allocated_bytes": 13035520,
+        "torch_memory_reserved_bytes": 31457280
+      }
+    },
+    {
+      "round": "r10-v6-forward-objective",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r10-v6-forward-objective",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 1024,
+        "steps": 8388608,
+        "seed": 228,
+        "recipe": "legged12-v6",
+        "speed": 0.4,
+        "rollout": 32,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.001,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r07-v4-weight-shift/policy.pt",
+        "reset_logstd": -1.8,
+        "note": "r07 stable in-place alternating gait but no forward distance. Preserve v4 gait/lateral rewards; speed tracking weight 1->10 plus clipped velocity weight2. Reset std .165 and entropy .001. Multiple changes, no single-factor causal claim. Same random seed225 lineage, no pretrained policy or action override.",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": false,
+        "eval_seed": 20261208,
+        "eval_worlds": 10
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "complete": true,
+        "backend": "MooreThreads/mujoco_warp_musa",
+        "random_init_lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "f6ae161be621ae0b2a8fce1a8623a8eb220e246f169c3ba107c785d867c6cefe",
+          "parent_file_sha256": "92d47213aa34d77d4c6e7be968588ac0f90e14c5dc83ee7b7e9736a838be6aca"
+        },
+        "steps_this_round": 8388608,
+        "steps_total": 22085632,
+        "optimizer_updates_this_round": 482,
+        "training_seconds": 1623.4083450659964,
+        "transitions_per_second": 5167.2815564213315,
+        "before_sha256": "f6ae161be621ae0b2a8fce1a8623a8eb220e246f169c3ba107c785d867c6cefe",
+        "after_sha256": "6f048cf8760400b2256d772d41ba088b00843431cb3cde5a1d0f71faac3717a0",
+        "parameters_changed": true,
+        "pretrained_reference_module_loaded": false,
+        "evaluation_worlds": 10,
+        "cpu_mj_step_calls": 0,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "adam_step_counters": [
+          57086
+        ],
+        "walking_10s_episodes_passed": 0,
+        "before_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 175.16087341308594,
+            "fell": false,
+            "forward_distance_m": 0.06748408824205399,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 174.45628356933594,
+            "fell": false,
+            "forward_distance_m": 0.11934284120798111,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 170.5937957763672,
+            "fell": false,
+            "forward_distance_m": -0.002765119541436434,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 172.9073028564453,
+            "fell": false,
+            "forward_distance_m": -0.004333836026489735,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 175.69630432128906,
+            "fell": false,
+            "forward_distance_m": 0.09535250812768936,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 176.6220245361328,
+            "fell": false,
+            "forward_distance_m": 0.07085853815078735,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 172.49679565429688,
+            "fell": false,
+            "forward_distance_m": 0.10000263899564743,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 177.0458984375,
+            "fell": false,
+            "forward_distance_m": 0.01580868475139141,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 173.539794921875,
+            "fell": false,
+            "forward_distance_m": 0.008276264183223248,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 175.8700714111328,
+            "fell": false,
+            "forward_distance_m": 0.05134763941168785,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "after_evaluation": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 204.57745361328125,
+            "fell": false,
+            "forward_distance_m": -0.18848171830177307,
+            "foot_alternations": 13,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 204.57965087890625,
+            "fell": false,
+            "forward_distance_m": -0.1671411395072937,
+            "foot_alternations": 13,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 204.93031311035156,
+            "fell": false,
+            "forward_distance_m": -0.12627346813678741,
+            "foot_alternations": 13,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 204.75827026367188,
+            "fell": false,
+            "forward_distance_m": -0.1675454080104828,
+            "foot_alternations": 13,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 203.57029724121094,
+            "fell": false,
+            "forward_distance_m": -0.2746337056159973,
+            "foot_alternations": 13,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 201.05084228515625,
+            "fell": false,
+            "forward_distance_m": -0.3471338748931885,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 202.6296844482422,
+            "fell": false,
+            "forward_distance_m": -0.25982987880706787,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 203.94705200195312,
+            "fell": false,
+            "forward_distance_m": -0.23920182883739471,
+            "foot_alternations": 11,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 202.7620849609375,
+            "fell": false,
+            "forward_distance_m": -0.2910734713077545,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 204.6020050048828,
+            "fell": false,
+            "forward_distance_m": -0.20886066555976868,
+            "foot_alternations": 15,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ],
+        "environment_profile": {
+          "control_steps": 8192,
+          "physics_seconds": 1524.0983454496163,
+          "reset_seconds": 32.24578769203799
+        }
+      },
+      "final_progress": {
+        "steps_this_round": 8388608,
+        "steps_total": 22085632,
+        "elapsed_seconds": 1623.4001501759994,
+        "transitions_per_second": 5167.3076407505305,
+        "rollout_seconds": 6.747301567003888,
+        "episode_length_mean": 288.79,
+        "episode_return_mean": 106.4149323272705,
+        "episode_distance_mean": -0.3060588489100337,
+        "episode_alternations_mean": 9.02,
+        "loss": 3.708736777305603,
+        "approx_kl": 0.02755252383649349,
+        "log_std_mean": -1.799298644065857,
+        "gradient_norm_before_clip": 8.600292205810547,
+        "optimizer_updates": 482,
+        "gradient_devices": [
+          "musa:0"
+        ],
+        "cpu_mj_step_calls": 0,
+        "torch_memory_allocated_bytes": 13035520,
+        "torch_memory_reserved_bytes": 31457280
+      }
+    },
+    {
+      "round": "r10m-direction-eval",
+      "arguments": {
+        "out": "/root/gpufree-data/g1-warp-scratch-20261208/r10m-direction-eval",
+        "model": "/root/gpufree-data/mujoco-warp-s4000-20261208T102100Z/models/unitree_g1/scene_mjx.xml",
+        "worlds": 10,
+        "steps": 1048576,
+        "seed": 228,
+        "recipe": "legged12-v6",
+        "speed": 0.4,
+        "rollout": 64,
+        "batch": 1024,
+        "epochs": 5,
+        "lr": 0.0003,
+        "entropy": 0.01,
+        "logstd": -1.0,
+        "resume": "/root/gpufree-data/g1-warp-scratch-20261208/r10-v6-forward-objective/mid-snapshot.pt",
+        "reset_logstd": null,
+        "note": "Independent direction check of r10 mid checkpoint, no training",
+        "check": false,
+        "no_graph": false,
+        "reset_graph": true,
+        "eval_only": true,
+        "eval_seed": 20261210,
+        "eval_worlds": 10
+      },
+      "device": {
+        "gpu_name": "MTT S4000",
+        "architecture": 22,
+        "state_device": "musa:0",
+        "policy_devices": [
+          "musa:0"
+        ],
+        "shared_qpos_pointer": true,
+        "graph": true,
+        "reset_graph": true,
+        "versions": {
+          "warp": "1.12.0",
+          "mujoco": "3.5.0",
+          "torch": "2.11.0.post1"
+        },
+        "physics_substeps": 5,
+        "physics_timestep": 0.004,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "root_joint_type": 0
+      },
+      "result": {
+        "evaluation_only": true,
+        "checkpoint": "/root/gpufree-data/g1-warp-scratch-20261208/r10-v6-forward-objective/mid-snapshot.pt",
+        "checkpoint_sha256": "beb8741fd3de443a65dea49d403455a43570a5999bc0c8eb691d56494ae1aa2e",
+        "policy_sha256": "cde1b10d1f848021e8a665f1a444143bd5b80639e98bdac2cf860c795fd0b8de",
+        "steps_total": 17072128,
+        "lineage": {
+          "origin": "random initialization",
+          "seed": 225,
+          "pretrained_actor_loaded": false,
+          "old_backend_checkpoint_loaded": false,
+          "round_start_sha256": "cde1b10d1f848021e8a665f1a444143bd5b80639e98bdac2cf860c795fd0b8de",
+          "parent_file_sha256": "beb8741fd3de443a65dea49d403455a43570a5999bc0c8eb691d56494ae1aa2e"
+        },
+        "cpu_mj_step_calls": 0,
+        "walking_10s_episodes_passed": 0,
+        "episodes": [
+          {
+            "environment": 0,
+            "steps": 500,
+            "return": 179.4339141845703,
+            "fell": false,
+            "forward_distance_m": -0.14272865653038025,
+            "foot_alternations": 12,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 1,
+            "steps": 500,
+            "return": 181.57150268554688,
+            "fell": false,
+            "forward_distance_m": -0.11460642516613007,
+            "foot_alternations": 8,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 2,
+            "steps": 500,
+            "return": 179.2877197265625,
+            "fell": false,
+            "forward_distance_m": -0.06890808045864105,
+            "foot_alternations": 12,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 3,
+            "steps": 500,
+            "return": 181.2502899169922,
+            "fell": false,
+            "forward_distance_m": -0.021685415878891945,
+            "foot_alternations": 12,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 4,
+            "steps": 500,
+            "return": 180.54730224609375,
+            "fell": false,
+            "forward_distance_m": -0.15987958014011383,
+            "foot_alternations": 13,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 5,
+            "steps": 500,
+            "return": 179.8153533935547,
+            "fell": false,
+            "forward_distance_m": -0.12604235112667084,
+            "foot_alternations": 12,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 6,
+            "steps": 500,
+            "return": 180.69088745117188,
+            "fell": false,
+            "forward_distance_m": -0.19377170503139496,
+            "foot_alternations": 10,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 7,
+            "steps": 500,
+            "return": 181.07603454589844,
+            "fell": false,
+            "forward_distance_m": -0.0791715607047081,
+            "foot_alternations": 11,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 8,
+            "steps": 500,
+            "return": 179.7648468017578,
+            "fell": false,
+            "forward_distance_m": -0.09578422456979752,
+            "foot_alternations": 10,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          },
+          {
+            "environment": 9,
+            "steps": 500,
+            "return": 180.04806518554688,
+            "fell": false,
+            "forward_distance_m": -0.08932855725288391,
+            "foot_alternations": 12,
+            "seconds": 10.0,
+            "walking_10s_passed": false
+          }
+        ]
+      },
+      "final_progress": {}
+    }
+  ]
+}

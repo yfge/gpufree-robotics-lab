@@ -1,0 +1,145 @@
+{
+  "scope": "Research source and measured results; stable walking on new backend not yet passed",
+  "files": [
+    {
+      "path": "BACKEND-REPRODUCE.txt",
+      "sha256": "910077314806d8c5af533de4499767ca385c6dd4c76176c1dc9c04f327d76cea",
+      "bytes": 6951
+    },
+    {
+      "path": "README.md",
+      "sha256": "4b006ddb7863623076485fbf276a9ba480a49915989dfcbe917f9cb783ccf72c",
+      "bytes": 5578
+    },
+    {
+      "path": "ROUNDS.md",
+      "sha256": "42b55bc068fb85dfcad0a35ec5ca246741dc58debe38a23d675d7b30df870821",
+      "bytes": 10547
+    },
+    {
+      "path": "audit_weights.py",
+      "sha256": "ec2d110eaabc5ab34ab2cb8d12a87dbf88f3b1101a7fca76da17545d19f3ee61",
+      "bytes": 2839
+    },
+    {
+      "path": "check_heading.py",
+      "sha256": "78f5a0cfa040ff896a0a0b7b154c14f88ebe2f9d06453acc7d8596d62340b030",
+      "bytes": 2086
+    },
+    {
+      "path": "check_observations.py",
+      "sha256": "216376a1ce9d437f6fb2eb892cedba872f838f6e07aa59b200be9f006f5c5515",
+      "bytes": 1951
+    },
+    {
+      "path": "collect_rounds.py",
+      "sha256": "5a42802a3a15a0a6ebeb3af21687c1ef84e8cc4c28dc84ec74faf1195f774273",
+      "bytes": 1828
+    },
+    {
+      "path": "compare_reset.py",
+      "sha256": "0f0c680e682feb04faa866e4d093151cdc0095de0a186e36e8d1abc5f4c79257",
+      "bytes": 1390
+    },
+    {
+      "path": "dashboard.py",
+      "sha256": "09488be74c7c128cbe52b2091e9e4c8516108a2522dde83c49f93032a70b3b46",
+      "bytes": 7561
+    },
+    {
+      "path": "evidence/archive-verification.json",
+      "sha256": "1ae272efbf3e195f14b0a258bac9ab7e36d1a1bf144de142d41137ecb316a82d",
+      "bytes": 380
+    },
+    {
+      "path": "evidence/heading-and-world-velocity-check.json",
+      "sha256": "46c8b3c3ec700330839825c2cd177fe4ff0d6da91e4271a7d1583d516fca3a09",
+      "bytes": 620
+    },
+    {
+      "path": "evidence/round-results-through-r10.json",
+      "sha256": "e0acec2a09d45e0cc860a3f383ecd0a778a57f036194b4c85d39eac1e5fd8892",
+      "bytes": 132415
+    },
+    {
+      "path": "evidence/trajectory-audits-through-r10.json",
+      "sha256": "e30d48d585e30b881e01ea1b4be73f6260e36c899c352eae126862780754f89e",
+      "bytes": 1255
+    },
+    {
+      "path": "evidence/weight-audit-through-r10.json",
+      "sha256": "698ad38e50d98a75d517060028dcef8255981ee71166a59efd39b60e6e2f7344",
+      "bytes": 9008
+    },
+    {
+      "path": "fetch_g1.py",
+      "sha256": "59dd36dce19f20a8ab29d0221c8e8dd496413eda069a97da67150962b5f03608",
+      "bytes": 1345
+    },
+    {
+      "path": "g1_scratch_recipe.py",
+      "sha256": "70b8914a1b42e93308791b5781a08712eb47ab6634fdb82092dbd54b217ae08b",
+      "bytes": 7205
+    },
+    {
+      "path": "g1_warp_env.py",
+      "sha256": "15be2ee6fca1c848d94b8b33c31a4efe404b56bf56a13a39666cd2ad0f3a828d",
+      "bytes": 10078
+    },
+    {
+      "path": "launch.py",
+      "sha256": "58793c3e18a8e50b9f69273075fb7caaea1b6381ee34c1e5e5cce0034060f886",
+      "bytes": 2307
+    },
+    {
+      "path": "legacy-reward-regression.json",
+      "sha256": "1e755eac07163bd7d580d3836e7378ea80c33ee7650cbff46ea41faeaf244a42",
+      "bytes": 256
+    },
+    {
+      "path": "model.lock.json",
+      "sha256": "d3a483425c2d4f92dd87e9d5a35de1189c202cfcf9dc46eb89f0f24342e8d943",
+      "bytes": 15308
+    },
+    {
+      "path": "render_video.py",
+      "sha256": "e7cd500a8fb39f824400324a6a9fcb3dc28a7e31a76296f416c415dbea8752be",
+      "bytes": 2717
+    },
+    {
+      "path": "render_video_musa.py",
+      "sha256": "502dbe6321e5bcdb39ac786e3f275ef4d490909287ae9d76089693ed093e61a6",
+      "bytes": 4201
+    },
+    {
+      "path": "requirements-lab.txt",
+      "sha256": "af71f98975e50f43641b8febe01bbe22c016acbe384c09f4f460f9ab3968fdc9",
+      "bytes": 225
+    },
+    {
+      "path": "requirements-resolved.txt",
+      "sha256": "d38dbfb00bc038429b0ed1f754a970a13ec5f340fc9cad3694bd540149744764",
+      "bytes": 10271
+    },
+    {
+      "path": "source-lock.json",
+      "sha256": "3a0114edf08caaa6f7a75b78f854ec89a816f3965e884b27cdb881ea15679a51",
+      "bytes": 1052
+    },
+    {
+      "path": "train.py",
+      "sha256": "9c239f036f2987ee9ffd7df6a8496ad1a3210fa207f2c881c1c1808a6021c53b",
+      "bytes": 13245
+    },
+    {
+      "path": "v7-objective-math-check.json",
+      "sha256": "d067d2c72547e92771001feb52c8805063471b3e1366cd1938b5221fd43e3369",
+      "bytes": 1847
+    },
+    {
+      "path": "verify_results.py",
+      "sha256": "5f488d33d6053ff5a0bdf616ea99e53035f3dc70663d7c18d716651bf6089c98",
+      "bytes": 2327
+    }
+  ]
+}

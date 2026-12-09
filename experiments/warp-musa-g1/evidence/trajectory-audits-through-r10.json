@@ -1,0 +1,74 @@
+[
+  {
+    "run": "r01b-interrupted-checkpoint-eval",
+    "label": "reloaded",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r02-v3-reset-graph",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r03-v1-random-control",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r04-v3-exploration-1024",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r05-v1-longer-1024",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r06-v5-velocity-gated",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r07-v4-weight-shift",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r07m-independent-mid-eval",
+    "label": "reloaded",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r08-v1-to-v3-curriculum",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r09-v3-low-noise",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r10-v6-forward-objective",
+    "label": "after",
+    "episodes": 10,
+    "passed": 0
+  },
+  {
+    "run": "r10m-direction-eval",
+    "label": "reloaded",
+    "episodes": 10,
+    "passed": 0
+  }
+]

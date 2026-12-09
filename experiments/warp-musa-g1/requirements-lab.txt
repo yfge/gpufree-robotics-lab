@@ -1,0 +1,6 @@
+# Additions in isolated venv; retain GPUFree vendor Torch/MUSA from the base image.
+# Warp-MUSA1.12.0 and mujoco-warp3.6.0 must be built from source-lock.json commits.
+numpy==1.26.4
+mujoco==3.5.0
+psutil==7.2.2
+pillow==12.3.0

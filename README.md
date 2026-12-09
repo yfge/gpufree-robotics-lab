@@ -4,7 +4,7 @@
 
 基于 GPUFree MTT S4000 Pod，复用现有 Web OS / JupyterLab、MUSA SDK 和厂商 PyTorch，连接宇树 G1、原生 MUSA MuJoCo、PPO、训练曲线和评估视频。目标是让用户创建 GPUFree Pod 后，能在浏览器里复现机器人学习过程。
 
-**G1 已从随机权重学会十秒行走：最终保存权重在原生 MUSA 新进程中 10/10 回合通过，前进约 2.47–3.24 米，每回合交替抬脚 19 次。没有加载预训练 actor。** 训练链明确采用 CPU 物理课程采样、全程 S4000 / MUSA 策略更新，以及最后的原生 MUSA 物理 PPO 继续训练。
+**旧 `_c` 后端课程链的 G1 已从随机权重学会十秒行走：最终保存权重在原生 MUSA 新进程中 10/10 回合通过，前进约 2.47–3.24 米，每回合交替抬脚 19 次。没有加载预训练 actor。** 训练链明确采用 CPU 物理课程采样、全程 S4000 / MUSA 策略更新，以及最后的原生 MUSA 物理 PPO 继续训练。
 
 [![GPUFree S4000 G1 从随机权重学会十秒行走](docs/assets/g1-from-scratch-preview.jpg)](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.1.0/gpufree-g1-from-scratch-10s-demo.mp4)
 
@@ -13,6 +13,12 @@
 新版 **[逐步复现教程](docs/from-scratch.md)** 已加入 18 段逐轮结果视频、每次调整的参数与思路，以及 [全部项目源码全文](docs/full-source.md)。教程和完整源码附件见 [v0.1.1](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.1)；原始实验留底保留在 v0.1.0。
 
 新增 **[公众号从 0 到 1 图文教程](docs/wechat-g1.md)**：从 GPUFree 选机、选镜像、开通实例和打开终端开始，保留每轮调整思路与视频，文末附完整源码；[18 轮原速视频合集](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.1.2/gpufree-g1-all-18-rounds.mp4) 可用于公众号视频素材。排版稿、离线参考版和全部发布素材见 [v0.1.2](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.1.2)，操作见[公众号发布说明](docs/wechat-publishing.md)。
+
+## 新版 Warp-MUSA 后端实验（2026-12-09）
+
+新增 [新版后端源码与复现步骤](experiments/warp-musa-g1/README.md)、[逐轮参数、思路与失败结果](experiments/warp-musa-g1/ROUNDS.md) 和 [参数更新及设备证据](experiments/warp-musa-g1/evidence/)。在 GPUFree S4000 上，接触物理、策略推理、反传和 Adam 更新均已实际使用 MUSA；新增 GPU 光线追踪结果视频和浏览器训练看板。
+
+**新版后端尚未通过稳定向前行走验收。** 第 7 轮可连续 10 秒交替迈步，但前进不足 0.15 米；后续轮次保留朝向漂移、KL 提前停止等问题及调整依据。当前研究代码不能当作“已学会行走”的开箱即用策略。下方已通过的历史成绩属于旧后端及其明确记录的 CPU 课程链。
 
 ## 从随机权重开始
 

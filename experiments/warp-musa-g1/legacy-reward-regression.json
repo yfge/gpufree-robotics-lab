@@ -1,0 +1,11 @@
+{
+  "scope": "CPU mathematical comparison against archived source; not GPU training",
+  "max_absolute_errors": {
+    "legged12-v1": 0.0,
+    "legged12-v2": 0.0,
+    "legged12-v3": 0.0,
+    "legged12-v4": 0.0,
+    "legged12-v5": 0.0
+  },
+  "passed": true
+}

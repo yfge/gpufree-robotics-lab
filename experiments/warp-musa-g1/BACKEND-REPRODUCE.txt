@@ -1,0 +1,114 @@
+说明：以下是固定版本兼容性证据包的原始安装与检查步骤。
+配套官方源码归档、测试脚本和日志见Releases中的 mujoco-warp-musa-s4000-runtime-20261208.zip。
+本目录提供训练和审计源码；不要把环境快照 requirements-resolved.txt 直接安装进系统Python。
+
+GPUFree S4000：新版 MuJoCo Warp MUSA 实机兼容性复现
+验证日期：2026-12-08
+
+本包包含实测脚本、原始日志、状态数组、官方源码归档、模型文件锁和依赖清单。
+这次验证的是新版 Python/Warp 后端，不是此前的 mujoco_warp_musa_c 后端。
+没有进行新一轮 PPO 训练，也没有把 G1 短时受控仿真当成学会行走。
+
+1. 已验证环境
+GPUFree Pod：Ubuntu 22.04.5 / Python 3.10.12 / MTT S4000 48GiB。
+Pod 有两卡，本次只使用物理 GPU 0；MUSA_VISIBLE_DEVICES=0。
+驱动 5.2.0-server、MUSA SDK/MCC 5.2.0、架构 mp_22。
+MuJoCo 3.5.0、mujoco-warp 3.6.0、warp-musa 1.12.0、NumPy 1.26.4。
+Torch 2.11.0.post1 / torch_musa 2.11.0.post1 使用镜像已有安装。
+完整环境记录见 evidence/artifacts/final-environment.json 和 requirements-resolved.txt。
+未升级驱动或固件；基础 Python 的 NumPy 1.25.0 保持原样，基础环境未安装 Warp/MuJoCo。
+
+2. 在隔离目录准备源码
+以下是已实际执行步骤的整理。完整新 Pod 一次性冷启动尚未另行验证；
+目录、网络传输和本地 LLVM 缓存需要按实际位置设置。
+先检查 mthreads-gmi、/usr/local/musa/bin/musaInfo、mcc --version。
+不要在已有项目目录或系统 Python 直接安装。
+
+    export CHECK_ROOT=/root/gpufree-data/mujoco-warp-s4000-reproduce
+    mkdir "$CHECK_ROOT"
+    cd "$CHECK_ROOT"
+    mkdir -p sources/warp-musa sources/mujoco-warp-musa downloads artifacts cache
+    export PATH="/usr/local/musa/bin:$PATH"
+    export LD_LIBRARY_PATH="/usr/local/musa/lib:${LD_LIBRARY_PATH:-}"
+    export MUSA_VISIBLE_DEVICES=0
+    export WARP_CACHE_PATH="$CHECK_ROOT/cache/warp"
+
+把本包 sources/*.tar.gz 放到 downloads/，先核对 sources/source-lock.json 中的 SHA256。
+保留归档内的许可证。然后解包：
+
+    tar -xzf downloads/warp-musa-b8c38aa.tar.gz --strip-components=1 -C sources/warp-musa
+    tar -xzf downloads/mujoco-warp-f688806.tar.gz --strip-components=1 -C sources/mujoco-warp-musa
+
+LLVM 来自官方 CMake 指定地址，未包含在本包：
+https://d4i3qtqj3r0z5.cloudfront.net/clang%2Bllvm-warp%4018.1.3-linux-x86_64-gcc9.4.7z
+SHA256：243464cc1492e5fb2c7fdd6f45e5cf6b57942f9985e449a5598dcdb666ecfb40
+
+    curl --fail --location --proto '=https' 'https://d4i3qtqj3r0z5.cloudfront.net/clang%2Bllvm-warp%4018.1.3-linux-x86_64-gcc9.4.7z' -o downloads/llvm-official.7z
+    sha256sum downloads/llvm-official.7z
+    mkdir downloads/llvm-prebuilt
+    (cd downloads/llvm-prebuilt && cmake -E tar xf ../llvm-official.7z)
+    export CMAKE_ARGS="-DMUSA_OFFLOAD_ARCH=mp_22 -DWARP_LLVM_PREBUILT_DIR=$CHECK_ROOT/downloads/llvm-prebuilt -DCMAKE_TLS_VERIFY=ON"
+    export CMAKE_BUILD_PARALLEL_LEVEL=8
+    export MAX_JOBS=8
+
+注意：该固定版本的官方 setup.py 自行使用 multiprocessing.cpu_count()，
+实际构建命令显示 --parallel 128；上述并发变量并不能保证限制所有构建步骤。
+本次 Pod 的 cgroup CPU 配额为 30 核，构建期间没有其他用户任务。
+
+3. 安装依赖与复现安装故障
+
+    /usr/bin/python3 -m venv --without-pip --system-site-packages .venv
+    export PY="$CHECK_ROOT/.venv/bin/python"
+    "$PY" -m pip install --index-url https://pypi.tuna.tsinghua.edu.cn/simple numpy==1.26.4 setuptools==80.9.0 wheel psutil usd-core==25.11 usd-exchange==2.2.0 mujoco==3.5.0 absl-py 'etils[epath]' pytest==8.4.2 allure-pytest pytest-xdist
+    "$PY" -m pip install --no-build-isolation --no-deps -v -e sources/warp-musa
+
+最后一条在本次固定提交中失败：libwarp.so 和 libwarp-clang.so 已生成，
+但 CMake 没有 warp-musa-optimizer target，setup.py 仍复制不存在的输出。
+原始错误见 evidence/artifacts/install-local.log，不是 S4000 kernel 编译失败。
+如果错误不同，应先检查原因，不要一律应用下述绕过。
+
+复用该官方提交已经携带的 optimizer 二进制，不修改内核源代码：
+
+    cp sources/warp-musa/warp/bin/warp-musa-optimizer.so sources/warp-musa/build/warp-musa-optimizer.so
+    "$PY" -m pip install --no-build-isolation --no-deps -v -e sources/warp-musa
+    "$PY" -m pip install --no-build-isolation --no-deps -v -e sources/mujoco-warp-musa
+
+该 optimizer SHA256：4266ee419f8ebf41041a0a1c797f92d75a7207b3ae5b2def32687fb0b4dc2d76。
+本次核对了归档原件、warp/bin 与 build 三份完全一致。
+上述方式成功安装；缺失 target 的警告仍存在。不能称为原版 pip 开箱即用。
+
+4. 获取固定版本的官方 G1 模型
+将本包 evidence/model.lock.json 和 fetch_g1.py 复制到 CHECK_ROOT，然后执行：
+
+    "$PY" fetch_g1.py --lock model.lock.json --dest models
+
+模型来自 google-deepmind/mujoco_menagerie 提交
+79a68d43c43bf2a2b281495be4c0fe7759506db2，64 个文件均校验 SHA256。
+实测入口为 models/unitree_g1/scene_mjx.xml。
+
+5. 执行最小测试
+把 evidence/verify_new_backend.py、run_checks.py、verify_physics_graph.py 放到 CHECK_ROOT。
+两个脚本均使用 models/unitree_g1/scene_mjx.xml。
+
+    "$PY" run_checks.py
+    "$PY" verify_physics_graph.py
+    "$PY" -m pytest sources/mujoco-warp-musa/mujoco_warp/_src/render_test.py -q -k 'not depth_matches_mujoco' --junitxml=artifacts/render-junit.xml
+
+首次 JIT 明显较慢：G1 第一步约 141 秒。第二次运行使用缓存，不能混作冷启动耗时。
+run_checks.py 每项有独立超时和退出码；结果写入 artifacts/。
+verify_physics_graph.py 使用相对当前工作目录，须在 CHECK_ROOT 内运行。
+
+6. 读取结果及验证边界
+5 个核心检查通过：数值 kernel、32 世界落球接触、4 世界 G1 非零控制、
+基础 graph、Torch 零拷贝与 MUSA 梯度。另有完整 G1 mjw.step graph 重放通过。
+官方渲染测试选取 4 项：4 passed；1 项原生 OpenGL 深度对比显式未选。
+G1 仅推进 0.4 秒，未做策略训练；Torch 梯度是张量自检，不是 PPO 收敛证据。
+CPU 负责 XML/模型解析、初始化、JIT/调度及独立参考计算；
+GPU 负责本次 Warp kernel、物理积分/接触、批量渲染与 Torch 张量反传。
+GPU 物理推进期间，对 Python mujoco.mj_step 的调用审计计数为 0；
+结合实际 musa:0 设备数组和 MUSA JIT 日志判断，没有把 CPU 物理当作 GPU 物理。
+吞吐为小规模调试数据，并非完整吞吐基准；没有 CPU/GPU 等配置速度对比。
+没有执行官方完整 681 项测试，也没有验证多卡或长期稳定训练。
+
+evidence/install.sh、resume-install.sh、extra.sh 是原始执行与恢复脚本，
+包含当时目录、网络路线与预期失败，不应当作通用一键安装器直接运行。

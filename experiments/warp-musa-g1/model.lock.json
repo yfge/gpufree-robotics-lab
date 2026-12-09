@@ -1,0 +1,390 @@
+{
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "revision": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "files": [
+    {
+      "path": "unitree_g1/CHANGELOG.md",
+      "git_blob": "9948221a399b015c3ece4d7ee0061792a60161d2",
+      "sha256": "6988f6caccbc0152af5136a8a2aaf5bb5bd84fea3293661202162f2f8aa92408",
+      "bytes": 1330
+    },
+    {
+      "path": "unitree_g1/LICENSE",
+      "git_blob": "62637c8d1416c57ef1aafdf0d4867502e96b9164",
+      "sha256": "98335465f43a20b5850e4651db6e74c4aa1e9fc8e8813d38f345178045c0da50",
+      "bytes": 1537
+    },
+    {
+      "path": "unitree_g1/README.md",
+      "git_blob": "a169cb588dc9dd7eedbbba1db47188e1ccb334b7",
+      "sha256": "e0ca5e85f68ff9554631c3ea6ac624b469d6018a37e273daa1234e43e3ad4395",
+      "bytes": 2202
+    },
+    {
+      "path": "unitree_g1/assets/head_link.STL",
+      "git_blob": "2ee5fba15de3ccd4c31774bc7a66de7aeefab770",
+      "sha256": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+      "bytes": 932784
+    },
+    {
+      "path": "unitree_g1/assets/left_ankle_pitch_link.STL",
+      "git_blob": "69de8490184afc698f633e34bb74e65351bd4689",
+      "sha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+      "bytes": 71184
+    },
+    {
+      "path": "unitree_g1/assets/left_ankle_roll_link.STL",
+      "git_blob": "8864e9f98103190883d1ba027aba5469925f2bca",
+      "sha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+      "bytes": 653384
+    },
+    {
+      "path": "unitree_g1/assets/left_elbow_link.STL",
+      "git_blob": "1a96d99ba469960173129084ab6dd3bf8a732a71",
+      "sha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+      "bytes": 88784
+    },
+    {
+      "path": "unitree_g1/assets/left_hand_index_0_link.STL",
+      "git_blob": "8069369afd690192ef592cbe502082ebb889fd38",
+      "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892",
+      "bytes": 475984
+    },
+    {
+      "path": "unitree_g1/assets/left_hand_index_1_link.STL",
+      "git_blob": "89d231d7e896a8ca5955a692980aa7d4a83d8905",
+      "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06",
+      "bytes": 1521784
+    },
+    {
+      "path": "unitree_g1/assets/left_hand_middle_0_link.STL",
+      "git_blob": "8069369afd690192ef592cbe502082ebb889fd38",
+      "sha256": "6b35f2f77211d5a366f0b9a4e47c4ee35e536731266f1a34e9efa12db579b892",
+      "bytes": 475984
+    },
+    {
+      "path": "unitree_g1/assets/left_hand_middle_1_link.STL",
+      "git_blob": "89d231d7e896a8ca5955a692980aa7d4a83d8905",
+      "sha256": "9e315ebc8a7a0cb98e033985b586b20d81cf8aa761181ae61ce56fcb14077a06",
+      "bytes": 1521784
+    },
+    {
+      "path": "unitree_g1/assets/left_hand_palm_link.STL",
+      "git_blob": "7d595ed8fb2f20363c4b20eeb9e5b8f564c52191",
+      "sha256": "23a486b75bd78a9bf03cec25d84d87f97f3dae038cf21a743b6d469b337e4004",
+      "bytes": 2140184
+    },
+    {
+      "path": "unitree_g1/assets/left_hand_thumb_0_link.STL",
+      "git_blob": "3028bb4d6e1ae3d30d2504259c08e4106bbacf63",
+      "sha256": "a90c721661c0622685488a3c74d1e122c7da89242d3a1daef75edb83422d05e0",
+      "bytes": 8884
+    },
+    {
+      "path": "unitree_g1/assets/left_hand_thumb_1_link.STL",
+      "git_blob": "d1c080c86e1d11fb0c8e7e58afc57863acc78280",
+      "sha256": "445c54a45bc13ce36001556f66bc0f49c83cb40321205ae4d676bb2874325684",
+      "bytes": 475984
+    },
+    {
+      "path": "unitree_g1/assets/left_hand_thumb_2_link.STL",
+      "git_blob": "8b32e966348f646fe4e39fe929a10c6d2c766579",
+      "sha256": "3d8dbe5085acfc213d21aa8b0782e89cd79084e9678f3a85fc7b04a86b029db5",
+      "bytes": 1521784
+    },
+    {
+      "path": "unitree_g1/assets/left_hip_pitch_link.STL",
+      "git_blob": "5b751c767ecf03b29c707b19f1faf5367e8d33d2",
+      "sha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+      "bytes": 181684
+    },
+    {
+      "path": "unitree_g1/assets/left_hip_roll_link.STL",
+      "git_blob": "778437ffe61731915fa4cb7cf2390e9cbe738c43",
+      "sha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+      "bytes": 192184
+    },
+    {
+      "path": "unitree_g1/assets/left_hip_yaw_link.STL",
+      "git_blob": "383093ab96ed3a099ab79f5d6ed144fc0b7067a9",
+      "sha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+      "bytes": 296284
+    },
+    {
+      "path": "unitree_g1/assets/left_knee_link.STL",
+      "git_blob": "f2e98e54e8f1980eb62ad25c7a838044c23bbadf",
+      "sha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+      "bytes": 854884
+    },
+    {
+      "path": "unitree_g1/assets/left_rubber_hand.STL",
+      "git_blob": "c44830f1fd519ee28750cad04d7d0adb209c265f",
+      "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe",
+      "bytes": 2287484
+    },
+    {
+      "path": "unitree_g1/assets/left_shoulder_pitch_link.STL",
+      "git_blob": "e698311fb12d3f22f018b668c40dab667c39b8d3",
+      "sha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+      "bytes": 176784
+    },
+    {
+      "path": "unitree_g1/assets/left_shoulder_roll_link.STL",
+      "git_blob": "80bca84aca41137f8270fb35e263dcc5d9658e43",
+      "sha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+      "bytes": 400284
+    },
+    {
+      "path": "unitree_g1/assets/left_shoulder_yaw_link.STL",
+      "git_blob": "281e699055ffafe094f52a440547eb4b64f83bfa",
+      "sha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+      "bytes": 249184
+    },
+    {
+      "path": "unitree_g1/assets/left_wrist_pitch_link.STL",
+      "git_blob": "82cc224a8e41251d879502f9809e31d0988ec7f9",
+      "sha256": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9",
+      "bytes": 85984
+    },
+    {
+      "path": "unitree_g1/assets/left_wrist_roll_link.STL",
+      "git_blob": "f3c263a7ab3fc1e902bf2513064d4bc666c6b59f",
+      "sha256": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c",
+      "bytes": 356184
+    },
+    {
+      "path": "unitree_g1/assets/left_wrist_yaw_link.STL",
+      "git_blob": "31be4fd45fa18987b35b3386fdce2ce98c798774",
+      "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b",
+      "bytes": 318684
+    },
+    {
+      "path": "unitree_g1/assets/logo_link.STL",
+      "git_blob": "e9792098504b64b359fbffa983373e5e6fa1b50a",
+      "sha256": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+      "bytes": 243384
+    },
+    {
+      "path": "unitree_g1/assets/pelvis.STL",
+      "git_blob": "691a779b9c9f4c97f48eaa9edf9eb336ca3b4411",
+      "sha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+      "bytes": 1060884
+    },
+    {
+      "path": "unitree_g1/assets/pelvis_contour_link.STL",
+      "git_blob": "42434339abf5a0a3816f890389e3e61af3b1e03c",
+      "sha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+      "bytes": 1805184
+    },
+    {
+      "path": "unitree_g1/assets/right_ankle_pitch_link.STL",
+      "git_blob": "e77d8a2fe1e5d56fac049833d254d6ffa4f6b350",
+      "sha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+      "bytes": 71184
+    },
+    {
+      "path": "unitree_g1/assets/right_ankle_roll_link.STL",
+      "git_blob": "d4261dd7ccf39dd9c54cad37c1982f1d50e6fccc",
+      "sha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+      "bytes": 653784
+    },
+    {
+      "path": "unitree_g1/assets/right_elbow_link.STL",
+      "git_blob": "f259e3812efb9985d6463c04d3e8a4b53793a699",
+      "sha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+      "bytes": 88784
+    },
+    {
+      "path": "unitree_g1/assets/right_hand_index_0_link.STL",
+      "git_blob": "f87ad3212b5d52b40d8017e5cf7fc3caf78e51e4",
+      "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d",
+      "bytes": 475984
+    },
+    {
+      "path": "unitree_g1/assets/right_hand_index_1_link.STL",
+      "git_blob": "6dea51ad93c8a64ec9951f4914fa16f749ea176c",
+      "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d",
+      "bytes": 1521784
+    },
+    {
+      "path": "unitree_g1/assets/right_hand_middle_0_link.STL",
+      "git_blob": "f87ad3212b5d52b40d8017e5cf7fc3caf78e51e4",
+      "sha256": "12ab4300c95e437e834f9aef772b3b431c671bf34338930b52ad11aef73bbd0d",
+      "bytes": 475984
+    },
+    {
+      "path": "unitree_g1/assets/right_hand_middle_1_link.STL",
+      "git_blob": "6dea51ad93c8a64ec9951f4914fa16f749ea176c",
+      "sha256": "c9c34efce4563cacdcfd29fc838a982976d40f5442c71219811dcbbf3923a33d",
+      "bytes": 1521784
+    },
+    {
+      "path": "unitree_g1/assets/right_hand_palm_link.STL",
+      "git_blob": "5ae00a783df3e5744ebce98ab13f9f3591848e7a",
+      "sha256": "86c0b231cc44477d64a6493e5a427ba16617a00738112dd187c652675b086fb9",
+      "bytes": 2140184
+    },
+    {
+      "path": "unitree_g1/assets/right_hand_thumb_0_link.STL",
+      "git_blob": "1cae7f18e16605cb9d6b1d1a0cf6e5c5c360a344",
+      "sha256": "544298d0ea1088f5b276a10cc6a6a9e533efdd91594955fdc956c46211d07f83",
+      "bytes": 8884
+    },
+    {
+      "path": "unitree_g1/assets/right_hand_thumb_1_link.STL",
+      "git_blob": "c141fbf5a61744444b4a6b70d5b8fe947ff167ae",
+      "sha256": "0a9a820da8dd10f298778b714f1364216e8a5976f4fd3a05689ea26327d44bf6",
+      "bytes": 475984
+    },
+    {
+      "path": "unitree_g1/assets/right_hand_thumb_2_link.STL",
+      "git_blob": "e942923c50993a56cfeb29040066b1da1f9d5770",
+      "sha256": "3f1bfb37668e8f61801c8d25f171fa1949e08666be86c67acad7e0079937cc45",
+      "bytes": 1521784
+    },
+    {
+      "path": "unitree_g1/assets/right_hip_pitch_link.STL",
+      "git_blob": "998a0a0f5c248b217cf82c5088d6d365d9654ecd",
+      "sha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+      "bytes": 181284
+    },
+    {
+      "path": "unitree_g1/assets/right_hip_roll_link.STL",
+      "git_blob": "47b2eebdd36c7289679eebb9583c65a15514e194",
+      "sha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+      "bytes": 192684
+    },
+    {
+      "path": "unitree_g1/assets/right_hip_yaw_link.STL",
+      "git_blob": "371856427c7cc31ae7463c83f00ef6652c72d672",
+      "sha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+      "bytes": 296284
+    },
+    {
+      "path": "unitree_g1/assets/right_knee_link.STL",
+      "git_blob": "76d21a3d81e4e34520c5d6b3f28d7e43c1874364",
+      "sha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+      "bytes": 852284
+    },
+    {
+      "path": "unitree_g1/assets/right_rubber_hand.STL",
+      "git_blob": "0aacffbb8168f0bb588f8cba3f37f9e2c6e0421a",
+      "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67",
+      "bytes": 2192684
+    },
+    {
+      "path": "unitree_g1/assets/right_shoulder_pitch_link.STL",
+      "git_blob": "3f5b4ed47ade68e83f617ef3fd65cb810e9b0e07",
+      "sha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+      "bytes": 176784
+    },
+    {
+      "path": "unitree_g1/assets/right_shoulder_roll_link.STL",
+      "git_blob": "179d61753d48b3a55165b81ded2c14e84deb81c2",
+      "sha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+      "bytes": 401884
+    },
+    {
+      "path": "unitree_g1/assets/right_shoulder_yaw_link.STL",
+      "git_blob": "2ba6076a8853edac5e3e17cffd2c256318e88d92",
+      "sha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+      "bytes": 249984
+    },
+    {
+      "path": "unitree_g1/assets/right_wrist_pitch_link.STL",
+      "git_blob": "da194543c40df9d492abb0553c06cc614a78caae",
+      "sha256": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477",
+      "bytes": 79584
+    },
+    {
+      "path": "unitree_g1/assets/right_wrist_roll_link.STL",
+      "git_blob": "26868d2282b7e38c2ba40e00968d2c92c421fbd2",
+      "sha256": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f",
+      "bytes": 356084
+    },
+    {
+      "path": "unitree_g1/assets/right_wrist_yaw_link.STL",
+      "git_blob": "d788902867014c5984e6029fce822508579f73dc",
+      "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6",
+      "bytes": 341484
+    },
+    {
+      "path": "unitree_g1/assets/torso_link_rev_1_0.STL",
+      "git_blob": "8a759a709750ad97e1f372db0ebbff246daedcc1",
+      "sha256": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723",
+      "bytes": 2570584
+    },
+    {
+      "path": "unitree_g1/assets/waist_roll_link_rev_1_0.STL",
+      "git_blob": "a64f330c592582dc31cdf38f4d08cfff06681c5f",
+      "sha256": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97",
+      "bytes": 85884
+    },
+    {
+      "path": "unitree_g1/assets/waist_yaw_link_rev_1_0.STL",
+      "git_blob": "0fabb63d37627cb77f64c5d2a46cf25d4acc66fc",
+      "sha256": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c",
+      "bytes": 619984
+    },
+    {
+      "path": "unitree_g1/g1.png",
+      "git_blob": "8c4dde8b44175ab0e62e35c9cd82a5879a4f9330",
+      "sha256": "72bb2dd0bf7fab732229554d1bd80b561aa161a9dabe45778ffa70193e05e1e7",
+      "bytes": 1781215
+    },
+    {
+      "path": "unitree_g1/g1.xml",
+      "git_blob": "904684c4ffbed8008e9d00bec2831de9bc8a01b4",
+      "sha256": "106adfe8ad759da081d4eaef3a34fc28d6c4c99f3c7f4a385decbac402a51489",
+      "bytes": 23057
+    },
+    {
+      "path": "unitree_g1/g1_mjlab.xml",
+      "git_blob": "cdc0a56c976e5ec9d2c46a47c796e092dea0f9c2",
+      "sha256": "aa5cf933abefb329235da4c2e3d3334c00535660b89075a8dfef4addf34a0b19",
+      "bytes": 22396
+    },
+    {
+      "path": "unitree_g1/g1_mjx.xml",
+      "git_blob": "167e66a1f0220e5ad2be89a42be701e9253c613c",
+      "sha256": "34de7721f57df7e93e5f43251451018ba661fbfe34a62fb7bd79c69162fffebe",
+      "bytes": 27597
+    },
+    {
+      "path": "unitree_g1/g1_mjx_colliders.png",
+      "git_blob": "90040b840e53cd4881b84ff6e92b19a711330227",
+      "sha256": "3dd0142a0fcd8f0a1f961c2f95e46b8f07b56a30b89fc78b8969d6c3aea2cc7e",
+      "bytes": 14340
+    },
+    {
+      "path": "unitree_g1/g1_with_hands.png",
+      "git_blob": "27bdf3ba72607924d414df9210f4e50d08c14794",
+      "sha256": "4fd1714729f70cacd6859960b80affff75cc6e50c0f7e92eeabb8f8d2fee14e8",
+      "bytes": 1786643
+    },
+    {
+      "path": "unitree_g1/g1_with_hands.xml",
+      "git_blob": "fddc797985ccca1ab50d40ca70d7a2222c930595",
+      "sha256": "a6d88c9efde50e9715c71e590ce1a8d3515a0099df7f36e62add8204dae758ad",
+      "bytes": 34372
+    },
+    {
+      "path": "unitree_g1/scene.xml",
+      "git_blob": "dc0f7de0f4401a9d1d028b3ec9d7068edbe59a10",
+      "sha256": "eee015f65b1049bb1ff55eb971cda22c260b9da7fd57c0bd7f63d85141c9db17",
+      "bytes": 833
+    },
+    {
+      "path": "unitree_g1/scene_mjx.xml",
+      "git_blob": "f598e1cf9cb910f092e951b47817e1f9c58212d3",
+      "sha256": "3dc43a7ef6f232b60e4fb65a456c3b6aeb54afb141f2a45170cb522f81d0636c",
+      "bytes": 7466
+    },
+    {
+      "path": "unitree_g1/scene_with_hands.xml",
+      "git_blob": "67468b7fcb4fdc2645b9acd9ae513572ed46a4ea",
+      "sha256": "8c42984b0c53a71792758be8f4623c14283bb01473b48f2f5176b990617eee4c",
+      "bytes": 854
+    }
+  ]
+}
