@@ -1,0 +1,8 @@
+{
+  "origin": "random initialization",
+  "seed": 225,
+  "pretrained_actor_loaded": false,
+  "old_backend_checkpoint_loaded": false,
+  "round_start_sha256": "bfa4dbeb366f90cc4e7bfe14d736d71f45d1420372c613f089df1cd7b8f89313",
+  "parent_file_sha256": "5e7e6e79b9e6952568eed56c326c733fe5eec6bd30a25bb6094f7b3cc9f9e71c"
+}

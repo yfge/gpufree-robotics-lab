@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "provider": "GPUFree",
+  "gpu": "MTT S4000",
+  "backend": "MooreThreads/mujoco_warp_musa f6888062fc059b2e98cc8434b09a34e6fef54e12",
+  "steps_total": 30539776,
+  "final_round_adam_updates": 20480,
+  "independent_episodes": 20,
+  "independent_passed": 20,
+  "seconds_per_episode": 10,
+  "distance_range_m": [
+    1.1965172290802002,
+    1.4853745698928833
+  ],
+  "foot_alternations_range": [
+    15,
+    15
+  ],
+  "checkpoint_sha256": "bf7213cfff4dc1775297c38675dc55ceb80ebc21a28bd0086e75e57e3eba2abf",
+  "parameters_sha256": "1b974756ffa696d19504c3867dfcf5d8ce41317b3597b39425218345d8a90728",
+  "gradient_devices": [
+    "musa:0"
+  ],
+  "cpu_mj_step_calls": 0,
+  "raw_trajectory_audits": [
+    {
+      "round": "r13-v7-low-lr-from-r11",
+      "label": "after",
+      "passed": 0,
+      "episodes": 10
+    },
+    {
+      "round": "r14-v7-low-lr-from-r12",
+      "label": "after",
+      "passed": 10,
+      "episodes": 10
+    },
+    {
+      "round": "r14-independent-seed20261213",
+      "label": "reloaded",
+      "passed": 10,
+      "episodes": 10
+    },
+    {
+      "round": "r14-independent-seed20261214",
+      "label": "reloaded",
+      "passed": 10,
+      "episodes": 10
+    },
+    {
+      "round": "r11f-interrupted-final-eval",
+      "label": "reloaded",
+      "passed": 0,
+      "episodes": 10
+    },
+    {
+      "round": "r12f-interrupted-final-eval",
+      "label": "reloaded",
+      "passed": 0,
+      "episodes": 10
+    }
+  ],
+  "scope": "Current GPUFree Pod flat-ground task. Clean-Pod full replay and image build not yet verified."
+}

@@ -1,0 +1,22 @@
+{
+  "steps_this_round": 4194304,
+  "steps_total": 30539776,
+  "elapsed_seconds": 962.2672603820029,
+  "transitions_per_second": 4358.772424965323,
+  "rollout_seconds": 6.0986687960030395,
+  "episode_length_mean": 496.16,
+  "episode_return_mean": 199.04774261474608,
+  "episode_distance_mean": 1.3380907067656518,
+  "episode_alternations_mean": 15.06,
+  "loss": 0.20341414045542477,
+  "approx_kl": 0.007777597292806604,
+  "log_std_mean": -1.808027982711792,
+  "gradient_norm_before_clip": 7.163693904876709,
+  "optimizer_updates": 20480,
+  "gradient_devices": [
+    "musa:0"
+  ],
+  "cpu_mj_step_calls": 0,
+  "torch_memory_allocated_bytes": 10622464,
+  "torch_memory_reserved_bytes": 29360128
+}

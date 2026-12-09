@@ -1,0 +1,24 @@
+{
+  "gpu_name": "MTT S4000",
+  "architecture": 22,
+  "state_device": "musa:0",
+  "policy_devices": [
+    "musa:0"
+  ],
+  "shared_qpos_pointer": true,
+  "graph": true,
+  "reset_graph": true,
+  "versions": {
+    "warp": "1.12.0",
+    "mujoco": "3.5.0",
+    "torch": "2.11.0.post1"
+  },
+  "physics_substeps": 5,
+  "physics_timestep": 0.004,
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "root_joint_type": 0
+}
