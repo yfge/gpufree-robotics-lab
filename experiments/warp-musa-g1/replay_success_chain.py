@@ -23,7 +23,8 @@ def plan(out_root, model, gpu):
     lab=Path(__file__).resolve().parent
     previous=None; rows=[]
     for name,recipe,worlds,steps,rollout,batch,lr,entropy,seed,std in STAGES:
-        out=out_root/(out_root.name+'-'+name)
+        # Existing dashboard and weight audit discover round directories with r*.
+        out=out_root/(name+'-'+out_root.name)
         args=['--gpu',str(gpu),'--out',str(out),'--model',str(model),'--worlds',str(worlds),
               '--steps',str(steps),'--rollout',str(rollout),'--batch',str(batch),'--epochs','5',
               '--lr',str(lr),'--entropy',str(entropy),'--seed',str(seed),

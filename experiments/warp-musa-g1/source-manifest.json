@@ -23,8 +23,8 @@
     },
     {
       "path": "audit_weights.py",
-      "sha256": "ec2d110eaabc5ab34ab2cb8d12a87dbf88f3b1101a7fca76da17545d19f3ee61",
-      "bytes": 2839
+      "sha256": "fb78a836924c32adb3399a8eacf3bdf0ca101b0e6e0605d6a79f647481e89c6c",
+      "bytes": 2928
     },
     {
       "path": "check_heading.py",
@@ -208,8 +208,8 @@
     },
     {
       "path": "replay_success_chain.py",
-      "sha256": "626ee958ab66e95a9963f61c36d9fcfe62e40a647b9d8472d2d63c5d31e6269e",
-      "bytes": 3579
+      "sha256": "448855374d8b508844aa46d9997f85d53d9fc82c1aa847d457a23883dea7caae",
+      "bytes": 3661
     },
     {
       "path": "requirements-lab.txt",

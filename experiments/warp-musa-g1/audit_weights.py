@@ -37,6 +37,7 @@ for run in sorted(root.glob('r*')):
     else:
         random_roots.append({'round':run.name,'seed':args['seed'],'sha256':digest(initial['policy'])})
     rows.append(row)
+assert rows, f'No eligible training checkpoints found in {root}; no audit was performed'
 same_seed_roots_consistent=all(x['sha256']==y['sha256'] for x in random_roots for y in random_roots if x['seed']==y['seed'])
 assert same_seed_roots_consistent
 report={'verified':True,'random_roots':random_roots,'same_seed_random_roots_match':same_seed_roots_consistent,'rounds':rows}
