@@ -1,5 +1,5 @@
 {
-  "scope": "GPUFree S4000 new Warp-MUSA; round14 passed current-Pod flat-ground10s, independent20/20; fresh-Pod replay not yet verified",
+  "scope": "GPUFree S4000 Warp-MUSA G1 R14 and R20. Flat-ground 10 s simulation on the original instance. Includes desktop, continuation and independent evaluation. No fresh-instance or physical robot validation.",
   "files": [
     {
       "path": "BACKEND-REPRODUCE.txt",
@@ -13,13 +13,18 @@
     },
     {
       "path": "README.md",
-      "sha256": "c5ec79d3f976497eb2c71bc746608684a2ec2ceaaa29d20bbea765d731e02b78",
-      "bytes": 6768
+      "sha256": "bd57233f715154da245d09cb5c9c8281465c5b20a29141ea8214bb342e28b698",
+      "bytes": 6951
     },
     {
       "path": "ROUNDS.md",
       "sha256": "493dc88a2be5f50f2ea3876d13a0bc934081918d52af67cfc3299181e210057e",
       "bytes": 12898
+    },
+    {
+      "path": "adapt.py",
+      "sha256": "95a53c465ef41dd69f2cb6ac10dfa5726e7f56d6c69166316f75803a116f8ee1",
+      "bytes": 7730
     },
     {
       "path": "audit_weights.py",
@@ -143,8 +148,123 @@
     },
     {
       "path": "g1_warp_env.py",
-      "sha256": "15be2ee6fca1c848d94b8b33c31a4efe404b56bf56a13a39666cd2ad0f3a828d",
-      "bytes": 10078
+      "sha256": "bf399dcf113fb46f0e2502ea8aa6fa87f4ff82bba17a99eea03404198a7a79e5",
+      "bytes": 10339
+    },
+    {
+      "path": "gait/README.md",
+      "sha256": "a65d0b0b37dc804f8a96249034a727a0166b95f03d255bed261efc0142e175d8",
+      "bytes": 5413
+    },
+    {
+      "path": "gait/audit.py",
+      "sha256": "c7c3ff1912c57622c1a637550112ca77c06a97fe0d512a2525eaa6d5230b7f23",
+      "bytes": 2311
+    },
+    {
+      "path": "gait/compare.sh",
+      "sha256": "b819d5a6851cbb2a47f74c95b74430cd4fc7a718830998851d8552e36bcfef49",
+      "bytes": 318
+    },
+    {
+      "path": "gait/continue.sh",
+      "sha256": "fff09ef7b145f7a3f44e31ad9aee04d9638acff8700d300b4aaa468e084de473",
+      "bytes": 2047
+    },
+    {
+      "path": "gait/desktop/compare.py",
+      "sha256": "e747325846b7e3789ce35b58691166d90f79bf997eb38c54953daad6997b3ac0",
+      "bytes": 9464
+    },
+    {
+      "path": "gait/desktop/gait-demo.sh",
+      "sha256": "6d21c21853eb55d8cfdbe6c198c277a897126a98db2b910d7ef16d3da2b5bf0e",
+      "bytes": 439
+    },
+    {
+      "path": "gait/desktop/gait-icon.svg",
+      "sha256": "7639c08796cbbb4e9564c1cb3c0f3b2ecaa25bbae4f1b37ac709f9965d5d0b40",
+      "bytes": 385
+    },
+    {
+      "path": "gait/desktop/gait-style.qss",
+      "sha256": "765f3c8744b211098fcfffaad989d4846775e9e2035f2af05be21b1c74826a0f",
+      "bytes": 1952
+    },
+    {
+      "path": "gait/desktop/gait_app.py",
+      "sha256": "cdfeb9ddae9602b8c330221f0b203d39c5b59c352dabeb7a1bddb372ff2de1e6",
+      "bytes": 12050
+    },
+    {
+      "path": "gait/desktop/gait_live.py",
+      "sha256": "d3e4df81d64ae173f7f0010fdc6764028f57a901a761c2b544ec6107f62e14be",
+      "bytes": 5102
+    },
+    {
+      "path": "gait/desktop/gait_panel.py",
+      "sha256": "dce8edd7a77ebfe23778f1fbf0e87d64dc49b69fa479ebd9884968c94bff263b",
+      "bytes": 7716
+    },
+    {
+      "path": "gait/desktop/gait_scene.py",
+      "sha256": "eaebe5dcdbdbccfd47caca7873c5062baf2598e53c151719e3d731d2db711dfc",
+      "bytes": 11863
+    },
+    {
+      "path": "gait/desktop/install.sh",
+      "sha256": "d30f43595b717cd5fa2eceac64458de5c26ba2c4f83dcf05751645669500b1f4",
+      "bytes": 4956
+    },
+    {
+      "path": "gait/desktop/train-icon.svg",
+      "sha256": "e5c21e22dc34a0ef26aa6cff9e67538d302d6f57dbe1f798447fdadc84d64782",
+      "bytes": 368
+    },
+    {
+      "path": "gait/desktop/train-view.sh",
+      "sha256": "89e861db87440bffd7150fabab91e22488efabdfeb884df138d72dafd21b5a32",
+      "bytes": 454
+    },
+    {
+      "path": "gait/desktop/train_view.py",
+      "sha256": "f70d7144192162a521b98f4217e4a51c9ce5b49f3d7bfc6af629100390fc1c2f",
+      "bytes": 25745
+    },
+    {
+      "path": "gait/evidence/summarize.py",
+      "sha256": "a285ecb2d3cbd860449c04b714bcf83b7ac957504a0894801a59d89838b59ab5",
+      "bytes": 14250
+    },
+    {
+      "path": "gait/evidence/summary.json",
+      "sha256": "9d7ecbccb3265ae6a19881b8cd58105df39f4a43868936c9166d392972692729",
+      "bytes": 9134
+    },
+    {
+      "path": "gait/install.py",
+      "sha256": "a9ed6ee9735d7b2e5aa55420cba3a12f3f87de47a9415a77da1241a8b041aaa6",
+      "bytes": 4747
+    },
+    {
+      "path": "gait/manifest.json",
+      "sha256": "c7605bcf10334ba024274159a9c220c6a17ac6b6bafb1ba8e5d7ea027bfb5f5a",
+      "bytes": 777
+    },
+    {
+      "path": "gait/measure.py",
+      "sha256": "4048440aff2df15d1b2f78306e3fd1b2da6732fbed6900ab00676336371e5894",
+      "bytes": 3623
+    },
+    {
+      "path": "gait/repeat.sh",
+      "sha256": "0103bff3e66a026067d06ac83626dad4a223868313ed210c5b3c15ccdab990a8",
+      "bytes": 1156
+    },
+    {
+      "path": "gait/status.py",
+      "sha256": "3c94ebf582ec13c069e7c64b6b53c6428c6fa33d4e1b84be4680f8592c7e58e9",
+      "bytes": 2245
     },
     {
       "path": "launch.py",
@@ -163,13 +283,13 @@
     },
     {
       "path": "publication/README.md",
-      "sha256": "863f676a6b751c28e4aebf4ffc329de1ba4cf6a4b2a9a13ea660466dd0eb4e44",
-      "bytes": 1145
+      "sha256": "87f2e7c2e897ea503f8be3f9fcb4695b3634deabcf05f6e136ef944883cd1242",
+      "bytes": 1084
     },
     {
       "path": "publication/build_final_article.py",
-      "sha256": "14d6cb4cd453a84eafd545ebbc13fe6d151214c40a367b0bad755da2da93e4af",
-      "bytes": 21714
+      "sha256": "496ccf34d43580af0236cb50e8c9ab947c3067f3933b036cb30f9960079ec61e",
+      "bytes": 1260
     },
     {
       "path": "publication/build_final_figures.py",
@@ -193,8 +313,8 @@
     },
     {
       "path": "publication/render_final_article.py",
-      "sha256": "f3788bbcb387268e1ee70f8aac47d6a5c8c1e693f668b65ebd9acd9bc68b1f63",
-      "bytes": 6383
+      "sha256": "e8c5904b5462ef3d49f363b29ede241a70b453afbd53e35c748ab426ddc518cf",
+      "bytes": 4620
     },
     {
       "path": "render_video.py",
@@ -228,8 +348,8 @@
     },
     {
       "path": "train.py",
-      "sha256": "9c239f036f2987ee9ffd7df6a8496ad1a3210fa207f2c881c1c1808a6021c53b",
-      "bytes": 13245
+      "sha256": "0c19d58485443c114e281a135cc879418018e32f8e4e73a64269e613795c8618",
+      "bytes": 15281
     },
     {
       "path": "v7-objective-math-check.json",
@@ -238,8 +358,8 @@
     },
     {
       "path": "verify_results.py",
-      "sha256": "5f488d33d6053ff5a0bdf616ea99e53035f3dc70663d7c18d716651bf6089c98",
-      "bytes": 2327
+      "sha256": "f09f4908b36b41f40300749056b519a90b2864c9bc606112cdf242d294116022",
+      "bytes": 2381
     }
   ]
 }

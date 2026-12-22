@@ -4,11 +4,23 @@
 
 基于 GPUFree MTT S4000 Pod，复用现有 Web OS / JupyterLab、MUSA SDK 和厂商 PyTorch，连接宇树 G1、原生 MUSA MuJoCo、PPO、训练曲线和评估视频。目标是让用户创建 GPUFree Pod 后，能在浏览器里复现机器人学习过程。
 
-**新版 Warp-MUSA：G1 从随机权重学会平地十秒行走。** 在 GPUFree MTT S4000 上，物理仿真、策略推理、反向传播与 Adam 更新均实际运行在 MUSA。第14轮后，保存权重在两个新进程、两个新种子下独立评估，**20/20回合连续10秒不倒，前进1.20–1.49米，每回合15次脚步交替**。没有加载预训练actor或旧后端权重。
+## 宇树 G1 续训 · 从走满十秒到减少后仰
 
-[观看独立十秒实测视频](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.2.0/gpufree-g1-warp-independent-10s.mp4) · [14轮原速结果合集](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.2.0/gpufree-g1-warp-all-14-rounds.mp4) · [最终实验包、权重与源码](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.2.0)
+[下载 v0.3.0](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.3.0) · [R20 桌面包和权重](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.3.0/G1-R20.tar.gz) · [10 秒步态对比](https://github.com/yfge/gpufree-robotics-lab/releases/download/v0.3.0/G1-compare.mp4)
 
-从GPUFree选镜像和购买Pod开始阅读[新版逐步教程](docs/wechat-warp-g1.md)，或直接查看[训练与独立评估命令](experiments/warp-musa-g1/README.md)、[14轮参数、调整思路与结果](experiments/warp-musa-g1/ROUNDS.md)、[设备/梯度/参数审计](experiments/warp-musa-g1/evidence/)。累计成功血缘30,539,776次交互。当前验收只覆盖此Pod平地10秒任务；步态仍有僵硬和倾斜，新Pod完整冷启动与镜像构建尚未验收。
+在摩尔线程 MTT S4000 上，G1 从随机权重练到第 14 轮，已经能走满 10 秒，但上身明显后仰。我们继续用 PPO 训练，并加入腰部姿态、摆臂和速度反馈。**在相同的 20 个仿真起点上，R20 平均后仰从 31.6° 降至 0.2°，10 秒平均前进从 1.37 米增至 2.10 米。** 新版平均前倾分量约 3.2°。
+
+[![同起点第 7 秒，左为 R14，右为 R20](docs/assets/warp-musa-g1/g1-r20.png)](docs/wechat-warp-g1.md)
+
+[短文与同屏对比](docs/wechat-warp-g1.md) · [续训、桌面演示和复测](experiments/warp-musa-g1/gait/README.md) · [按批次查看测试数据](experiments/warp-musa-g1/gait/evidence/summary.json)
+
+扩展评估中，用于比较候选的一批通过 98/100，另一批独立复测通过 95/100。仍有滑步和跌倒，只验证过平地仿真。
+
+### 复现第 14 轮基线
+
+Warp-MUSA 版基线从随机初始化累计训练 30,539,776 步。仿真采样、策略推理、反向传播和 Adam 更新运行在 MUSA。R20 的反馈参数另用 CPU MuJoCo 搜索。v0.2.0 发布包对应第 14 轮，使用续训版时请配套加载 R20 控制器和权重。
+
+[环境与训练命令](experiments/warp-musa-g1/README.md) · [14 轮训练记录](experiments/warp-musa-g1/ROUNDS.md) · [设备与梯度证据](experiments/warp-musa-g1/evidence/) · [v0.2.0 基线权重与原始视频](https://github.com/yfge/gpufree-robotics-lab/releases/tag/v0.2.0)
 
 ## 历史实验：旧 `_c` 后端
 
