@@ -125,7 +125,10 @@ class G1WarpEnv:
     def step(self,action,auto_reset=True,record=False):
         action=action.clamp(-1,1)
         self.ctrl.copy_(self.home_ctrl.repeat(self.worlds,1))
-        self.ctrl[:,:12].copy_(self.home_ctrl[:12]+.5*action)
+        if getattr(self, 'adapter', None) is None:
+            self.ctrl[:,:12].copy_(self.home_ctrl[:12]+.5*action)
+        else:
+            self.adapter.apply(self, action)
         self.ctrl.copy_(torch.maximum(torch.minimum(self.ctrl,self.high),self.low))
         torch.musa.synchronize();start=time.perf_counter()
         if self.graph:wp.capture_launch(self.graph)
@@ -143,6 +146,8 @@ class G1WarpEnv:
         reward=task_reward(self.qpos,self.qvel,
             self.sensordata[:,self.linadr:self.linadr+3],self.sensordata[:,self.gyroadr:self.gyroadr+3],
             current,self.phase,self.home,self.speed,healthy,torch,self.recipe,foot_velocity,landing)
+        if getattr(self, 'adapter', None) is not None:
+            reward=self.adapter.adjust_reward(self, reward, action, current, foot_velocity)
         reward=torch.nan_to_num(reward,nan=-2.,posinf=-2.,neginf=-2.)
         self.air_time[contact]=0;self.previous_feet.copy_(current)
         difference=current[:,0,2]-current[:,1,2]

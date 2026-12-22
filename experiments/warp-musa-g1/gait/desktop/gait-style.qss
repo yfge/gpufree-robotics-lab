@@ -1,0 +1,27 @@
+QWidget { color: #eaf1fb; font-family: "Noto Sans CJK SC"; font-size: 15px; }
+QWidget#app { background-color:#0a111b; }
+QWidget#header { background:#0d1520; border-bottom:1px solid #263544; }
+QWidget#side { background:#101a27; border-left:1px solid #293646; }
+QLabel { background:transparent; }
+QLabel#brand { font-family:"DejaVu Sans";font-size:20px;font-weight:bold;color:#f5f9ff; }
+QLabel#title {font-size:19px;font-weight:600;}
+QLabel#section {font-size:16px;font-weight:600;}
+QLabel#small {font-size:14px; color:#9badbf;}
+QLabel#accent {font-size:14px; color:#62e7ce; font-weight:600;}
+QLabel#value { font-family:"DejaVu Sans"; font-size:28px; font-weight:bold; color:#eff6ff; }
+QLabel#clock {font-family:"DejaVu Sans Mono";font-size:14px;color:#d5e2ef;}
+QFrame#line {background:#2a384a;max-height:1px;min-height:1px;border:none;}
+QPushButton {background:#182536; color:#c0d0df; font-weight:500;border:1px solid #2c3e52; border-radius:7px;padding:6px 13px;}
+QPushButton:hover {background:#223b4d;color:#fafcff;border-color:#4b6377;}
+QPushButton:checked {background:#193e41; color:#63f0d4; border-color:#439d94;}
+QPushButton:disabled {color:#607185; background:#142032;border-color:#243142;}
+QPushButton#primary {background:#58e6c6; color:#081b21; font-weight:bold; font-size:15px; border:0px; padding:9px 20px;}
+QPushButton#primary:hover {background:#86f4dc;}
+QPushButton#primary:checked {background:#ffd099;color:#39291a;}
+QPushButton#stage {font-size:15px;text-align:left;padding:7px 13px;}
+QPushButton#stage:checked {font-weight:bold;}
+QPushButton#cam {font-size:14px;padding:5px 12px;}
+QSlider::groove:horizontal {border:0;background:#334456;height:5px;border-radius:2px;}
+QSlider::sub-page:horizontal {background:#4cdfc3;border-radius:2px;}
+QSlider::handle:horizontal {background:#d6fff7;border:1px solid #64f4d9;width:13px;margin:-5px 0;border-radius:7px;}
+QToolTip {background:#162333;color:#eef8ff; border:1px solid #405163; padding:6px;}

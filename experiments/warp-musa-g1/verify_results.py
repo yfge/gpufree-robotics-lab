@@ -8,6 +8,7 @@ p.add_argument('--label',choices=['before','after','reloaded'],required=True)
 a=p.parse_args();root=Path(a.run)
 rows=json.loads((root/f'{a.label}-evaluation.json').read_text())
 raw=np.load(root/f'{a.label}-trajectories.npz')
+raw={k:raw[k] for k in ("qpos","qvel","time","feet")}
 result=[]
 for row in rows:
     i=row['environment'];n=row['steps']

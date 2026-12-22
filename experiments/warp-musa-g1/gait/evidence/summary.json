@@ -1,0 +1,291 @@
+{
+  "scope": "S4000 平地仿真，每个环境仅取首回合。复核归档统计和审计记录，未重跑物理仿真。",
+  "paired": {
+    "batches": [
+      {
+        "seed": 20261213,
+        "R14": "results/00-r14",
+        "R20": "results/R20-A"
+      },
+      {
+        "seed": 20261214,
+        "R14": "reference-2",
+        "R20": "results/R20-B"
+      }
+    ],
+    "seed_source": "R20 的 device.json。两批 R14 的对应关系据归档说明，未附独立设备和种子文件。",
+    "mean_definition": "各回合等权。俯仰取 torso_link 前轴相对水平面的仰角。逐帧计算后仰 max(俯仰, 0) 和前倾 max(-俯仰, 0)，再求均值。近地脚速取连续两帧脚点均低于 1 cm 时的水平速度。",
+    "R14": {
+      "passed": 20,
+      "total": 20,
+      "mean": {
+        "backward_deg": 31.6292299,
+        "forward_deg": 0.0017012,
+        "abs_pitch_deg": 31.630931,
+        "abs_roll_deg": 14.5549346,
+        "forward_m": 1.3704247,
+        "abs_final_y_m": 0.6126621,
+        "foot_separation_m": 0.6822099,
+        "foot_alternations": 15,
+        "near_ground_foot_speed_m_s": 0.0994531
+      }
+    },
+    "R20": {
+      "passed": 20,
+      "total": 20,
+      "mean": {
+        "backward_deg": 0.1997089,
+        "forward_deg": 3.1959173,
+        "abs_pitch_deg": 3.3956262,
+        "abs_roll_deg": 1.3145098,
+        "forward_m": 2.0971358,
+        "abs_final_y_m": 0.0249067,
+        "foot_separation_m": 0.3345796,
+        "foot_alternations": 14.8,
+        "near_ground_foot_speed_m_s": 0.0965258
+      }
+    }
+  },
+  "extended": {
+    "R20-C": {
+      "seed": 20261226,
+      "used_for_selection": true,
+      "passed": 98,
+      "total": 100,
+      "failures": [
+        {
+          "environment": 47,
+          "steps": 332,
+          "fell": true,
+          "foot_alternations": 8,
+          "forward_m": 0.75963
+        },
+        {
+          "environment": 79,
+          "steps": 156,
+          "fell": true,
+          "foot_alternations": 2,
+          "forward_m": 0.07145
+        }
+      ]
+    },
+    "R20-D": {
+      "seed": 20261229,
+      "used_for_selection": false,
+      "passed": 95,
+      "total": 100,
+      "failures": [
+        {
+          "environment": 23,
+          "steps": 121,
+          "fell": true,
+          "foot_alternations": 3,
+          "forward_m": -0.088
+        },
+        {
+          "environment": 45,
+          "steps": 431,
+          "fell": true,
+          "foot_alternations": 10,
+          "forward_m": 1.70107
+        },
+        {
+          "environment": 47,
+          "steps": 390,
+          "fell": true,
+          "foot_alternations": 8,
+          "forward_m": 1.48211
+        },
+        {
+          "environment": 62,
+          "steps": 141,
+          "fell": true,
+          "foot_alternations": 2,
+          "forward_m": -0.05433
+        },
+        {
+          "environment": 80,
+          "steps": 442,
+          "fell": true,
+          "foot_alternations": 11,
+          "forward_m": 2.41736
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "duration_s": 10,
+    "minimum_distance_m": 1,
+    "minimum_foot_alternations": 6,
+    "minimum_pelvis_height_m": 0.45,
+    "minimum_upright": 0.7,
+    "control_steps": 500,
+    "no_fall": true
+  },
+  "runtime": {
+    "gpu_name": "MTT S4000",
+    "architecture": 22,
+    "state_device": "musa:0",
+    "policy_devices": [
+      "musa:0"
+    ],
+    "shared_qpos_pointer": true,
+    "graph": true,
+    "reset_graph": true,
+    "versions": {
+      "warp": "1.12.0",
+      "mujoco": "3.5.0",
+      "torch": "2.11.0.post1"
+    },
+    "physics_substeps": 5,
+    "physics_timestep": 0.004,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "root_joint_type": 0,
+    "backend": "MooreThreads/mujoco_warp_musa",
+    "gradient_devices": [
+      "musa:0"
+    ],
+    "training_cpu_mj_step_calls": 0
+  },
+  "ppo": {
+    "rounds": {
+      "r15": {
+        "seed": 241,
+        "worlds": 1024,
+        "steps": 2097152,
+        "rollout": 32,
+        "batch": 2048,
+        "epochs": 4,
+        "lr": 3.7e-05,
+        "entropy": 0.001,
+        "reset_logstd": null,
+        "parent": "gpufree-g1-warp-v7-r14-policy.pt",
+        "parent_checkpoint_sha256": "bf7213cfff4dc1775297c38675dc55ceb80ebc21a28bd0086e75e57e3eba2abf",
+        "start_policy_sha256": "1b974756ffa696d19504c3867dfcf5d8ce41317b3597b39425218345d8a90728",
+        "training_adapter_sha256": null,
+        "optimizer_updates": 4096,
+        "training_s": 448.927,
+        "policy_sha256": "77eb1238956aaddabdb6ffd8f20e7ac434e631e3c01ac08d343b99b6a865e2b6",
+        "actor_sha256": "b1467357a036fb25d600f39d752e3d6dbf68c2ed952bf9ddfab95533a24e947c",
+        "lineage_steps": 32636928
+      },
+      "r16": {
+        "seed": 242,
+        "worlds": 1024,
+        "steps": 524288,
+        "rollout": 32,
+        "batch": 2048,
+        "epochs": 3,
+        "lr": 1.2e-05,
+        "entropy": 0.0005,
+        "reset_logstd": null,
+        "parent": "gpufree-g1-warp-v7-r14-policy.pt",
+        "parent_checkpoint_sha256": "bf7213cfff4dc1775297c38675dc55ceb80ebc21a28bd0086e75e57e3eba2abf",
+        "start_policy_sha256": "1b974756ffa696d19504c3867dfcf5d8ce41317b3597b39425218345d8a90728",
+        "training_adapter_sha256": "e504f8e6d2f5931c7feb4a5a552e105ec53d23036319944d64386284d1471a02",
+        "optimizer_updates": 768,
+        "training_s": 132.318,
+        "policy_sha256": "2b3f58c5dbf2bd775b899cb9c4fad6f43ff9ed79e8c58350dec0793dad6dfcb3",
+        "actor_sha256": "fca673111dc6e82033967ecb37a771efd058702829e443df298f09253444008a",
+        "lineage_steps": 31064064
+      },
+      "r17": {
+        "seed": 253,
+        "worlds": 1024,
+        "steps": 524288,
+        "rollout": 32,
+        "batch": 2048,
+        "epochs": 3,
+        "lr": 4e-06,
+        "entropy": 0.0001,
+        "reset_logstd": -2.8,
+        "parent": "step-00262144.pt",
+        "parent_checkpoint_sha256": "c6a3ce6fbddd7152485258a31c6a31ba2db856bfd1543340cc170897ddfc1ad9",
+        "start_policy_sha256": "b75df073a14a5da65e4225161dc1cb43332ee1886208fb8483d8798f3ad4cab9",
+        "training_adapter_sha256": "8d1f1496237653e4e1d29be9d203126910f2448e65b66ed6c5f2610bbcba58fc",
+        "optimizer_updates": 768,
+        "training_s": 129.571,
+        "policy_sha256": "112175969fd3049cd7bcc18f3bf112287befc23da85dfbbbf037fa716c603c5f",
+        "actor_sha256": "ecd733ed23ad92f45f3d538ec37f10e71536600e58f3b582d3016992bfa30c61",
+        "lineage_steps": 31326208
+      }
+    },
+    "sampled_steps": 3145728,
+    "updates": 5632,
+    "selected_lineage": {
+      "r14": 30539776,
+      "r16": 262144,
+      "r17": 524288
+    }
+  },
+  "R20": {
+    "source_checkpoint_sha256": "8efa19b17cc35b4ac4a702a1cdacf92a25dd689992bedbc748bd1c4a2f103888",
+    "checkpoint_sha256": "85f832b4c32d40b8b6284f57b99e2635416e0af46819fd30492ea2488e343f20",
+    "policy_sha256": "112175969fd3049cd7bcc18f3bf112287befc23da85dfbbbf037fa716c603c5f",
+    "actor_sha256": "ecd733ed23ad92f45f3d538ec37f10e71536600e58f3b582d3016992bfa30c61",
+    "adapter_sha256": "b4f89b82b9f162af28c3777621ccaa6a6eb82f4c776e52cde8870af01775c20b",
+    "adapter_parameters": 56,
+    "replay_npz_sha256": "1c7d9d7acf4c937ebde14eaea09211ccf496c716d3b63d5681a30f0adc58eda2",
+    "packaged_retest": {
+      "seed": 20261213,
+      "passed": 10,
+      "total": 10,
+      "failures": [],
+      "forward_m": 2.0883114
+    }
+  },
+  "one_click_retrain": {
+    "selected": false,
+    "training": {
+      "seed": 797922774,
+      "worlds": 512,
+      "steps": 262144,
+      "rollout": 32,
+      "batch": 2048,
+      "epochs": 3,
+      "lr": 3e-06,
+      "entropy": 0.0001,
+      "reset_logstd": -3.0,
+      "parent": "policy.pt",
+      "parent_checkpoint_sha256": "85f832b4c32d40b8b6284f57b99e2635416e0af46819fd30492ea2488e343f20",
+      "start_policy_sha256": "61a1e0814dbe6ddf550d36daa7ee4e38a14480d65b008355960180003c3ef9a4",
+      "training_adapter_sha256": "b4f89b82b9f162af28c3777621ccaa6a6eb82f4c776e52cde8870af01775c20b",
+      "optimizer_updates": 384,
+      "training_s": 81.94,
+      "policy_sha256": "952b9a97a9bfe22020d167c319e17e0f9ded2b8217e8fc33949f7406e7ba2bba",
+      "actor_sha256": "78edb4aae00426f59ff28a86528a769bed859311cfcf59c5f5da43c9492aa874",
+      "lineage_steps": 31588352
+    },
+    "eval_seed": 20261213,
+    "checkpoint_sha256": "600702aec62f815c301781dcf458fd504d9cca5ca93814b3360a3fcd50b2cf08",
+    "passed": 8,
+    "total": 10,
+    "failures": [
+      {
+        "environment": 2,
+        "steps": 292,
+        "fell": true,
+        "foot_alternations": 9,
+        "forward_m": 1.02099
+      },
+      {
+        "environment": 7,
+        "steps": 267,
+        "fell": true,
+        "foot_alternations": 9,
+        "forward_m": 1.62099
+      }
+    ]
+  },
+  "provenance": {
+    "root": "gait/",
+    "source": "results/*、reference-2、run/r*、code16、code17、delivery、retests/*、retrains/*",
+    "files_read": 63,
+    "sha256_sorted_input_manifest": "6d406df3fdeb8bbcdc258f6f5da60ebad3c7319c8d8c3298520b18197dca999a",
+    "hash_scope": "直接校验交付权重、适配器和回放文件。中间检查点及网络参数摘要来自训练和评估记录。"
+  }
+}

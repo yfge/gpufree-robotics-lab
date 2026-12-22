@@ -38,7 +38,8 @@ class ActorCritic(nn.Module):
 def evaluate(policy,env,out,label,seed=20261208):
     old_rng=env.rng
     env.rng=np.random.default_rng(seed);env.reset(torch.ones(env.worlds,device='musa',dtype=torch.bool))
-    wanted=min(10,env.worlds);finished=set();rows=[];records=[]
+    wanted=env.worlds if getattr(env,'adapter',None) is not None else min(10,env.worlds)
+    finished=set();rows=[];records=[]
     for _ in range(500):
         action=policy.actor(env.observe())
         _,_,_,info=env.step(action,record=True)
@@ -71,13 +72,28 @@ def main():
     p.add_argument('--reset-graph',action='store_true')
     p.add_argument('--eval-only',action='store_true');p.add_argument('--eval-seed',type=int,default=20261208)
     p.add_argument('--eval-worlds',type=int,default=10)
-    a=p.parse_args();out=Path(a.out);out.mkdir(parents=True,exist_ok=False)
+    p.add_argument('--gait-adapter',help='使用匹配的步态反馈参数，开启实时采样')
+    p.add_argument('--separate-eval',action='store_true',help='训练结束后由独立进程复测')
+    a=p.parse_args()
+    if a.gait_adapter and a.recipe!='legged12-v7':
+        p.error('步态控制器需要 legged12-v7 观测')
+    if a.separate_eval and (a.eval_only or a.check):
+        p.error('--separate-eval 仅适用于训练')
+    out=Path(a.out);out.mkdir(parents=True,exist_ok=False)
     (out/'code').mkdir()
     for f in Path(__file__).parent.glob('*.py'):shutil.copy2(f,out/'code'/f.name)
     dump(out/'arguments.json',vars(a));dump(out/'recipe.json',recipe_rules(a.recipe))
     torch.set_num_threads(1);torch.manual_seed(a.seed);torch.musa.manual_seed_all(a.seed)
     env=G1WarpEnv(a.model,a.worlds,a.seed,a.recipe,a.speed,not a.no_graph,a.reset_graph)
-    evalenv=G1WarpEnv(a.model,a.eval_worlds,a.seed,a.recipe,a.speed,not a.no_graph,a.reset_graph)
+    evalenv=None if a.separate_eval else G1WarpEnv(a.model,a.eval_worlds,a.seed,a.recipe,a.speed,not a.no_graph,a.reset_graph)
+    params=None
+    if a.gait_adapter:
+        from adapt import GaitAdapter
+        adapter_path=out/'code'/'adapter.json'
+        shutil.copyfile(a.gait_adapter,adapter_path)
+        params=json.loads(adapter_path.read_text())['p']
+        env.adapter=GaitAdapter(env,adapter_path)
+        if evalenv is not None:evalenv.adapter=GaitAdapter(evalenv,adapter_path)
     assert 'g1_reference_check' not in sys.modules
     cpu_calls=0;original=mujoco.mj_step
     def audit(*args,**kwargs):
@@ -89,7 +105,9 @@ def main():
     parent=None;lineage={'origin':'random initialization','seed':a.seed,'pretrained_actor_loaded':False,'old_backend_checkpoint_loaded':False}
     prior_steps=0
     if a.resume:
-        parent=torch.load(a.resume,map_location='musa',weights_only=False)
+        parent=torch.load(a.resume,map_location='musa',weights_only=True)
+        if parent.get('gait_adapter') is not None and parent['gait_adapter']!=params:
+            raise ValueError('续训版权重必须显式提供匹配的 --gait-adapter')
         assert parent['backend']=='MooreThreads/mujoco_warp_musa' and not parent['lineage']['pretrained_actor_loaded']
         policy.load_state_dict(parent['policy']);optimizer.load_state_dict(parent['optimizer'])
         for group in optimizer.param_groups:group['lr']=a.lr
@@ -102,7 +120,8 @@ def main():
     dump(out/'lineage.json',lineage)
     def save(name,steps):
         file=out/name;tmp=out/(name+'.tmp')
-        torch.save({'policy':policy.state_dict(),'optimizer':optimizer.state_dict(),'steps':steps,'lineage':lineage,'backend':'MooreThreads/mujoco_warp_musa','args':vars(a)},tmp);tmp.replace(file)
+        state={} if params is None else {'gait_adapter':params}
+        torch.save({**state,'policy':policy.state_dict(),'optimizer':optimizer.state_dict(),'steps':steps,'lineage':lineage,'backend':'MooreThreads/mujoco_warp_musa','args':vars(a)},tmp);tmp.replace(file)
     save('initial.pt',prior_steps)
     dump(out/'device.json',{'gpu_name':wp.get_device().name,'architecture':wp.get_device().arch,
         'state_device':str(env.qpos.device),'policy_devices':sorted({str(x.device) for x in policy.parameters()}),
@@ -117,7 +136,7 @@ def main():
             'policy_sha256':initial,'steps_total':prior_steps,'lineage':lineage,'cpu_mj_step_calls':cpu_calls,
             'walking_10s_episodes_passed':sum(e['walking_10s_passed'] for e in rows),'episodes':rows})
         return
-    before=evaluate(policy,evalenv,out,'before',a.eval_seed)
+    before=evaluate(policy,evalenv,out,'before',a.eval_seed) if evalenv else []
     if a.check:
         env.reset(torch.ones(env.worlds,device='musa',dtype=torch.bool))
         start=time.perf_counter()
@@ -132,6 +151,9 @@ def main():
     logbuf=torch.zeros(shape,device='musa');rewbuf=torch.zeros(shape,device='musa')
     donebuf=torch.zeros(shape,device='musa');valbuf=torch.zeros(shape,device='musa');advbuf=torch.zeros(shape,device='musa')
     episodes=collections.deque(maxlen=100);start=time.perf_counter();total=0;updates=0
+    if params is not None:
+        from adapt import SamplingLog
+        sampling=SamplingLog(out)
     while total<a.steps:
         rollout_start=time.perf_counter()
         for t in range(a.rollout):
@@ -140,6 +162,8 @@ def main():
             actbuf[t].copy_(action);logbuf[t].copy_(logp);valbuf[t].copy_(value)
             obs,reward,done,info=env.step(action)
             rewbuf[t].copy_(reward);donebuf[t].copy_(done.float());episodes.extend(info['episodes'])
+            if params is not None:
+                sampling.record(env,info,total+(t+1)*a.worlds)
         with torch.no_grad():
             last=policy.value(obs);gae=torch.zeros(a.worlds,device='musa')
             for t in reversed(range(a.rollout)):
@@ -161,6 +185,10 @@ def main():
                 pg=-torch.minimum(advantages*ratio,advantages*ratio.clamp(.8,1.2)).mean()
                 vf=(val-bret[idx]).square().mean()
                 loss=pg+.5*vf-a.entropy*entropy
+                if params is not None:
+                    # 对裁剪前的大动作加惩罚，减轻髋关节饱和。
+                    penalty=(policy.actor(bobs[idx]).abs()-.90).relu().square().sum(1).mean()
+                    loss=loss+.006*penalty
                 with torch.no_grad():kl=((ratio-1)-(logp-blogp[idx])).mean()
                 klfloat=float(kl.item());kls.append(klfloat)
                 if klfloat>.03:stop=True;break
@@ -181,14 +209,18 @@ def main():
             'log_std_mean':float(policy.log_std.mean().item()),'gradient_norm_before_clip':gradnorm,'optimizer_updates':updates,
             'gradient_devices':sorted({str(x.grad.device) for x in policy.parameters() if x.grad is not None}),
             'cpu_mj_step_calls':cpu_calls}
+        if params is not None:
+            row.update(sampling.metrics(),saturation=float(penalty.item()),actor_sha=digest(policy.actor))
         row['torch_memory_allocated_bytes']=torch.musa.memory_allocated()
         row['torch_memory_reserved_bytes']=torch.musa.memory_reserved()
         with (out/'metrics.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
         dump(out/'progress.json',row);print(json.dumps(row),flush=True)
         save('latest.pt',total+prior_steps)
+        if params is not None and (total%131072==0 or total>=a.steps):
+            save('step-%08d.pt'%total,total+prior_steps)
     torch.musa.synchronize();training_seconds=time.perf_counter()-start
     save('policy.pt',total+prior_steps)
-    after=evaluate(policy,evalenv,out,'after');final=digest(policy)
+    after=evaluate(policy,evalenv,out,'after') if evalenv else [];final=digest(policy)
     result={'complete':True,'backend':'MooreThreads/mujoco_warp_musa','random_init_lineage':lineage,
         'steps_this_round':total,'steps_total':total+prior_steps,'optimizer_updates_this_round':updates,
         'training_seconds':training_seconds,'transitions_per_second':total/training_seconds,
@@ -198,6 +230,8 @@ def main():
         'adam_step_counters':sorted({int(s['step'].item()) for s in optimizer.state.values()}),
         'walking_10s_episodes_passed':sum(e['walking_10s_passed'] for e in after),
         'before_evaluation':before,'after_evaluation':after,'environment_profile':env.profile}
+    if a.separate_eval:
+        result.update(evaluation_worlds=0,evaluation_note='separate process, see results/',walking_10s_episodes_passed=None)
     dump(out/'result.json',result);print(json.dumps(result),flush=True)
     assert initial!=final and cpu_calls==0
 

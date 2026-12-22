@@ -1,0 +1,17 @@
+{
+  "checkpoint": "delivery/policy.pt",
+  "checkpoint_sha256": "85f832b4c32d40b8b6284f57b99e2635416e0af46819fd30492ea2488e343f20",
+  "policy_sha256": "112175969fd3049cd7bcc18f3bf112287befc23da85dfbbbf037fa716c603c5f",
+  "actor_sha256": "ecd733ed23ad92f45f3d538ec37f10e71536600e58f3b582d3016992bfa30c61",
+  "steps": 31326208,
+  "seed": 20261213,
+  "backend": "MooreThreads/mujoco_warp_musa",
+  "env_device": "musa:0",
+  "actor_device": "musa:0",
+  "adapter": "delivery/adapter.json",
+  "adapter_sha256": "b4f89b82b9f162af28c3777621ccaa6a6eb82f4c776e52cde8870af01775c20b",
+  "source_checkpoint_sha256": "8efa19b17cc35b4ac4a702a1cdacf92a25dd689992bedbc748bd1c4a2f103888",
+  "source_checkpoint": "run/r17/policy.pt",
+  "source_adapter": "code17/stable0.json",
+  "version": "R20"
+}
